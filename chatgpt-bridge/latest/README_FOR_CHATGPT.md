@@ -3,9 +3,9 @@
 Read bridge_status.json first, then scene_summary.json, then Screenshots/.
 For environment review read foliage_summary, landscape_summary, water_summary and lighting_summary. For specific objects read actors_index and asset_usage. camera_plan describes capture poses; verification records preservation checks.
 
-Run: 2026-11-19_174051_964355_346de9
+Run: 2026-11-29_065339_389212_f1e6d2
 Map: /Game/GraceRanger/Maps/L_GR_SphirusHouse.L_GR_SphirusHouse
-Engine: 5.9.0-60351404+++UE5+Release-5.9
+Engine: 5.9.0-60738873+++UE5+Release-5.9
 
 Loaded world only. Null metadata is unknown. Grid estimates are not exact per-cell counts.
 
@@ -22,12 +22,6 @@ Screenshots:
 - 09_house_to_forest.png
 - 10_forest_to_house.png
 - 11_forest_edge.png
-- 12_house_to_pond_slope.png
-- 13_pond_side_path.png
-- 14_uphill_path.png
-- 15_uphill_forest_lookback.png
-- 16_small_front_footpath.png
-- 17_shoreline_gameplay.png
 
 Warnings:
 - Scope: currently loaded editor actors only; unloaded World Partition cells and levels are not loaded or modified.
