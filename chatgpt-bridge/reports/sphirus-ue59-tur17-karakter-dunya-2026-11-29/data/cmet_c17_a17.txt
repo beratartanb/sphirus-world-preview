@@ -1,0 +1,126 @@
+######## idle
+== c17_idle frames 540 dt 0.033
+  planted-foot slide idle   n1069  p50 0.00  p95 0.14  max 1.10 cm/frame
+  idle   trunk pitch fwd p50 8.3 p95 13.7 deg | pelvis-capsule xy offset p50 5.5 p95 15.7 cm | pelvis over lower foot p50 87.0 cm
+== a17_idle frames 540 dt 0.033
+  planted-foot slide idle   n1067  p50 0.00  p95 0.10  max 0.51 cm/frame
+  idle   trunk pitch fwd p50 10.2 p95 11.4 deg | pelvis-capsule xy offset p50 4.4 p95 11.3 cm | pelvis over lower foot p50 87.5 cm
+######## stops
+== c17_stops frames 585 dt 0.033
+  planted-foot slide idle   n 404  p50 0.00  p95 0.60  max 2.69 cm/frame
+  planted-foot slide walk   n  45  p50 0.61  p95 1.50  max 1.61 cm/frame
+  stop from  84 cm/s: 0.13 s, 2 cm (t 4.27 -> 4.40)
+  stop from  81 cm/s: 0.10 s, 2 cm (t 10.86 -> 10.96)
+  stop from 178 cm/s: 0.20 s, 11 cm (t 17.27 -> 17.46)
+  idle   trunk pitch fwd p50 2.7 p95 11.8 deg | pelvis-capsule xy offset p50 3.2 p95 12.7 cm | pelvis over lower foot p50 86.9 cm
+  walk   trunk pitch fwd p50 8.3 p95 14.0 deg | pelvis-capsule xy offset p50 3.9 p95 8.4 cm | pelvis over lower foot p50 81.9 cm
+  jog    trunk pitch fwd p50 25.9 p95 36.0 deg | pelvis-capsule xy offset p50 12.4 p95 19.4 cm | pelvis over lower foot p50 76.3 cm
+  sprint trunk pitch fwd p50 28.9 p95 34.4 deg | pelvis-capsule xy offset p50 12.6 p95 17.0 cm | pelvis over lower foot p50 73.0 cm
+== a17_stops frames 585 dt 0.033
+  planted-foot slide idle   n 399  p50 0.00  p95 0.61  max 2.50 cm/frame
+  planted-foot slide walk   n  41  p50 0.61  p95 1.50  max 1.61 cm/frame
+  stop from  83 cm/s: 0.13 s, 4 cm (t 4.22 -> 4.35)
+  stop from  81 cm/s: 0.10 s, 2 cm (t 10.85 -> 10.96)
+  stop from 179 cm/s: 0.20 s, 11 cm (t 17.25 -> 17.45)
+  idle   trunk pitch fwd p50 3.0 p95 11.9 deg | pelvis-capsule xy offset p50 3.2 p95 15.3 cm | pelvis over lower foot p50 86.9 cm
+  walk   trunk pitch fwd p50 8.5 p95 14.0 deg | pelvis-capsule xy offset p50 3.9 p95 9.5 cm | pelvis over lower foot p50 81.9 cm
+  jog    trunk pitch fwd p50 26.0 p95 36.0 deg | pelvis-capsule xy offset p50 12.4 p95 19.4 cm | pelvis over lower foot p50 76.2 cm
+  sprint trunk pitch fwd p50 29.0 p95 34.3 deg | pelvis-capsule xy offset p50 12.8 p95 17.0 cm | pelvis over lower foot p50 72.9 cm
+######## turns
+== c17_turns frames 1035 dt 0.033
+  planted-foot slide idle   n 306  p50 0.00  p95 0.40  max 1.58 cm/frame
+  planted-foot slide walk   n 103  p50 0.20  p95 1.99  max 6.34 cm/frame
+  stop from 180 cm/s: 0.10 s, 3 cm (t 8.99 -> 9.09)
+  stop from 150 cm/s: 0.20 s, 10 cm (t 10.49 -> 10.69)
+  stop from 414 cm/s: 1.67 s, 514 cm (t 18.19 -> 19.86)
+  stop from 220 cm/s: 0.50 s, 64 cm (t 20.89 -> 21.39)
+  stop from 528 cm/s: 4.87 s, 916 cm (t 27.59 -> 32.46)
+  turn   45 deg at 180 cm/s: min speed 178 (loss  1%), 0.07 s (t 3.55)
+  turn   45 deg at 180 cm/s: min speed 177 (loss  1%), 0.07 s (t 5.06)
+  turn   90 deg at 180 cm/s: min speed 132 (loss 27%), 0.10 s (t 6.26)
+  turn   90 deg at 180 cm/s: min speed 132 (loss 27%), 0.10 s (t 7.76)
+  turn   45 deg at 415 cm/s: min speed 397 (loss  4%), 0.07 s (t 13.96)
+  turn   45 deg at 413 cm/s: min speed 396 (loss  4%), 0.07 s (t 15.46)
+  turn   90 deg at 411 cm/s: min speed 332 (loss 19%), 0.10 s (t 16.66)
+  turn   90 deg at 406 cm/s: min speed 329 (loss 19%), 0.10 s (t 18.16)
+  turn   45 deg at 548 cm/s: min speed 527 (loss  4%), 0.07 s (t 24.86)
+  turn   45 deg at 542 cm/s: min speed 523 (loss  4%), 0.07 s (t 26.36)
+  turn   90 deg at 514 cm/s: min speed 449 (loss 13%), 0.10 s (t 27.56)
+  turn   90 deg at 452 cm/s: min speed 410 (loss  9%), 0.10 s (t 29.06)
+  idle   trunk pitch fwd p50 3.3 p95 12.2 deg | pelvis-capsule xy offset p50 2.1 p95 13.3 cm | pelvis over lower foot p50 87.2 cm
+  walk   trunk pitch fwd p50 8.3 p95 18.3 deg | pelvis-capsule xy offset p50 4.1 p95 17.2 cm | pelvis over lower foot p50 80.4 cm
+  jog    trunk pitch fwd p50 26.2 p95 42.9 deg | pelvis-capsule xy offset p50 14.8 p95 26.1 cm | pelvis over lower foot p50 72.7 cm
+  sprint trunk pitch fwd p50 27.0 p95 41.6 deg | pelvis-capsule xy offset p50 13.1 p95 25.2 cm | pelvis over lower foot p50 70.2 cm
+== a17_turns frames 1035 dt 0.033
+  planted-foot slide idle   n 289  p50 0.00  p95 0.40  max 1.58 cm/frame
+  planted-foot slide walk   n 102  p50 0.22  p95 1.40  max 6.32 cm/frame
+  planted-foot slide jog    n   2  p50 0.28  p95 0.28  max 0.28 cm/frame
+  stop from 180 cm/s: 0.10 s, 3 cm (t 8.92 -> 9.02)
+  stop from 150 cm/s: 0.20 s, 11 cm (t 10.42 -> 10.62)
+  stop from 411 cm/s: 1.83 s, 133 cm (t 19.33 -> 21.17)
+  stop from 525 cm/s: 2.00 s, 120 cm (t 30.56 -> 32.56)
+  turn   45 deg at 180 cm/s: min speed 178 (loss  1%), 0.07 s (t 3.48)
+  turn   45 deg at 180 cm/s: min speed 177 (loss  1%), 0.07 s (t 4.98)
+  turn   90 deg at 180 cm/s: min speed 132 (loss 27%), 0.10 s (t 6.18)
+  turn   90 deg at 180 cm/s: min speed 132 (loss 27%), 0.10 s (t 7.68)
+  turn   45 deg at 415 cm/s: min speed 392 (loss  5%), 0.07 s (t 13.90)
+  turn   45 deg at 413 cm/s: min speed 390 (loss  6%), 0.07 s (t 15.40)
+  turn   90 deg at 411 cm/s: min speed 281 (loss 32%), 0.13 s (t 16.60)
+  turn   90 deg at 406 cm/s: min speed 279 (loss 31%), 0.10 s (t 18.10)
+######## back
+== c17_back frames 558 dt 0.033
+  planted-foot slide idle   n 400  p50 0.00  p95 0.61  max 2.26 cm/frame
+  planted-foot slide walk   n  81  p50 0.10  p95 1.08  max 5.70 cm/frame
+  stop from  96 cm/s: 0.13 s, 3 cm (t 3.66 -> 3.79)
+  stop from  82 cm/s: 0.07 s, 1 cm (t 7.92 -> 7.99)
+  stop from 150 cm/s: 0.23 s, 14 cm (t 9.69 -> 9.92)
+  stop from  98 cm/s: 0.07 s, 2 cm (t 14.46 -> 14.52)
+  stop from 228 cm/s: 0.53 s, 73 cm (t 16.19 -> 16.72)
+  idle   trunk pitch fwd p50 2.7 p95 10.5 deg | pelvis-capsule xy offset p50 2.7 p95 13.1 cm | pelvis over lower foot p50 86.8 cm
+  walk   trunk pitch fwd p50 8.3 p95 18.5 deg | pelvis-capsule xy offset p50 3.9 p95 20.0 cm | pelvis over lower foot p50 81.5 cm
+  jog    trunk pitch fwd p50 24.7 p95 33.1 deg | pelvis-capsule xy offset p50 12.0 p95 18.5 cm | pelvis over lower foot p50 76.6 cm
+== a17_back frames 558 dt 0.033
+  planted-foot slide idle   n 400  p50 0.00  p95 0.58  max 2.26 cm/frame
+  planted-foot slide walk   n  80  p50 0.10  p95 1.50  max 6.21 cm/frame
+  stop from  95 cm/s: 0.14 s, 3 cm (t 3.58 -> 3.72)
+  stop from  83 cm/s: 0.07 s, 1 cm (t 7.85 -> 7.92)
+  stop from 150 cm/s: 0.23 s, 14 cm (t 9.62 -> 9.85)
+  stop from  97 cm/s: 0.06 s, 1 cm (t 14.38 -> 14.44)
+  stop from 229 cm/s: 0.53 s, 73 cm (t 16.14 -> 16.68)
+  idle   trunk pitch fwd p50 2.7 p95 11.1 deg | pelvis-capsule xy offset p50 2.6 p95 7.7 cm | pelvis over lower foot p50 87.1 cm
+  walk   trunk pitch fwd p50 8.2 p95 18.2 deg | pelvis-capsule xy offset p50 3.8 p95 19.7 cm | pelvis over lower foot p50 81.5 cm
+  jog    trunk pitch fwd p50 24.5 p95 32.9 deg | pelvis-capsule xy offset p50 11.9 p95 19.1 cm | pelvis over lower foot p50 76.3 cm
+######## stairs
+== c17_stairs frames 390 dt 0.033
+  planted-foot slide idle   n 169  p50 0.00  p95 1.49  max 2.94 cm/frame
+  planted-foot slide walk   n  69  p50 0.10  p95 0.82  max 0.91 cm/frame
+  stop from 180 cm/s: 0.27 s, 19 cm (t 5.66 -> 5.93)
+  stop from 150 cm/s: 0.23 s, 14 cm (t 11.66 -> 11.90)
+  idle   trunk pitch fwd p50 3.3 p95 16.2 deg | pelvis-capsule xy offset p50 3.7 p95 8.1 cm | pelvis over lower foot p50 86.1 cm
+  walk   trunk pitch fwd p50 7.9 p95 11.3 deg | pelvis-capsule xy offset p50 3.2 p95 5.5 cm | pelvis over lower foot p50 81.4 cm
+== a17_stairs frames 390 dt 0.033
+  planted-foot slide idle   n 171  p50 0.10  p95 1.52  max 3.01 cm/frame
+  planted-foot slide walk   n  67  p50 0.10  p95 0.90  max 1.06 cm/frame
+  stop from 180 cm/s: 0.27 s, 19 cm (t 5.65 -> 5.92)
+  stop from 150 cm/s: 0.23 s, 14 cm (t 11.65 -> 11.89)
+  idle   trunk pitch fwd p50 3.3 p95 11.6 deg | pelvis-capsule xy offset p50 4.5 p95 9.0 cm | pelvis over lower foot p50 86.0 cm
+  walk   trunk pitch fwd p50 7.7 p95 11.3 deg | pelvis-capsule xy offset p50 3.1 p95 6.1 cm | pelvis over lower foot p50 81.2 cm
+######## mix
+== c17_mix frames 585 dt 0.033
+  planted-foot slide idle   n 249  p50 0.00  p95 0.45  max 2.24 cm/frame
+  planted-foot slide walk   n  33  p50 0.10  p95 1.50  max 1.77 cm/frame
+  planted-foot slide jog    n   2  p50 0.54  p95 0.54  max 0.54 cm/frame
+  stop from 584 cm/s: 1.20 s, 394 cm (t 16.62 -> 17.82)
+  idle   trunk pitch fwd p50 4.6 p95 11.8 deg | pelvis-capsule xy offset p50 9.7 p95 13.5 cm | pelvis over lower foot p50 85.8 cm
+  walk   trunk pitch fwd p50 8.2 p95 11.3 deg | pelvis-capsule xy offset p50 3.4 p95 7.4 cm | pelvis over lower foot p50 81.4 cm
+  jog    trunk pitch fwd p50 26.2 p95 33.9 deg | pelvis-capsule xy offset p50 12.4 p95 20.5 cm | pelvis over lower foot p50 77.3 cm
+  sprint trunk pitch fwd p50 28.2 p95 42.5 deg | pelvis-capsule xy offset p50 12.1 p95 21.9 cm | pelvis over lower foot p50 73.1 cm
+== a17_mix frames 585 dt 0.033
+  planted-foot slide idle   n 241  p50 0.00  p95 0.50  max 1.81 cm/frame
+  planted-foot slide walk   n  32  p50 0.10  p95 1.20  max 1.41 cm/frame
+  planted-foot slide jog    n   2  p50 0.54  p95 0.54  max 0.54 cm/frame
+  stop from 584 cm/s: 1.27 s, 410 cm (t 16.57 -> 17.84)
+  idle   trunk pitch fwd p50 4.9 p95 11.9 deg | pelvis-capsule xy offset p50 8.0 p95 13.0 cm | pelvis over lower foot p50 85.9 cm
+  walk   trunk pitch fwd p50 8.2 p95 13.0 deg | pelvis-capsule xy offset p50 3.5 p95 7.9 cm | pelvis over lower foot p50 81.4 cm
+  jog    trunk pitch fwd p50 26.7 p95 34.1 deg | pelvis-capsule xy offset p50 12.9 p95 20.4 cm | pelvis over lower foot p50 77.3 cm
+  sprint trunk pitch fwd p50 27.8 p95 37.1 deg | pelvis-capsule xy offset p50 11.5 p95 21.8 cm | pelvis over lower foot p50 73.7 cm

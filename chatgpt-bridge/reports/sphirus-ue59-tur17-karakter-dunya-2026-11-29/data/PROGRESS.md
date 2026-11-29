@@ -1,0 +1,31 @@
+# Round 17 (2026-11-29) — character + world + Black Eye camera, with the newly installed plugins
+
+User brief (2026-11-29): implementation + verification task, two separate deliverables (character, world). World order is FIXED:
+main layout -> PBL light/exposure calibration -> GravityScatter natural detail -> final light/shadow/readability/perf check.
+Body scope: anatomical / physical believability only (no garments, no aesthetic proportion changes, keep identity).
+Do not ask between phases; ask only on real blockers / fundamental design decisions.
+
+## Verified live state (phase 1)
+- UE 5.9 (engine BuildId 60738873), project sphirus_UE59, editor map /Game/GraceRanger/Maps/L_GR_SphirusHouse (also GameDefaultMap).
+- GameMode BP_GM_GR_GraceRanger. Pawn BP_HybridA_Player: driver CharacterMesh0 SKM_UEFN_Mannequin + ABP_Sph_GASP; visible Manny
+  (MetaHuman, ABP_Sph_Body_GASP, skeleton metahuman_base_skel) via RTG_Sph_UEFN_to_MH. Camera owner AC_Sph_Camera. Pose Search: GASP
+  Sph/CM/Lands DBs (/Game/Sphirus/Player/GASP/...).
+- Plugins (all mount): CoPilot (BLOCKED: tool calls return "License verification required. Activate your license in the BpGenerator
+  plugin Settings tab." - user must activate), Nwiro Integration Kit MCP :5353 works (read_anim_blueprint, get_foliage_stats verified),
+  Nwiro Pro (MCP not started), Black_Eye (BP content: BEC lens packs, BP_CameraShake_Handheld(_Mild), camera switcher; C++ only
+  UBlackEyeLensPack), PBL_Database (DTs: DT_PhysData, DT_CameraSettings, ...), GravityScatterTool (UGravityScatterSubsystem
+  BlueprintCallable: StartScatter/SpawnSingleObject/SpawnRain/ConfirmScatter(bConvertToHISM)/EraseInRadius/ClearFloatingObjects).
+- MCP client: Tools/UE59_20261129/mcpc.py <uecp|nwiro> <tool|tools/list> [json].
+- Evidence tools: Tools/R2G2_20261123/rec_walk.sh = PLAYER-camera recording on the house map with injected GOTO input (not human play);
+  Tools/ChatGPTBridge (chatgpt_bridge.export_current_world(), 18 editor views) + publish scripts (AGENTS.md requires export + GitHub).
+
+## Phase log
+- [x] P1 baseline (partial): world 14-view set before17_* (Saved/NwiroScreenshots, cap17.py; camera params translation/rotation lowercase), character battery c17_* (bat17.sh, metrics cmet17.py). Bridge export screenshots time out in 5.9 (data JSONs ok). Route video + perf still to record.
+- [x] P2 character: turn brake m_turnbrake17 (TB_K 4.5, 20-80 deg) -> 90 deg loss 27/31/33 %, 45 deg 1/5/8 %; idle posture measured healthy (no change); stops 0.40/0.97/1.47 s kept. Saved p17save64.
+- [x] P3 world main layout: assessed (tree density 0-11 per 10 m cell, veranda->lake sightline clear, lookback partly occluded = desired); route walkable (interior -> rear door -> stepping stones -> east corridor x~1760 -> front -> shore); GOTO stalls were waypoint errors. No layout change.
+- [x] P4 Black Eye camera (inside AC_Sph_Camera, no parallel camera; saved p17save65): mask bench (CtxBegin Kind 20) BP_CameraShake_Handheld_Mild x BE_InspShake 0.15 (1.0 deg pitch / 0.5 yaw sway), stop at CtxEnd; resonance ResPulse 1 s BP_CameraShake_Handheld x Intensity x BE_ResShake 0.5 (0.4 deg, ends with pulse); selective step bob SB_* (pelvis bob high-pass x 0.3, outdoors walk/jog/sprint ~1.4/1.9/1.3 cm p-p, interior x0.35 via Open, off at idle/stations/look-ignored/ReduceMotion). Interior vs garden framing = existing Open probe (HomeDTight/HomeD etc.), unchanged. TRAP: test hooks must write component props with PropertyAccessChangeNotifyMode.NEVER (notifying write re-runs pawn construction: values + Shift binding reset). TRAP: DSL lines inserted inside the tick could not read event-top binds (_returnvalue_6/_ascharacter read 0) - inline the expression.
+- [x] P5 PBL calibration (saved r17_pbl_040040, done BEFORE P4 = order slip, re-check in P7 from the gameplay camera): sun EX_PostRain_Sun 900 -> 10000 lux (PBL Cloudy Sky Late Afternoon mean 10940); EX_PostRain_NeutralExposure AE -1..10 -> 7..12 EV; EX_Look_PPV_Interior AE -10..20 -> 4..7.5; HearthGlow 100 -> 600 lm; sky recaptured (2.8 kept); artistic biases kept.
+- [x] P6 GravityScatter (saved r17_gs): Gravity Scatter editor mode activated via Epic MCP SlateInspector (mode dropdown, no Python API; the mode steps editor Chaos physics), UGravityScatterSubsystem.SpawnSingleObject drops at landscape-only points (slope<35 deg) in shore/route edges/backyard/step bases/fence/woodpiles, 2 rounds (seed 17 + top-up 18), auto HISM; post-pass NoCollision + CanStepUp No, folder GravityScatter_R17, cull 2500-4500. Result 39 HISM actors / 115 instances (small rocks 48, sticks 35, twigs 25, woodchips 7), bottoms -4.3..-0.3 cm (p10..p90), none floating; auto-collision OFF (vendor meshes untouched, dirty content = none). Visual impact from review cameras: subtle/low (gs_compare.jpg). TRAPS: Python drops b-prefix (auto_generate_collision); pivot-based contact audit removes legit rocks (use rotated bounds); 1-2 cm chips tunnel through landscape (scale 8-12).
+- [x] P6b Calysto Water (user request mid-round, saved r17_cw): BP_LakeSpline EX_Pond_CalystoLake (persistent level, folder EX_Water) at z -100, 36-pt closed spline traced on the real shore (+150 cm under the bank), lake mesh 1184 tris NoCollision no shadow, lighting channel 1 only (same as the old plane; sun is channel 0 - the old pond deliberately excluded the sun; channel 0 gave a milky sun sheet), Calysto PCG detail cleared + deactivated, lake audio CUE_CalmRiver 35 m. New MI /Game/Sphirus/World/Water/MI_Sph_PondCalystoLake (parent Calysto M_Lake): Spec .32 Rough .06 Murk .8 Abs (1.3,1.1,1.7) Edge 150 UV 220/380/650/1100 FarRange 1500 FarOffset 300. Old EX_Pond_CalmSurface plane hidden (collision kept). Visual: darker, finer ripple; tree reflections softer than the old mirror plane (cw_compare_final.jpg). Construction logs Accessed None MassiveWorld (no BP_CalystoWorld in map) only at spawn; reload log clean.
+- [x] P7 perf (editor PIE, same spawn, 40 samples): frame 30.6 ms median, GPU 27.8-28.1 vs 27.2 ms with scatter hidden (~+0.7 ms), RT 29-30 ms. Saved-state reload verified (camera/TB/lake/sun/scatter 39/115, SFSaveSlot sha1 10201b8b41b7, Accessed None 0).
+- [ ] P8 combined route + report
