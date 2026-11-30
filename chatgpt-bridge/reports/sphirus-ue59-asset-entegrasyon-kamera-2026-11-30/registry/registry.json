@@ -16,8 +16,10 @@
    "project_paths": [
     "/Game/UltimateTraversals"
    ],
-   "owned_copies": [],
-   "status": "available",
+   "owned_copies": [
+    "/Game/Sphirus/Player/Traversal/Montages: AM_Sph_Climb_170 (Platform_170cm_ClimbOver_fromRun), AM_Sph_StepUp_100 (StepUpToPlatform100cm, root z extracted, cut 2.6 s)"
+   ],
+   "status": "integrated (phase 1)",
    "capabilities": [
     "ledge hang/shimmy/corners",
     "free wall climb 4-limb",
@@ -42,7 +44,9 @@
     "traversal/climb animation source",
     "stealth sneak gait source"
    ],
-   "owner_of": [],
+   "owner_of": [
+    "traversal animation content (via AC_Sph_Traversal)"
+   ],
    "dependencies": [
     "own SK_Mannequin copy",
     "RTG_UE5_to_UEFN for the driver"
@@ -64,9 +68,9 @@
    ],
    "integration_method": "Tools/AssetIntake_20261130/rt_pack.py -> /Game/Sphirus/Player/Anim/Traversal",
    "verification": {
-    "state": "PASS",
-    "date": "2026-11-30",
-    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+    "state": "PASS (runtime) / visual pending user",
+    "date": "2026-12-01",
+    "evidence": "PIE trav_test1: vault90 walk/run, step100, climb150, climb190 correct montage + top reached (z = top+88), wall240 refused; video Saved/Recordings/Viewport_20261201-011625_*.mp4"
    },
    "accepted_by_user": false,
    "decisions": [
@@ -79,6 +83,11 @@
      "date": "2026-11-30",
      "decision": "UT 2.2 Sneak 8-way = preferred source for a full stealth gait (directions/turns/starts); Girl stealth walk (23 cm/s, 25 steps/min) is a slow tiptoe style",
      "reason": "single forward clip cannot cover strafes/turns"
+    },
+    {
+     "date": "2026-12-01",
+     "decision": "PRODUCTION phase 1: GR_TravTry dispatches only through AC_Sph_Traversal with new-pack montages (GASP contract: FrontLedge/BackFloor SkewWarp, attach warp point, distance_from_ledge); our JU/MS/MC/BR/GC branches deleted; WR/LG/TA/HC/CT_Over flags off",
+     "reason": "user 2026-12-01: cancel ours, bring the new ones with their own logic, no mixing with our jump/climb clips"
     }
    ]
   },
@@ -96,8 +105,10 @@
    "project_paths": [
     "/Game/ParkourAnimationSet_Vol2"
    ],
-   "owned_copies": [],
-   "status": "available",
+   "owned_copies": [
+    "/Game/Sphirus/Player/Traversal/Montages: AM_Sph_Vault_Window_Idle (VaultLow_WindowVault_Idle2Idle), AM_Sph_Vault_Window_Run (VaultLow_WindowVault_Sprint2Sprint)"
+   ],
+   "status": "integrated (phase 1)",
    "capabilities": [
     "braced/free hang incl. STRUGGLE mantles",
     "barely-made-it catch",
@@ -116,12 +127,17 @@
     "wall-to-wall",
     "failure reactions"
    ],
-   "owner_of": [],
+   "owner_of": [
+    "traversal animation content (via AC_Sph_Traversal)"
+   ],
    "dependencies": [
     "RTG_UE5_to_UEFN"
    ],
    "relations": "",
-   "known_issues": [],
+   "known_issues": [
+    "most hang/tic-tac clips are IN-PLACE (root static, pelvis moves): need root extraction before root-motion use",
+    "DoubleTicTac reaches a ~4 m ledge (unrealistic for Sphirus)"
+   ],
    "performance": "",
    "licence": {
     "type": "Fab Standard License (verify per listing)",
@@ -134,12 +150,18 @@
    ],
    "integration_method": "rt_pack.py -> /Game/Sphirus/Player/Anim/Parkour",
    "verification": {
-    "state": "PASS",
-    "date": "2026-11-30",
-    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+    "state": "PASS (runtime) / visual pending user",
+    "date": "2026-12-01",
+    "evidence": "PIE trav_test1: vault90 walk/run, step100, climb150, climb190 correct montage + top reached (z = top+88), wall240 refused; video Saved/Recordings/Viewport_20261201-011625_*.mp4"
    },
    "accepted_by_user": false,
-   "decisions": []
+   "decisions": [
+    {
+     "date": "2026-12-01",
+     "decision": "PRODUCTION phase 1: GR_TravTry dispatches only through AC_Sph_Traversal with new-pack montages (GASP contract: FrontLedge/BackFloor SkewWarp, attach warp point, distance_from_ledge); our JU/MS/MC/BR/GC branches deleted; WR/LG/TA/HC/CT_Over flags off",
+     "reason": "user 2026-12-01: cancel ours, bring the new ones with their own logic, no mixing with our jump/climb clips"
+    }
+   ]
   },
   {
    "id": "girl-walk-run",
