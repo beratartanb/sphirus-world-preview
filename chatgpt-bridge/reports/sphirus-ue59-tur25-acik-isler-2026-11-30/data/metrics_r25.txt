@@ -1,0 +1,59 @@
+# Round 25 measurements (saved state p25save97)
+
+## joint reverse bend, rotation-based (jointq25: hinge axis/sign calibrated on a walk)
+hinge axis/sign {'knee_l': (2, 1), 'knee_r': (2, 1), 'elb_l': (2, 1), 'elb_r': (2, 1)}
+== d2025q_walk7 knee_l 0.0% max 0 | knee_r 0.0% max 0 | elb_l 0.0% max 0 | elb_r 0.0% max 0
+== d2025ven_drop400 knee_l 0.5% max 23 (MOVE_WAL) | knee_r 0.5% max 35 (MOVE_WAL) | elb_l 4.9% max 12 (MOVE_NON) | elb_r 3.3% max 9 (MOVE_NON)
+== d2025ven_trip knee_l 0.0% max 0 | knee_r 0.0% max 0 | elb_l 0.0% max 0 | elb_r 0.0% max 0
+== d2025q_drop400 knee_l 0.0% max 0 | knee_r 5.5% max 9 (MOVE_NON,MOVE_WAL) | elb_l 14.2% max 25 (MOVE_NON,MOVE_WAL) | elb_r 12.6% max 19 (MOVE_NON,MOVE_WAL)
+== d2025q_trip knee_l 0.0% max 0 | knee_r 0.0% max 0 | elb_l 0.0% max 0 | elb_r 0.0% max 0
+== d2025neg_drop400 knee_l 0.5% max 10 (MOVE_WAL) | knee_r 4.9% max 9 (MOVE_NON,MOVE_WAL) | elb_l 5.5% max 17 (MOVE_NON) | elb_r 14.2% max 21 (MOVE_NON,MOVE_WAL)
+== d2025neg_trip knee_l 0.0% max 0 | knee_r 0.0% max 0 | elb_l 0.0% max 0 | elb_r 1.7% max 13 (MOVE_NON,MOVE_WAL)
+== d2025course3_game knee_l 0.0% max 0 | knee_r 0.1% max 18 (MOVE_FAL) | elb_l 0.0% max 0 | elb_r 0.0% max 0
+
+## same falls with the old box test (body20) - shows the artefact
+== d2025ven_drop400 (183 rows) | hipin 13.7% | kneeRev 22.4% | elbRev 19.1% | pop 2.7% | inwall 0.0%
+== d2025ven_trip (232 rows) | hipin 16.4% | kneeRev 25.0% | elbRev 36.6% | pop 1.7% | inwall 0.0%
+
+## combined course 96 s (game camera, variable dt, outfit 6)
+== d2025course3_game (3674 rows, 96.1 s, dt 0.016-0.046)
+  plant walk   n 46 travel p50 4.7 p90 6.4 cm | speed p50 10 p90 21 cm/s
+  spikes >2cm 372 >4cm 27 | worst 7.6 cm foot_l at 48.23 s
+  accel walk   foot_l 2726/2398 foot_r 2709/2456 hand_l 2580/1903 hand_r 2266/1974 head 953/829 cm/s2 (visible/driver)
+  accel jog    foot_l 6141/5542 foot_r 5844/5097 hand_l 4561/4400 hand_r 4611/4263 head 1840/1843 cm/s2 (visible/driver)
+  accel sprint foot_l 9783/8144 foot_r 8264/7083 hand_l 6164/6182 hand_r 5447/5808 head 1907/1824 cm/s2 (visible/driver)
+  hip-in 3.6 % frames | depth p50 1.3 max 6.9 cm | first at 12.89 14.86 15.47 15.49 17.09 17.38
+== d2025course3_game (3674 rows) | hipin 3.6% | kneeRev 0.1% | elbRev 0.2% | pop 0.0% | inwall 0.0%
+
+## climb timelines
+== d2025zd_runwall3
+  0.00 x  -6700 z   88 v   0 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  3.19 x  -6111 z  101 v 415 vz  358 FALL CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  3.33 x  -6063 z  143 v  63 vz  337 FALL CT 0/0/0 LG 0 TRK 0 MC 0 WR 1 | AnimMontage_16
+  3.56 x  -6014 z  187 v   9 vz    0 FLYI CT 0/0/0 LG 1 TRK 0 MC 0 WR 1 | None
+  3.79 x  -5985 z  190 v 132 vz    0 FLYI CT 0/0/0 LG 2 TRK 0 MC 0 WR 1 | AnimMontage_18
+  4.43 x  -5985 z  189 v   0 vz   -0 FLYI CT 0/0/0 LG 3 TRK 0 MC 0 WR 1 | AnimMontage_19
+  6.69 x  -5918 z  388 v  23 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 1 | AnimMontage_19
+== d2025zd_climb230
+  0.00 x  -6000 z   88 v   0 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  1.29 x  -5999 z  101 v   0 vz  360 FALL CT 0/0/0 LG 0 TRK 4 MC 0 WR 0 | None
+  1.33 x  -5996 z  103 v   0 vz    0 FLYI CT 0/0/0 LG 1 TRK 4 MC 0 WR 0 | None
+  1.56 x  -5985 z  118 v  85 vz    0 FLYI CT 0/0/0 LG 2 TRK 4 MC 0 WR 0 | AnimMontage_22
+  2.19 x  -5985 z  119 v   0 vz   -0 FLYI CT 0/0/0 LG 3 TRK 4 MC 0 WR 0 | AnimMontage_23
+  4.46 x  -5918 z  318 v  23 vz    0 WALK CT 0/0/0 LG 0 TRK 4 MC 0 WR 0 | AnimMontage_23
+  4.53 x  -5916 z  318 v  19 vz    0 WALK CT 0/0/0 LG 0 TRK 4 MC 0 WR 0 | None
+== d2024m_climb360
+  0.00 x  -6000 z   88 v   0 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  1.24 x  -5999 z  101 v   0 vz  357 FALL CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  1.88 x  -5985 z   88 v   0 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+== d2024n_runwall2
+  0.00 x  -6700 z   88 v   0 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  2.65 x  -6319 z  102 v 415 vz  355 FALL CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  3.28 x  -6029 z   88 v 452 vz    0 WALK CT 0/0/0 LG 0 TRK 0 MC 0 WR 0 | None
+  3.45 x  -5986 z   87 v   0 vz  -40 FALL CT 4/1/2 LG 0 TRK 0 MC 0 WR 0 | AnimMontage_1
+  3.48 x  -5986 z   88 v   0 vz    0 WALK CT 4/1/2 LG 0 TRK 0 MC 0 WR 0 | AnimMontage_1
+  4.42 x  -6068 z   88 v  52 vz    0 WALK CT 4/1/2 LG 0 TRK 0 MC 0 WR 0 | None
+  5.65 x  -5986 z   88 v  22 vz    0 WALK CT 0/1/2 LG 0 TRK 0 MC 0 WR 0 | None
+
+## PIE frame timings (Epic MCP GetFrameTimings, editor, test map, idle)
+frameMs median 41.67 p95 41.91 | gameThreadMs median 19.24 p95 21.71 | gpuMs median 15.11 p95 15.35 | rhiThreadMs 0.16
