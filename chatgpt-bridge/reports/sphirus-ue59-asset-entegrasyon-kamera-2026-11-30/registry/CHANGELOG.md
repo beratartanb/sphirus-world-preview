@@ -1,0 +1,11 @@
+# Asset registry changelog
+
+| Date | Change | Why / evidence |
+|---|---|---|
+| 2026-11-30 | Registry created: README (rules), capability-map, registry.json (24 curated + folder records from the disk scan), traversal capability inventory, Black Eye V2 source audit, inventory scan | user brief 2026-11-30 (kalıcı asset kabiliyet sistemi) |
+| 2026-11-30 | Imported by file copy into sphirus_UE59/Content: UltimateTraversals, ParkourAnimationSet_Vol2, IG_GirlWalks (complete); EasyBiomes 6 demo maps; SmartTerrain 34 missing files; Electric Dreams content (no drone/camera BPs, no ElectricDreams_Env/Startup maps) | `Saved/UE59Work/intake/` (robocopy log, verify_*.json) |
+| 2026-11-30 | sphirus.uproject: Soundscape, AudioModulation, AudioGameplay, AudioGameplayVolume enabled (ED audio) | backup `Saved/UE59Work/intake/sphirus.uproject.pre_intake_20261130` |
+| 2026-11-30 | Linked from CLAUDE.md (both project folders), sphirus-game-dev-director and sphirus-project-assets skills | mandatory use |
+| 2026-11-30 | Intake verified (verify_intake.json): package counts = disk, 0 missing hard deps from the copy; sample loads OK. Sources DELETED after verification: ElectricDreamsEnv (55.86 GB), PineForestPCGBiome (14.37), ActionAdventureMovementS/SmartTerrain (2.46; identical copy stays in sphirus_UE59/SmartTerrain), GirlWalkRunAnims (0.36). Disk free 69.58 -> 94.53 GB | file lists: Saved/UE59Work/intake/deleted_sources_20261130/ |
+| 2026-11-30 | Girl Walk&Run: 17 clips retargeted (SphG_*), sway variants (Sway/), style DBs Fear/Stealth; runtime route proven in PIE (not yet driven by a gameplay state) | registry record girl-walk-run decisions |
+| 2026-11-30 | NOTE: build_registry.py only seeded the file; records are now edited in place (keep this log) | |

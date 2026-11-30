@@ -1,0 +1,2821 @@
+{
+ "schema": "sphirus-asset-registry/1",
+ "updated": "2026-11-30",
+ "records": [
+  {
+   "id": "ultimate-traversal",
+   "name": "Ultimate Traversal Animations (v1.3 / 2.0 / 2.1 / 2.2 content)",
+   "vendor": "",
+   "kind": "anim-pack",
+   "version": "",
+   "ue_compat": "UE5 Manny skeleton, saved 5.8, copied 2026-11-30",
+   "source": {
+    "location": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\ActionAdventureMovementS\\Content\\UltimateTraversals (5.8 project, kept)",
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/UltimateTraversals"
+   ],
+   "owned_copies": [],
+   "status": "available",
+   "capabilities": [
+    "ledge hang/shimmy/corners",
+    "free wall climb 4-limb",
+    "cliff leaps + grip slip / fail / recover",
+    "ledge walk (narrow ledge)",
+    "narrow side-step",
+    "balance beam",
+    "fence 91/130/345 cm",
+    "platform gap jump",
+    "ladder",
+    "pole",
+    "slope slide",
+    "duck under",
+    "step-up 100 cm",
+    "tic-tac wall",
+    "crawl + sneak 8-way (2.2)",
+    "paired help-up (2.1)",
+    "window/gate/door",
+    "locomotion 8-way"
+   ],
+   "use_for": [
+    "traversal/climb animation source",
+    "stealth sneak gait source"
+   ],
+   "owner_of": [],
+   "dependencies": [
+    "own SK_Mannequin copy",
+    "RTG_UE5_to_UEFN for the driver"
+   ],
+   "relations": "candidate content for BP_HybridA_Player traversal blocks",
+   "known_issues": [
+    "many InPlace duplicates",
+    "arcade clips (flips, wall run, cartwheels) must stay out of active selection"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [
+    "parkour-anim-set-v2",
+    "unarmed-locomotion-v02"
+   ],
+   "integration_method": "Tools/AssetIntake_20261130/rt_pack.py -> /Game/Sphirus/Player/Anim/Traversal",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+   },
+   "accepted_by_user": false,
+   "decisions": [
+    {
+     "date": "2026-11-30",
+     "decision": "classified per move",
+     "reason": "Docs/AssetRegistry/packs/traversal-capability-inventory.md"
+    },
+    {
+     "date": "2026-11-30",
+     "decision": "UT 2.2 Sneak 8-way = preferred source for a full stealth gait (directions/turns/starts); Girl stealth walk (23 cm/s, 25 steps/min) is a slow tiptoe style",
+     "reason": "single forward clip cannot cover strafes/turns"
+    }
+   ]
+  },
+  {
+   "id": "parkour-anim-set-v2",
+   "name": "Parkour Animation Set Vol 2 (PAS2)",
+   "vendor": "",
+   "kind": "anim-pack",
+   "version": "",
+   "ue_compat": "UE5 Manny skeleton, copied 2026-11-30",
+   "source": {
+    "location": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\ActionAdventureMovementS\\Content\\ParkourAnimationSet_Vol2 (5.8 project, kept)",
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/ParkourAnimationSet_Vol2"
+   ],
+   "owned_copies": [],
+   "status": "available",
+   "capabilities": [
+    "braced/free hang incl. STRUGGLE mantles",
+    "barely-made-it catch",
+    "hit wall midair -> hang",
+    "running/standing drops 1-3 m",
+    "midair fall states",
+    "face-down fall + get up",
+    "double tic-tac wall-to-wall + ledge grab",
+    "wall slide",
+    "window vault/jump-through incl. fails",
+    "running slide"
+   ],
+   "use_for": [
+    "effortful climb / mantle",
+    "drop landings by height",
+    "wall-to-wall",
+    "failure reactions"
+   ],
+   "owner_of": [],
+   "dependencies": [
+    "RTG_UE5_to_UEFN"
+   ],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [
+    "ultimate-traversal",
+    "unarmed-locomotion-v02"
+   ],
+   "integration_method": "rt_pack.py -> /Game/Sphirus/Player/Anim/Parkour",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "girl-walk-run",
+   "name": "Girl Walk & Run Anims (IG_GirlWalks)",
+   "vendor": "",
+   "kind": "anim-pack",
+   "version": "",
+   "ue_compat": "UE5 Manny/Quinn skeleton, saved 5.8",
+   "source": {
+    "location": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\GirlWalkRunAnims",
+    "deleted": "2026-11-30 (after verification; file lists in Saved/UE59Work/intake/deleted_sources_20261130/)"
+   },
+   "project_paths": [
+    "/Game/IG_GirlWalks"
+   ],
+   "owned_copies": [
+    "/Game/Sphirus/Player/Anim/GirlWalk (17 SphG_* on SK_UEFN_Mannequin)",
+    "/Game/Sphirus/Player/Anim/GirlWalk/Sway (reduced-sway variants A/B/C, legs re-solved)",
+    "/Game/Sphirus/Player/GASP/DB/Style/PSD_Sph_Style_FearWalk_F_Loops",
+    "/Game/Sphirus/Player/GASP/DB/Style/PSD_Sph_Style_StealthWalk_F_Loops"
+   ],
+   "status": "partial",
+   "capabilities": [
+    "female walk variants (bouncy, broll x2, bstep, cool, moon, skip, strut x4)",
+    "fear walk",
+    "stealth walk",
+    "run x3",
+    "sprint"
+   ],
+   "use_for": [
+    "locomotion style states (fear, stealth)",
+    "female walk/run reference"
+   ],
+   "owner_of": [],
+   "dependencies": [
+    "RTG_UE5_to_UEFN"
+   ],
+   "relations": "style DBs are swapped into ABP_Sph_GASP CM_Vals[0] (Walk F loops) - same remap the driver already uses; no second controller",
+   "known_issues": [
+    "strong hip sway in walks (to be reduced on project copies only)",
+    "strut/moon/skip/bouncy = stylised, not for this character"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [
+    "core-motion",
+    "gasp",
+    "unarmed-locomotion-v02"
+   ],
+   "integration_method": "rt_pack.py -> /Game/Sphirus/Player/Anim/GirlWalk; sway: anim_sway.py",
+   "verification": {
+    "state": "PARTIAL",
+    "date": "2026-11-30",
+    "evidence": "PIE L_Sph_MoveTest: fear DB selected 48/49 frames at 55 cm/s, stealth 47/48 at 25 cm/s via runtime CM_Vals swap; video Saved/Recordings/Viewport_20261130-234451_*.mp4. Not wired to gameplay state yet; visual acceptance pending"
+   },
+   "accepted_by_user": false,
+   "decisions": [
+    {
+     "date": "2026-11-30",
+     "decision": "base walk stays GASP Neutral/Relaxed; Girl Walk&Run used for styles (fear, stealth) and as Cool-walk candidate",
+     "reason": "clip metrics: Cool roll 26 deg vs production 14.6; strut 31 deg; user reverted stride/walk changes 2026-11-30 (round 26)"
+    },
+    {
+     "date": "2026-11-30",
+     "decision": "hip sway reduced on project copies only: pelvis lateral/roll/yaw oscillation scaled, chest kept, legs re-solved to the original foot contacts",
+     "reason": "Cool_SwB roll 26->15.8 deg, lat 5.6->4.2 cm, counter-rotation corr unchanged -0.97, feet <=0.44 cm, knees 3.2 cm"
+    },
+    {
+     "date": "2026-11-30",
+     "decision": "style clips kept NON-looping",
+     "reason": "vendor loop seams 2-8 cm (feet/hands); MM continues through the single-clip DB"
+    }
+   ]
+  },
+  {
+   "id": "electric-dreams",
+   "name": "Electric Dreams Environment (Epic sample)",
+   "vendor": "",
+   "kind": "env-pack",
+   "version": "",
+   "ue_compat": "saved 5.8; C++ sample module NOT migrated",
+   "source": {
+    "location": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\ElectricDreamsEnv; also Launcher VaultCache ElectricDreamsSample_5.8 -> deleted; re-download: Launcher VaultCache ElectricDreamsSample_5.8 / Fab",
+    "deleted": "2026-11-30 (after verification; file lists in Saved/UE59Work/intake/deleted_sources_20261130/)"
+   },
+   "project_paths": [
+    "/Game/Megascans",
+    "/Game/SmartAssets",
+    "/Game/Custom",
+    "/Game/Asmbly",
+    "/Game/PCG",
+    "/Game/Meshes",
+    "/Game/MSPresets",
+    "/Game/Substrate",
+    "/Game/FX",
+    "/Game/Effects",
+    "/Game/Landscape",
+    "/Game/Textures",
+    "/Game/PhysicalMaterials",
+    "/Game/Levels/PCG",
+    "/Game/Audio (ED files)",
+    "/Game/Input (ED files)",
+    "/Game/Blueprints (ED files)"
+   ],
+   "owned_copies": [],
+   "status": "available",
+   "capabilities": [
+    "Megascans forest plants/rocks (hornbeam, elderberry, ferns...)",
+    "PCG assemblies (cliffs, embankments, ditches, shrubs)",
+    "PCG breakdown levels",
+    "Soundscape ambience + MetaSounds",
+    "mist cards, puddle water, lens flares",
+    "Substrate material functions"
+   ],
+   "use_for": [
+    "forest/cliff dressing reference and source",
+    "PCG assembly method",
+    "ambient audio source"
+   ],
+   "owner_of": [],
+   "dependencies": [
+    "PCG (engine default-on 5.9)",
+    "Soundscape/AudioModulation/AudioGameplay(Volume) enabled 2026-11-30",
+    "Virtual Textures off in Sphirus (VT textures fall back)"
+   ],
+   "relations": "",
+   "known_issues": [
+    "lands in shared root folders (provenance list research/provenance_electric_dreams.txt)",
+    "drone/camera BPs + ElectricDreams_Env map not migrated (need SP_Camera/HoverDrone C++)",
+    "jungle-leaning species: check biome fit before use"
+   ],
+   "performance": "Nanite Megascans, large textures: measure before placing",
+   "licence": {
+    "type": "Epic sample content (Fab, free)",
+    "noai": null,
+    "notes": "Epic Content License; re-downloadable"
+   },
+   "alternatives": [
+    "pine-forest-pcg",
+    "gravity-scatter",
+    "oak-forest"
+   ],
+   "integration_method": "file copy of /Game paths (same mount) 2026-11-30",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+   },
+   "accepted_by_user": false,
+   "decisions": [
+    {
+     "date": "2026-11-30",
+     "decision": "demo main map + drone camera not imported",
+     "reason": "needs ED C++ plugins; the user asked not to copy demo maps into the world"
+    }
+   ]
+  },
+  {
+   "id": "pine-forest-pcg",
+   "name": "Pine Forest - PCG Biome (EasyBiomes)",
+   "vendor": "",
+   "kind": "env-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\PineForestPCGBiome",
+    "deleted": "2026-11-30 (after verification; file lists in Saved/UE59Work/intake/deleted_sources_20261130/)"
+   },
+   "project_paths": [
+    "/Game/EasyBiomes"
+   ],
+   "owned_copies": [],
+   "status": "partial",
+   "capabilities": [
+    "BP_Biome_Pine PCG biome",
+    "pine meshes (Nanite, SM_Pine_01 444 MB)",
+    "debris/ground cover",
+    "demo + lighting maps"
+   ],
+   "use_for": [
+    "forest scatter source"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "auto trees gave thin bare stems on this map (2026-11-06)",
+    "PCG output lands in PCGPartitionActor actors"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [
+    "electric-dreams",
+    "gravity-scatter"
+   ],
+   "integration_method": "Migrate 2026-11-05 + 174 soft refs copied + 6 demo maps copied 2026-11-30",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "smart-terrain",
+   "name": "Smart Terrain",
+   "vendor": "",
+   "kind": "tool",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\ActionAdventureMovementS\\SmartTerrain",
+    "deleted": "2026-11-30 (after verification; file lists in Saved/UE59Work/intake/deleted_sources_20261130/)"
+   },
+   "project_paths": [
+    "/Game/SmartTerrain",
+    "sphirus_UE59/SmartTerrain (standalone project copy, not mounted)"
+   ],
+   "owned_copies": [],
+   "status": "available",
+   "capabilities": [
+    "auto landscape material (ground/cliff/shoreline/snow layers)",
+    "water planes (simple/advanced)",
+    "HDRI sky, clouds",
+    "paint-layer level"
+   ],
+   "use_for": [
+    "terrain material / layer reference"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "Sphirus landscape uses one layer + habitat texture; SmartTerrain auto material not adopted"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [
+    "landscape-patch"
+   ],
+   "integration_method": "",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "intake verify: registry package count == files on disk; 0 missing hard deps caused by the copy (Saved/UE59Work/intake/verify_intake.json); sample loads OK"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "black-eye",
+   "name": "Black Eye Cameras V2",
+   "vendor": "Black Eye Technologies",
+   "kind": "plugin",
+   "version": "2.0.7 (local 5.9 build)",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "Plugins/Marketplace/Black_Eye"
+   ],
+   "owned_copies": [],
+   "status": "partial",
+   "capabilities": [
+    "camera manager with priority stack + tag blend lists",
+    "orbit camera + collider",
+    "composition / dead zone / dynamic zoom",
+    "property modifiers",
+    "velocity look-ahead",
+    "Save in Play tool",
+    "Perlin handheld shakes"
+   ],
+   "use_for": [
+    "camera state blending, cinematic/interaction shots"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "AC_Sph_Camera owns the transform; Black Eye shake assets used by it",
+   "known_issues": [
+    "BlackEyeCameraManager skips ApplyCameraModifiers (engine shakes/modifiers stop)",
+    "writes control rotation every frame by default",
+    "Follow/LookAt components only on BE camera actors",
+    "orbit look input not DeltaTime scaled"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "see research/black_eye_v2_capabilities.md",
+   "verification": {
+    "state": "PARTIAL",
+    "date": "2026-11-30",
+    "evidence": "source audit 2026-11-30; runtime use = shakes only (round 17)"
+   },
+   "accepted_by_user": false,
+   "decisions": [
+    {
+     "date": "2026-11-30",
+     "decision": "BlackEyeCameraManager NOT adopted as PlayerCameraManager now; AC_Sph_Camera stays final authority; staged adoption B1-B4",
+     "reason": "source audit: skips ApplyCameraModifiers (engine shakes lost), writes control rotation every frame, orbit look not dt-scaled; see Docs/Camera/organic-camera-director.md"
+    }
+   ]
+  },
+  {
+   "id": "envirosense",
+   "name": "EnviroSense (Dankest Things)",
+   "vendor": "",
+   "kind": "anim-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/DankestThings_EnviroSense"
+   ],
+   "owned_copies": [],
+   "status": "partial",
+   "capabilities": [
+    "hand sensing controller",
+    "ABP_DT_HandIK_L/R",
+    "relaxed/grip hand poses"
+   ],
+   "use_for": [
+    "hand-to-surface contact"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "body ABP already uses its relaxed/grip poses",
+   "known_issues": [
+    "not integrated on the MetaHuman pawn",
+    "CoPilot anim-graph writes crash the editor"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "PARTIAL",
+    "date": "2026-11-30",
+    "evidence": "demo map PIE 30 s no crash (2026-11-30 round 24)"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "story-framework",
+   "name": "Story Framework 5.2",
+   "vendor": "",
+   "kind": "framework",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/StoryFramework",
+    "/Game/GraceRanger/SF"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "interaction manager + prompts",
+    "dialogue",
+    "save game (SFSaveSlot)",
+    "menus"
+   ],
+   "use_for": [
+    "story, interaction, save"
+   ],
+   "owner_of": [
+    "interaction targeting",
+    "save slot SFSaveSlot"
+   ],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "PARTIAL",
+    "date": "2026-11-30",
+    "evidence": "used by stations/doors since 2026-11-05"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "storyteller",
+   "name": "Storyteller (name from user brief)",
+   "vendor": "",
+   "kind": "framework",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [],
+   "owned_copies": [],
+   "status": "unknown",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "NOT FOUND on disk (Content, plugins, engines, vault cache) 2026-11-30; may be Story Framework or an owned-but-not-downloaded Fab item"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "research/inventory_scan_20261130.md"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "gravity-scatter",
+   "name": "Gravity Scatter Tool",
+   "vendor": "Gatyh Interactive",
+   "kind": "plugin",
+   "version": "1.1.0",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "Plugins/Marketplace/GravityScatterTool"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "physics-dropped scatter"
+   ],
+   "use_for": [
+    "ground detail, debris"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "physics steps only in its editor mode (Slate switch)",
+    "keep auto collision OFF"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "round 17 39 HISM/115 inst"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "pbl-database",
+   "name": "PBL Database",
+   "vendor": "Arthur Tasquin",
+   "kind": "plugin",
+   "version": "1.1",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "Plugins/Marketplace/PBL_Database"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "physical light units / presets"
+   ],
+   "use_for": [
+    "physically based lighting"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "true-lens",
+   "name": "True Lens",
+   "vendor": "Scott Jardine",
+   "kind": "tool",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/TrueLens"
+   ],
+   "owned_copies": [],
+   "status": "partial",
+   "capabilities": [
+    "lens/camera post"
+   ],
+   "use_for": [
+    "lens look"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "BP_TrueLens tick writes t.MaxFPS 24 (disabled by BP_GR_DayBoot)"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "core-motion",
+   "name": "Core Motion (MC_* packs) female V1/V2 + village life + fix build",
+   "vendor": "",
+   "kind": "anim-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/MC_Core_Motion",
+    "/Game/MC_FixBuild_Pack",
+    "/Game/MC_Sample",
+    "/Game/MC_VillageLife",
+    "/Game/CoreMotion_Retargeted"
+   ],
+   "owned_copies": [],
+   "status": "partial",
+   "capabilities": [
+    "female locomotion V1/V2 (starts, stops, pivots, turns)",
+    "idle breaks",
+    "village life actions"
+   ],
+   "use_for": [
+    "per-family locomotion candidates, idles, actions"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "whole-locomotion use REJECTED by user 2026-11-11 (stiff, less counter-rotation/bob)"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": [
+    {
+     "date": "2026-11-11",
+     "decision": "CM as full locomotion rejected",
+     "reason": "user play review: stiff, plank-like, no reaction"
+    }
+   ]
+  },
+  {
+   "id": "gasp",
+   "name": "Game Animation Sample (GASP) + Relaxed set",
+   "vendor": "",
+   "kind": "framework",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Blueprints",
+    "/Game/Characters/UEFN_Mannequin",
+    "/Game/Sphirus/Player/GASP"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "motion matching locomotion",
+    "traversal (mantle/vault)",
+    "choosers"
+   ],
+   "use_for": [
+    "player locomotion base"
+   ],
+   "owner_of": [
+    "driver locomotion (MM)"
+   ],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "PARTIAL",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "unarmed-locomotion-v02",
+   "name": "Unarmed Locomotion Pack V02 (MandB)",
+   "vendor": "",
+   "kind": "anim-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/LocomotionPackV02",
+    "/Game/Sphirus/Player/Anim/Unarmed"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "hang/shimmy/push-up climb",
+    "falls",
+    "crawl",
+    "ladder",
+    "swim",
+    "jog/sprint/walk",
+    "turn in place"
+   ],
+   "use_for": [
+    "hang + climb in production"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "added walk loop not selected by MM (round 26 revert)"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "aams",
+   "name": "AAMS (Advanced Action Movement System)",
+   "vendor": "",
+   "kind": "framework",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/AAMS"
+   ],
+   "owned_copies": [],
+   "status": "partial",
+   "capabilities": [
+    "pawn lineage, RTG_UE5_to_UEFN"
+   ],
+   "use_for": [
+    "retarget assets"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "calysto",
+   "name": "Calysto water/world",
+   "vendor": "",
+   "kind": "env-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Calysto"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "lake spline, M_Lake"
+   ],
+   "use_for": [
+    "pond water"
+   ],
+   "owner_of": [
+    "pond surface"
+   ],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "ultra-dynamic-sky",
+   "name": "Ultra Dynamic Sky",
+   "vendor": "",
+   "kind": "env-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/UltraDynamicSky"
+   ],
+   "owned_copies": [],
+   "status": "available",
+   "capabilities": [
+    "sky/weather"
+   ],
+   "use_for": [
+    "sky, weather"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "oak-forest",
+   "name": "Procedural oak forest (OakForestEnv)",
+   "vendor": "",
+   "kind": "env-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/OakForestEnv"
+   ],
+   "owned_copies": [],
+   "status": "available",
+   "capabilities": [
+    "oak trees, procedural foliage"
+   ],
+   "use_for": [
+    "forest"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "product name inferred from folder; verify on Fab"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "brushify",
+   "name": "Brushify",
+   "vendor": "",
+   "kind": "env-pack",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [],
+   "owned_copies": [],
+   "status": "not-found",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "NOT FOUND on disk 2026-11-30"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "epic-unreal-mcp",
+   "name": "Epic Unreal MCP (ModelContextProtocol + AllToolsets)",
+   "vendor": "",
+   "kind": "tool",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "http://127.0.0.1:8000/mcp"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "toolsets: Python, Blueprint DSL, PCG, Sequencer, SceneCapture, Fab, Slate"
+   ],
+   "use_for": [
+    "editor automation"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "PASS",
+    "date": "2026-11-30",
+    "evidence": "session 2026-11-30"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "ue-copilot",
+   "name": "Ultimate Engine CoPilot (BpGeneratorUltimate)",
+   "vendor": "",
+   "kind": "tool",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "http://127.0.0.1:30000/mcp"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "55 tool categories"
+   ],
+   "use_for": [
+    "editor reads"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "writes (anim graph, spawn_actor) crash the 5.9 editor (MassEntity assert)"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "nwiro-kit",
+   "name": "Nwiro Integration Kit",
+   "vendor": "",
+   "kind": "tool",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "http://127.0.0.1:5353/mcp"
+   ],
+   "owned_copies": [],
+   "status": "integrated",
+   "capabilities": [
+    "209 tools"
+   ],
+   "use_for": [
+    "editor reads"
+   ],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "",
+   "known_issues": [
+    "create_widget_blueprint crashed (5.8)"
+   ],
+   "performance": "",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": ""
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-sphirus",
+   "name": "Sphirus",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Sphirus"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project-owned (CharacterLab, World, Player, Character, Props)",
+   "known_issues": [],
+   "performance": "12.68 GB, 4223 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"foliage_type\": 1122, \"texture\": 740, \"material_instance\": 600, \"skeletal_mesh\": 372, \"other\": 313, \"anim_sequence\": 281, \"static_mesh\": 218, \"material\": 144, \"pose_search\": 77, \"material_function\": 74, \"groom\": 59, \"pose_asset\": 58, \"blueprint\": 41, \"physics_asset\": 23, \"anim_blueprint\": 23, \"anim_montage\": 18, \"blendspace\": 11, \"map\": 9, \"input\": 9, \"niagara_or_particle\": 9, \"ik_retarget\": 5, \"data_asset_table\": 5, \"control_rig\": 3, \"pcg\": 3, \"skeleton\": 2, \"widget\": 2, \"audio\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-sphirushouse",
+   "name": "SphirusHouse",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/SphirusHouse"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project-owned house (Playable_R04, LivedIn_R05, DoorInteraction_R01)",
+   "known_issues": [],
+   "performance": "7.05 GB, 1377 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"static_mesh\": 604, \"material_instance\": 464, \"texture\": 232, \"blueprint\": 21, \"other\": 15, \"map\": 12, \"material\": 12, \"anim_montage\": 8, \"anim_sequence\": 8, \"niagara_or_particle\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-pineforestpack",
+   "name": "PineForestPack",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/PineForestPack"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Pine Forest Pack",
+   "known_issues": [],
+   "performance": "5.02 GB, 802 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 304, \"static_mesh\": 143, \"material_instance\": 129, \"other\": 103, \"anim_sequence\": 35, \"material_function\": 30, \"material\": 18, \"blueprint\": 8, \"pose_search\": 6, \"skeletal_mesh\": 5, \"map\": 5, \"anim_blueprint\": 4, \"input\": 4, \"control_rig\": 3, \"blendspace\": 2, \"niagara_or_particle\": 2, \"pose_asset\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-graceranger",
+   "name": "GraceRanger",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/GraceRanger"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project-owned gameplay (GameMode, player, SHME, QA, exterior overrides, default map)",
+   "known_issues": [],
+   "performance": "4.88 GB, 3430 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 1422, \"pose_search\": 656, \"data_asset_table\": 376, \"anim_sequence\": 312, \"foliage_type\": 149, \"blueprint\": 137, \"texture\": 130, \"material_instance\": 112, \"anim_montage\": 43, \"static_mesh\": 25, \"ik_retarget\": 18, \"material\": 14, \"anim_blueprint\": 12, \"map\": 8, \"blendspace\": 5, \"input\": 3, \"level_sequence\": 3, \"audio\": 2, \"widget\": 2, \"pcg\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-environment_set",
+   "name": "Environment_Set",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Environment_Set"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Environment_Set (trees/clover/park set; vendor unverified)",
+   "known_issues": [],
+   "performance": "3.04 GB, 523 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 274, \"material_instance\": 115, \"static_mesh\": 88, \"other\": 29, \"material\": 14, \"map\": 3}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-characters",
+   "name": "Characters",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Characters"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Epic Game Animation Sample UEFN_Mannequin (GASP anim set + PoseSearch DBs)",
+   "known_issues": [],
+   "performance": "2.59 GB, 2168 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"anim_sequence\": 1848, \"pose_search\": 200, \"anim_montage\": 63, \"other\": 25, \"blendspace\": 19, \"texture\": 3, \"material_instance\": 2, \"material\": 2, \"skeletal_mesh\": 2, \"anim_blueprint\": 1, \"control_rig\": 1, \"ik_retarget\": 1, \"pose_asset\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-fab",
+   "name": "Fab",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Fab"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Fab/Megascans downloads: Wetland & River Props (19 meshes), Megascans, Fridge PBR, MetaHuman common",
+   "known_issues": [],
+   "performance": "1.98 GB, 340 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 279, \"material\": 28, \"texture\": 28, \"material_instance\": 3, \"physics_asset\": 1, \"skeleton\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-fishermans_cabin",
+   "name": "Fishermans_Cabin",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Fishermans_Cabin"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Fishermans Cabin environment",
+   "known_issues": [],
+   "performance": "1.85 GB, 1259 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"static_mesh\": 592, \"texture\": 386, \"material_instance\": 166, \"material\": 39, \"blueprint\": 33, \"other\": 22, \"material_function\": 9, \"map\": 7, \"niagara_or_particle\": 4, \"audio\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-infinityassets",
+   "name": "InfinityAssets",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/InfinityAssets"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "InfinityAssets interior props (carpets, cloth, UI)",
+   "known_issues": [],
+   "performance": "1.70 GB, 1676 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 692, \"material_instance\": 473, \"blueprint\": 297, \"static_mesh\": 165, \"material_function\": 14, \"other\": 10, \"material\": 9, \"widget\": 8, \"input\": 4, \"data_asset_table\": 2, \"map\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-modular_rural_cabin",
+   "name": "Modular_Rural_Cabin",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Modular_Rural_Cabin"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Modular Rural Cabin",
+   "known_issues": [],
+   "performance": "1.54 GB, 587 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 558, \"anim_sequence\": 10, \"texture\": 7, \"map\": 5, \"static_mesh\": 5, \"material_instance\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-decalpackbykatayama",
+   "name": "DecalPackByKatayama",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/DecalPackByKatayama"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Decal Pack by Katayama (cracks/damage/dirt decals)",
+   "known_issues": [],
+   "performance": "1.53 GB, 548 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 420, \"material_instance\": 121, \"material\": 6, \"other\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-forestfloor",
+   "name": "ForestFloor",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/ForestFloor"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Forest Floor pack",
+   "known_issues": [],
+   "performance": "0.94 GB, 77 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 34, \"material\": 20, \"static_mesh\": 17, \"niagara_or_particle\": 3, \"blueprint\": 1, \"other\": 1, \"map\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-real_ivy_pack",
+   "name": "Real_Ivy_Pack",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Real_Ivy_Pack"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Real Ivy Pack",
+   "known_issues": [],
+   "performance": "0.79 GB, 355 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"static_mesh\": 185, \"blueprint\": 88, \"texture\": 53, \"material_instance\": 13, \"material\": 11, \"map\": 2, \"other\": 2, \"anim_sequence\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-metahumans",
+   "name": "MetaHumans",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/MetaHumans"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MetaHuman common + MH_MainCharacter",
+   "known_issues": [],
+   "performance": "0.65 GB, 261 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 102, \"material_function\": 43, \"material_instance\": 33, \"other\": 26, \"groom\": 17, \"material\": 13, \"anim_blueprint\": 6, \"skeletal_mesh\": 6, \"ik_retarget\": 4, \"static_mesh\": 3, \"control_rig\": 2, \"physics_asset\": 2, \"skeleton\": 1, \"anim_sequence\": 1, \"pose_asset\": 1, \"blueprint\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-outfits",
+   "name": "Outfits",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Outfits"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "garments: Cargopants, pants_70_Outfit, Relaxed_Cuffed_Shorts",
+   "known_issues": [],
+   "performance": "0.58 GB, 100 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 64, \"material\": 13, \"blueprint\": 11, \"material_function\": 6, \"texture\": 4, \"material_instance\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-editablecharacters",
+   "name": "EditableCharacters",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/EditableCharacters"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MetaHuman editable character HazelM + underwear garments",
+   "known_issues": [],
+   "performance": "0.56 GB, 24 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 18, \"material_instance\": 2, \"material\": 2, \"skeletal_mesh\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-autoenvtools",
+   "name": "AutoEnvTools",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/AutoEnvTools"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "AutoEnvTools / AutoDecay material tools (vendor unverified)",
+   "known_issues": [],
+   "performance": "0.49 GB, 85 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 36, \"material_function\": 19, \"material_instance\": 14, \"static_mesh\": 7, \"material\": 4, \"blueprint\": 3, \"map\": 1, \"other\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-pn_coniferbushes_i",
+   "name": "PN_coniferBushes_I",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/PN_coniferBushes_I"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "PN Conifer Bushes I (UE4-era)",
+   "known_issues": [],
+   "performance": "0.46 GB, 189 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 175, \"material_instance\": 4, \"texture\": 4, \"material\": 2, \"skeletal_mesh\": 2, \"map\": 1, \"skeleton\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-character",
+   "name": "Character",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Character"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MetaHuman Creator character MH_MainCharacter (single asset)",
+   "known_issues": [],
+   "performance": "0.41 GB, 1 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-dustbox",
+   "name": "DustBox",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/DustBox"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "DustBox (dust painting tool + NS_Motes)",
+   "known_issues": [],
+   "performance": "0.37 GB, 114 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 47, \"material\": 18, \"blueprint\": 12, \"texture\": 12, \"material_instance\": 9, \"material_function\": 8, \"data_asset_table\": 2, \"map\": 2, \"static_mesh\": 1, \"niagara_or_particle\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-actionadventuremovements",
+   "name": "ActionAdventureMovementS",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/ActionAdventureMovementS"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project-owned integration (Core Motion + AAMS + Black Eye + EnviroSense hand IK)",
+   "known_issues": [],
+   "performance": "0.34 GB, 774 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"pose_asset\": 261, \"anim_sequence\": 217, \"other\": 162, \"pose_search\": 41, \"anim_montage\": 36, \"blendspace\": 16, \"blueprint\": 12, \"anim_blueprint\": 8, \"data_asset_table\": 6, \"map\": 4, \"material_instance\": 3, \"ik_retarget\": 3, \"control_rig\": 2, \"input\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-grasspackvol1",
+   "name": "GrassPackVol1",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/GrassPackVol1"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Grass Pack Vol 1 (Galli grass)",
+   "known_issues": [],
+   "performance": "0.30 GB, 56 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"static_mesh\": 21, \"material_function\": 18, \"other\": 14, \"map\": 1, \"material_instance\": 1, \"material\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-thepackfolder",
+   "name": "Thepackfolder",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Thepackfolder"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Fridge game-ready PBR pack materials (duplicate of Fab/Fridge_...)",
+   "known_issues": [],
+   "performance": "0.18 GB, 23 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 15, \"other\": 8}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-msvfx_ambiance_pack",
+   "name": "MsvFx_Ambiance_Pack",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/MsvFx_Ambiance_Pack"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MsvFx Ambiance Pack (birds, bugs, cloth)",
+   "known_issues": [],
+   "performance": "0.15 GB, 80 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"niagara_or_particle\": 18, \"material_instance\": 14, \"texture\": 14, \"material\": 13, \"skeletal_mesh\": 5, \"static_mesh\": 5, \"other\": 3, \"anim_sequence\": 3, \"blueprint\": 2, \"pose_asset\": 2, \"map\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-grooms",
+   "name": "Grooms",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Grooms"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "groom 001_Messy_Bob (active hair)",
+   "known_issues": [],
+   "performance": "0.13 GB, 19 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"material_function\": 10, \"other\": 2, \"skeletal_mesh\": 2, \"texture\": 2, \"groom\": 1, \"material_instance\": 1, \"material\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-smartsplinegen",
+   "name": "SmartSplineGen",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/SmartSplineGen"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "Smart Spline Generator",
+   "known_issues": [],
+   "performance": "0.12 GB, 168 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 162, \"map\": 4, \"skeleton\": 1, \"static_mesh\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-smartsharpen",
+   "name": "SmartSharpen",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/SmartSharpen"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "SmartSharpen post-process",
+   "known_issues": [],
+   "performance": "0.11 GB, 89 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"static_mesh\": 25, \"texture\": 20, \"material_instance\": 15, \"material\": 14, \"material_function\": 4, \"blueprint\": 3, \"data_asset_table\": 3, \"other\": 3, \"widget\": 1, \"map\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-cargopants",
+   "name": "Cargopants",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Cargopants"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "garment materials (duplicate of Outfits/Cargopants materials)",
+   "known_issues": [],
+   "performance": "0.07 GB, 29 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 21, \"material_function\": 6, \"material\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-easyatmos",
+   "name": "EasyAtmos",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/EasyAtmos"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "EasyAtmos (atmosphere/fog blueprint)",
+   "known_issues": [],
+   "performance": "0.06 GB, 83 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 36, \"material\": 16, \"texture\": 13, \"blueprint\": 8, \"static_mesh\": 4, \"material_instance\": 3, \"data_asset_table\": 1, \"map\": 1, \"material_function\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-levels",
+   "name": "Levels",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Levels"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "GASP Levels/LevelPrototyping; Electric Dreams Levels (15 files incl. Levels/PCG) pending",
+   "known_issues": [],
+   "performance": "0.04 GB, 21 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 7, \"texture\": 7, \"blueprint\": 2, \"material\": 2, \"material_function\": 1, \"material_instance\": 1, \"static_mesh\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-male_tanktop_a",
+   "name": "Male_TankTop_A",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Male_TankTop_A"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MetaHuman outfit TankTop A",
+   "known_issues": [],
+   "performance": "0.02 GB, 11 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 6, \"texture\": 4, \"material\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-male_tanktop_d",
+   "name": "Male_TankTop_D",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Male_TankTop_D"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MetaHuman outfit TankTop D (same structure as A)",
+   "known_issues": [],
+   "performance": "0.02 GB, 11 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 6, \"texture\": 4, \"material\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-__externalactors__",
+   "name": "__ExternalActors__",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/__ExternalActors__"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "OFPA actors of vendor demo maps (Fishermans_Cabin 1155, EnviroSense 184, template 3); Electric Dreams adds 20,727 pending",
+   "known_issues": [],
+   "performance": "0.01 GB, 1342 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 1342}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-sandbox",
+   "name": "Sandbox",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Sandbox"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project AI-pipeline test assets",
+   "known_issues": [],
+   "performance": "0.01 GB, 15 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"texture\": 6, \"material\": 3, \"skeletal_mesh\": 3, \"static_mesh\": 1, \"material_instance\": 1, \"anim_sequence\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-metahumanhandpack",
+   "name": "MetaHumanHandPack",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/MetaHumanHandPack"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "MetaHuman Hand Pack (Control Rig hand poses)",
+   "known_issues": [],
+   "performance": "0.00 GB, 72 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"pose_asset\": 71}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-splash",
+   "name": "Splash",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Splash"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "GASP splash (ED splash pending)",
+   "known_issues": [],
+   "performance": "0.00 GB, 4 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 2}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-__externalobjects__",
+   "name": "__ExternalObjects__",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/__ExternalObjects__"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "OFPA objects (EnviroSense 6); Electric Dreams adds 77 pending",
+   "known_issues": [],
+   "performance": "0.00 GB, 6 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 6}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-ai_test",
+   "name": "AI_Test",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/AI_Test"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project MCP test BP",
+   "known_issues": [],
+   "performance": "0.00 GB, 1 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"blueprint\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-collections",
+   "name": "Collections",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Collections"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "empty",
+   "known_issues": [],
+   "performance": "0.00 GB, 0 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-developers",
+   "name": "Developers",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Developers"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "empty",
+   "known_issues": [],
+   "performance": "0.00 GB, 0 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-misc",
+   "name": "Misc",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Misc"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "GASP leftover",
+   "known_issues": [],
+   "performance": "0.00 GB, 1 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {\"other\": 1}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  },
+  {
+   "id": "folder-python",
+   "name": "Python",
+   "vendor": "",
+   "kind": "folder",
+   "version": "",
+   "ue_compat": "",
+   "source": {
+    "location": null,
+    "deleted": null
+   },
+   "project_paths": [
+    "/Game/Python"
+   ],
+   "owned_copies": [],
+   "status": "present",
+   "capabilities": [],
+   "use_for": [],
+   "owner_of": [],
+   "dependencies": [],
+   "relations": "project python helpers inside Content (+__pycache__)",
+   "known_issues": [],
+   "performance": "0.00 GB, 4 files",
+   "licence": {
+    "type": "Fab Standard License (verify per listing)",
+    "noai": null,
+    "notes": "NoAI flag not yet checked per listing"
+   },
+   "alternatives": [],
+   "integration_method": "",
+   "verification": {
+    "state": "NOT_TESTED",
+    "date": "2026-11-30",
+    "evidence": "inventory_scan_20261130 (disk); kinds {}"
+   },
+   "accepted_by_user": false,
+   "decisions": []
+  }
+ ]
+}
