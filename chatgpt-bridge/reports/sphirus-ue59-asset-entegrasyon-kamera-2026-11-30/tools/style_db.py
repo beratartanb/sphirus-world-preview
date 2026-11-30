@@ -20,7 +20,7 @@ def curves(a):
         zmin = min(x[f].z for x in P); c = []
         for k in range(N + 1):
             k0, k1 = max(k - 1, 0), min(k + 1, N); v = ((P[k1][f] - P[k0][f]) * u.Vector(1, 1, 0)).length() / ((k1 - k0) * dt)
-            c.append(1.0 if (v < 30.0 and P[k][f].z < zmin + 6.0) else 0.0)
+            c.append(1.0 if (v < max(30.0, 0.25 * speed) and P[k][f].z < zmin + (6.0 if speed < 250 else 9.0)) else 0.0)
         for k in range(1, N):
             if c[k - 1] == c[k + 1] != c[k]: c[k] = c[k - 1]
         cont[f] = c

@@ -1,6 +1,6 @@
 {
  "schema": "sphirus-asset-registry/1",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "records": [
   {
    "id": "ultimate-traversal",
@@ -159,9 +159,11 @@
     "/Game/Sphirus/Player/Anim/GirlWalk (17 SphG_* on SK_UEFN_Mannequin)",
     "/Game/Sphirus/Player/Anim/GirlWalk/Sway (reduced-sway variants A/B/C, legs re-solved)",
     "/Game/Sphirus/Player/GASP/DB/Style/PSD_Sph_Style_FearWalk_F_Loops",
-    "/Game/Sphirus/Player/GASP/DB/Style/PSD_Sph_Style_StealthWalk_F_Loops"
+    "/Game/Sphirus/Player/GASP/DB/Style/PSD_Sph_Style_StealthWalk_F_Loops",
+    "/Game/Sphirus/Player/Anim/GirlWalk/Loco/SphG_Loco_{Walk,Run,Sprint} (loop, seam closed, GASP curves)",
+    "/Game/Sphirus/Player/GASP/DB/Girl/PSD_Sph_G_{Walk,Run,Sprint}_F_Loops"
    ],
-   "status": "partial",
+   "status": "integrated",
    "capabilities": [
     "female walk variants (bouncy, broll x2, bstep, cool, moon, skip, strut x4)",
     "fear walk",
@@ -173,11 +175,15 @@
     "locomotion style states (fear, stealth)",
     "female walk/run reference"
    ],
-   "owner_of": [],
+   "owner_of": [
+    "forward walk loop",
+    "forward run loop",
+    "forward sprint loop"
+   ],
    "dependencies": [
     "RTG_UE5_to_UEFN"
    ],
-   "relations": "style DBs are swapped into ABP_Sph_GASP CM_Vals[0] (Walk F loops) - same remap the driver already uses; no second controller",
+   "relations": "ABP_Sph_GASP CM_Vals + pawn GR_NormVals/GR_TempoVals (the pawn re-writes CM_Vals on tempo enter/exit: edit all three together). Starts/stops/pivots/strafes/back stay GASP/Dense/CM; tempo tier = CM jog.",
    "known_issues": [
     "strong hip sway in walks (to be reduced on project copies only)",
     "strut/moon/skip/bouncy = stylised, not for this character"
@@ -195,9 +201,9 @@
    ],
    "integration_method": "rt_pack.py -> /Game/Sphirus/Player/Anim/GirlWalk; sway: anim_sway.py",
    "verification": {
-    "state": "PARTIAL",
-    "date": "2026-11-30",
-    "evidence": "PIE L_Sph_MoveTest: fear DB selected 48/49 frames at 55 cm/s, stealth 47/48 at 25 cm/s via runtime CM_Vals swap; video Saved/Recordings/Viewport_20261130-234451_*.mp4. Not wired to gameplay state yet; visual acceptance pending"
+    "state": "PASS (runtime) / visual pending user",
+    "date": "2026-12-01",
+    "evidence": "fresh PIE girl_promote_run3: walk 112 G walk 59/59, run 396 G run after N run starts, sprint p50 722 max 787 G sprint 85/85, stop R_Walk_Stops + idle, back 100 Dense; plant slide p50 walk 11 / run 26 / sprint 12 cm/s; video Saved/Recordings/Viewport_20261201-001217_*.mp4"
    },
    "accepted_by_user": false,
    "decisions": [
@@ -215,6 +221,11 @@
      "date": "2026-11-30",
      "decision": "style clips kept NON-looping",
      "reason": "vendor loop seams 2-8 cm (feet/hands); MM continues through the single-clip DB"
+    },
+    {
+     "date": "2026-12-01",
+     "decision": "PRODUCTION: walk/run/sprint loops = Girl Walk&Run (walk = Cool_SwB), pawn speeds = clip root speeds Walk (112,110,100) Run (396,340,290) Sprint 797, RcAnalogMin 100",
+     "reason": "user 2026-12-01: take walk/run/sprint from Girl Walk&Run, slow the character if the clip is slow, fit the rest to it"
     }
    ]
   },
