@@ -33,6 +33,27 @@ def extract_root_z(a, top, t_end):
         ctl.set_bone_track_keys(b, [u.Vector(x.translation.x, x.translation.y, x.translation.z - d) for x, d in zip(loc, dz)], [x.rotation for x in loc], [x.scale3d for x in loc])
     a.set_editor_property('enable_root_motion', True)
 
+def extract_root_xyz(a, zmin=0.0):
+    """In-place clips (PAS2 rolls/dives/hang mantles): root := pelvis travel since frame 0 (xy free, z clamped >= zmin), so the capsule
+    follows the body under root motion; root children re-expressed so the component pose is unchanged. Returns final (dx, dy, dz)."""
+    n, T, ts = _frames(a)
+    poses = [AP.get_anim_pose_at_time(a, t, o) for t in ts]
+    p0 = _W(poses[0], 'pelvis')
+    root = [AL.get_bone_pose_for_frame(a, 'root', f, False) for f in range(n + 1)]
+    new = []
+    for f in range(n + 1):
+        p = _W(poses[f], 'pelvis'); new.append(u.Vector(p.x - p0.x, p.y - p0.y, max(zmin, p.z - p0.z)))
+    ctl = a.get_editor_property('controller')
+    d = [u.Vector(nv.x - r.translation.x, nv.y - r.translation.y, nv.z - r.translation.z) for nv, r in zip(new, root)]
+    ctl.set_bone_track_keys('root', new, [r.rotation for r in root], [r.scale3d for r in root])
+    have = [str(x) for x in AL.get_animation_track_names(a)]
+    for b in ('pelvis', 'ik_foot_root', 'ik_hand_root', 'attach', 'interaction', 'center_of_mass'):
+        if b not in have: continue
+        loc = [AL.get_bone_pose_for_frame(a, b, f, False) for f in range(n + 1)]
+        ctl.set_bone_track_keys(b, [u.Vector(x.translation.x - dd.x, x.translation.y - dd.y, x.translation.z - dd.z) for x, dd in zip(loc, d)], [x.rotation for x in loc], [x.scale3d for x in loc])
+    a.set_editor_property('enable_root_motion', True)
+    return (round(new[-1].x), round(new[-1].y), round(new[-1].z))
+
 def analyse(a, kind):
     n, T, ts = _frames(a)
     P = [AP.get_anim_pose_at_time(a, t, o) for t in ts]

@@ -13,6 +13,7 @@ Durum etiketleri: **TEKNİK-PASS** (ölçüldü/doğrulandı), **ÇALIŞMA ZAMAN
 | Kalıcı Asset Intelligence & Capability Registry | `Docs/AssetRegistry/` + CLAUDE.md (iki proje klasörü) + director/project-assets skill'lerine zorunlu bağlantı | TEKNİK-PASS |
 | UT + Parkour kabiliyet envanteri | Her kategori için: fiziksel kabiliyet, Sphirus'ta var mı, en gerçekçi varyant, plan (EKLE/KORU/REDDET) | TEKNİK-PASS (doküman) |
 | Girl Walk&Run → sürücü iskelet | 17 klip `SphG_*` (UEFN), root motion + ik_foot pişirildi | TEKNİK-PASS |
+| Paket hareketleri karaktere (EK5) | zıplama/düşme/iniş/çömelme/kayma = 8 paket MM veritabanı (X_*), CMC kayma durumu; diğer 69 demo özelliği = BP_Sph_TravZone bölgeleri, L_Sph_TraversalLab (z -20000, evin altında) | TEKNİK-PASS (PIE 69/69), KULLANICI KABULÜ BEKLİYOR |
 | Kalça salınımı azaltma | 3 seviye ölçüldü; göğüs ve karşı rotasyon korunuyor, bacaklar orijinal ayak temasına yeniden çözüldü | TEKNİK-PASS, KULLANICI KABULÜ BEKLİYOR |
 | Korkulu / gizli yürüyüş durumu | Stil veritabanları + mevcut ABP yeniden eşleme yolu PIE'de çalıştı | ÇALIŞMA ZAMANI-PASS; oynanış durumuna (tetikleyici) bağlı DEĞİL |
 | Parkour Vol2 → sürücü iskelet | 64 klip `SphP_*` | TEKNİK-PASS; oyuna bağlı değil |
