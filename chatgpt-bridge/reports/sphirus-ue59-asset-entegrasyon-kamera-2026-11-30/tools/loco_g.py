@@ -54,3 +54,55 @@ def build(curves_fn):
         c.set_editor_property('loop', True)
         out[k] = dict(info, path=dst, len=round(c.get_play_length(), 3))
     return out
+
+# ---- 2026-12-01 b: in-place updates (keep the asset objects the databases reference) ----
+def copy_tracks(src, dst):
+    """Copy every bone track of src into dst (same frame count). Used to swap the walk loop to another sway level in place."""
+    n = AL.get_num_frames(src); assert n == AL.get_num_frames(dst), 'frame count differs'
+    ctl = dst.get_editor_property('controller')
+    for b in [str(x) for x in AL.get_animation_track_names(src)]:
+        loc = [AL.get_bone_pose_for_frame(src, b, f, False) for f in range(n + 1)]
+        ctl.set_bone_track_keys(b, [x.translation for x in loc], [x.rotation for x in loc], [x.scale3d for x in loc])
+
+def _w(p, b): return AP.get_bone_pose(p, b, u.AnimPoseSpaces.WORLD)
+
+def reduce_bob(c, k):
+    """Scale the pelvis vertical oscillation (around its cycle mean) by k. Feet: planted frames keep their original position,
+    swing/flight frames move down/up with the pelvis (whole-body lower bounce, not tucked legs). Legs re-solved two-bone, knee plane
+    from the original pose; thigh/calf/foot local rotations written; ik_foot re-baked by the caller."""
+    n = AL.get_num_frames(c); T = c.get_play_length()
+    orig = [AP.get_anim_pose_at_time(c, min(f * T / n, T), o) for f in range(n + 1)]
+    pel = [AL.get_bone_pose_for_frame(c, 'pelvis', f, False) for f in range(n + 1)]
+    zs = [p.translation.z for p in pel]; zm = sum(zs) / len(zs)
+    dz = [(z - zm) * (k - 1.0) for z in zs]
+    ctl = c.get_editor_property('controller')
+    ctl.set_bone_track_keys('pelvis', [u.Vector(p.translation.x, p.translation.y, p.translation.z + d) for p, d in zip(pel, dz)], [p.rotation for p in pel], [p.scale3d for p in pel])
+    new = [AP.get_anim_pose_at_time(c, min(f * T / n, T), o) for f in range(n + 1)]
+    MLb = u.MathLibrary
+    for side in ('l', 'r'):
+        th, ca, fo = 'thigh_' + side, 'calf_' + side, 'foot_' + side
+        fz = [_w(p, fo).translation.z for p in orig]; lo = min(fz)
+        th_l = [AL.get_bone_pose_for_frame(c, th, f, False) for f in range(n + 1)]
+        ca_l = [AL.get_bone_pose_for_frame(c, ca, f, False) for f in range(n + 1)]
+        fo_l = [AL.get_bone_pose_for_frame(c, fo, f, False) for f in range(n + 1)]
+        rt, rc, rf = [], [], []
+        for i in range(n + 1):
+            O_ = orig[i]; Q = new[i]
+            cw = min(1.0, max(0.0, (lo + 10.0 - fz[i]) / 8.0))          # 1 planted (<= lo+2), 0 in the air (>= lo+10)
+            H0 = _w(O_, th).translation; K0 = _w(O_, ca).translation; F0 = _w(O_, fo)
+            a = (K0 - H0).length(); b = (F0.translation - K0).length()
+            H = _w(Q, th).translation
+            Tt = F0.translation + u.Vector(0, 0, dz[i] * (1.0 - cw))
+            dv = Tt - H; d = min(max(dv.length(), 1e-3), a + b - 0.05); uu = dv * (1.0 / max(dv.length(), 1e-3))
+            pv = K0 - H0; pv = pv - uu * (pv.x * uu.x + pv.y * uu.y + pv.z * uu.z); pv = pv * (1.0 / max(pv.length(), 1e-4))
+            x = (a * a - b * b + d * d) / (2 * d); h = math.sqrt(max(a * a - x * x, 0.0))
+            K = H + uu * x + pv * h; Fp = H + uu * d
+            qth = MLb.quat_find_between_vectors(K0 - H0, K - H) * _w(O_, th).rotation
+            qca = MLb.quat_find_between_vectors(F0.translation - K0, Fp - K) * _w(O_, ca).rotation
+            l1 = _w(Q, 'pelvis').rotation.inversed() * qth; l1.normalize()
+            l2 = qth.inversed() * qca; l2.normalize()
+            l3 = qca.inversed() * F0.rotation; l3.normalize()
+            rt.append(l1); rc.append(l2); rf.append(l3)
+        for bn, loc, rots in ((th, th_l, rt), (ca, ca_l, rc), (fo, fo_l, rf)):
+            ctl.set_bone_track_keys(bn, [x.translation for x in loc], rots, [x.scale3d for x in loc])
+    return round(max(zs) - min(zs), 1), round((max(zs) - min(zs)) * k, 1)
