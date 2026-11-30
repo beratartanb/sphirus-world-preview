@@ -1,0 +1,43 @@
+# Round 23 measurements (fixed-step 30 Hz unless 'v' = variable 22-60 fps). Labels: d2023w = round-23 start, d2023p/pv = final saved p23save83.
+
+## body integrity (body20.py)
+== d2023w_walk7 (300 rows) | hipin 9.3% | kneeRev 0.0% | elbRev 3.0% | pop 0.0% | inwall 0.0%
+== d2023w_hop (143 rows) | hipin 13.3% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+== d2023w_mix (585 rows) | hipin 3.9% | kneeRev 0.0% | elbRev 3.2% | pop 0.0% | inwall 0.0%
+== d2023w_crouch (242 rows) | hipin 7.4% | kneeRev 0.0% | elbRev 1.7% | pop 0.0% | inwall 0.0%
+== d2023p_walk7 (300 rows) | hipin 3.0% | kneeRev 0.0% | elbRev 0.0% | pop 0.3% | inwall 0.0%
+== d2023p_mix (585 rows) | hipin 2.4% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+== d2023q_hop (143 rows) | hipin 4.9% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+== d2023q_stops (585 rows) | hipin 1.5% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+== d2023t_back (285 rows) | hipin 1.4% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+== d2023t_crouch (242 rows) | hipin 7.4% | kneeRev 0.0% | elbRev 2.1% | pop 0.0% | inwall 0.0%
+== d2023t_stairjog (225 rows) | hipin 3.1% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+== d2023pv_runlong2 (344 rows) | hipin 4.9% | kneeRev 0.0% | elbRev 0.0% | pop 0.0% | inwall 0.0%
+
+## hip-in cause (hipwhy23.py, round-23 start)
+== d2023w_walk7 300 {('_l', 'fmid', 'pel'): 15, ('_l', 'hand', 'pel'): 9, ('_r', 'hand', 'pel'): 3, ('_r', 'fmid', 'pel'): 2}
+
+## pelvis sway (sway23.py): hip sway layer on (d2023q) vs off (d2023p)
+== d2023q_mix walk side 8.4 cm (clip 4.0) roll 16.5 deg (clip 8.2) | jog side 6.0 cm (clip 2.4) roll 17.4 deg (clip 10.0) | sprint side 7.7 cm (clip 3.1) roll 18.1 deg (clip 12.1)
+== d2023p_mix walk side 4.2 cm (clip 4.1) roll 8.4 deg (clip 8.3) | jog side 2.5 cm (clip 2.4) roll 10.2 deg (clip 10.1) | sprint side 3.1 cm (clip 3.1) roll 12.0 deg (clip 12.3)
+== d2023pv_runlong2 jog side 2.8 cm (clip 2.8) roll 10.1 deg (clip 10.0) | sprint side 3.0 cm (clip 3.0) roll 11.5 deg (clip 11.5)
+
+## foot jitter, variable frame time (jit23b.py): no compensation (d2023rv) vs saved (d2023pv)
+== d2023rv_runlong2 jog: foot_l 8.64/4.91(x1.8) r3.64 foot_r 8.71/4.44(x2.0) r3.24
+== d2023rv_runlong2 sprint: foot_l 10.75/6.67(x1.6) r5.04 foot_r 11.44/6.68(x1.7) r5.32
+== d2023pv_runlong2 jog: foot_l 5.43/4.91(x1.1) r2.78 foot_r 4.45/4.43(x1.0) r2.37
+== d2023pv_runlong2 sprint: foot_l 6.66/6.67(x1.0) r3.88 foot_r 6.75/6.68(x1.0) r4.01
+
+## stride / slide (slide23.py)
+d2023w_walk7     walk v 149 | stance slide p50 7 p90 33 cm/s | step 78 cm | cadence 117 /min (10 steps)
+d2023f_walk7     walk v 150 | stance slide p50 15 p90 37 cm/s | step 75 cm | cadence 121 /min (9 steps)
+d2023p_walk7     walk v 150 | stance slide p50 8 p90 30 cm/s | step 79 cm | cadence 117 /min (9 steps)
+d2023p_mix       walk v 154 | stance slide p50 7 p90 28 cm/s | step 65 cm | cadence 133 /min (6 steps)
+
+## wall press wrist (palm21.py) - three variants, identical
+  hand_l n28 | palm.wallN -0.80 (want -1) | finger.up +0.94 | finger.fwd -0.17 | wrist bend 75 deg | hand height 122 cm
+  hand_r n38 | palm.wallN -0.73 (want -1) | finger.up +0.66 | finger.fwd -0.61 | wrist bend 99 deg | hand height 127 cm
+  hand_l n26 | palm.wallN -0.78 (want -1) | finger.up +0.91 | finger.fwd -0.06 | wrist bend 72 deg | hand height 121 cm
+  hand_r n40 | palm.wallN -0.69 (want -1) | finger.up +0.58 | finger.fwd -0.47 | wrist bend 93 deg | hand height 125 cm
+  hand_l n31 | palm.wallN -0.80 (want -1) | finger.up +0.93 | finger.fwd -0.21 | wrist bend 76 deg | hand height 123 cm
+  hand_r n38 | palm.wallN -0.72 (want -1) | finger.up +0.66 | finger.fwd -0.60 | wrist bend 98 deg | hand height 127 cm
