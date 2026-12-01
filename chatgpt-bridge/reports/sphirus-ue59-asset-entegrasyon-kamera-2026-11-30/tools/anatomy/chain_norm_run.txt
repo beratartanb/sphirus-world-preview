@@ -1,0 +1,12 @@
+# chain_norm_run.txt: run chain_norm on every zone clip (anat/zone_clips.json) that no PoseSearch database uses. Param DRY (default True), ONLY (list).
+import unreal as u, json
+exec(open(u.Paths.project_dir()+'Tools/Anatomy_20261201/chain_norm.py').read())
+d=json.load(open(u.Paths.project_saved_dir()+'UE59Work/anat/zone_clips.json')); res=[]
+for k in sorted(d):
+    s=d[k]['seqs'][0]
+    if s[4]: res.append({'clip':s[0].split('/')[-1],'skip':'in PoseSearch DB'}); continue
+    if globals().get('ONLY') and k not in ONLY: continue
+    try: res.append(chain_norm(s[0], dry=globals().get('DRY',True)))
+    except Exception as e: res.append({'clip':s[0].split('/')[-1],'err':str(e)[:200]})
+open(u.Paths.project_saved_dir()+'UE59Work/anat/chain_norm_'+('dry' if globals().get('DRY',True) else 'run')+'.json','w').write(json.dumps(res))
+str((len(res), sum(1 for r in res if r.get('changed')), [r for r in res if r.get('err')][:3]))

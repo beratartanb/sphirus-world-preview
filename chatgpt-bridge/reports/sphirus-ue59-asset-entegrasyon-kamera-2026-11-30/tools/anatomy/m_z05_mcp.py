@@ -1,3 +1,4 @@
+# (v10 2026-12-01: the zone ticks AFTER the pawn and BEFORE its mesh, so the pawn samples the driver hands before the join shift moves the capsule)
 # m_z05_mcp.py: BP_Sph_TravZone v5 (2026-12-01, anatomy pass). Same single owner; fixes measured root causes of the lab traversal defects:
 #  1. gaps: the next montage was started after the previous one had ended (>= 1 frame of the locomotion pose every step) -> montages hold their
 #     last frame (auto blend-out off) and the zone polls position >= length, then plays the next with a linear blend BT.
@@ -18,9 +19,11 @@ if '--vars' in sys.argv:
     for n, t in (('FixK', 'String'), ('TravK', 'String'), ('FixV', 'Vector'), ('TravV', 'Vector')):
         print(n, str(T('BlueprintToolsets.BlueprintToolset.AddVariable', dict(B, name=n, typeName=t, options={'containerType': 'Array'})))[:80])
     print('CamKind', str(T('BlueprintToolsets.BlueprintToolset.AddVariable', dict(B, name='CamKind', typeName='int', options={'category': 'Zone'})))[:80]); T('BlueprintToolsets.BlueprintToolset.SetVariableInstanceEditable', dict(B, variableName='CamKind', bInstanceEditable=True))
+    for n, t in (('FixT', 'float'), ('FixS', 'Vector')): print(n, str(T('BlueprintToolsets.BlueprintToolset.AddVariable', dict(B, name=n, typeName=t, options={'containerType': 'Array'})))[:80])
     for n, t in (('Trig', 'int'), ('NatR', 'float'), ('Hold', 'float'), ('Pre', 'Vector')):
         print(n, str(T('BlueprintToolsets.BlueprintToolset.AddVariable', dict(B, name=n, typeName=t, options={'category': 'Zone'} if n in ('Trig', 'NatR') else {})))[:80])
     for v in ('Trig', 'NatR'): T('BlueprintToolsets.BlueprintToolset.SetVariableInstanceEditable', dict(B, variableName=v, bInstanceEditable=True))
+    print('Grip', str(T('BlueprintToolsets.BlueprintToolset.AddVariable', dict(B, name='Grip', typeName='float', options={'category': 'Zone'})))[:80]); T('BlueprintToolsets.BlueprintToolset.SetVariableInstanceEditable', dict(B, variableName='Grip', bInstanceEditable=True))
     print('COMPILE', str(T('BlueprintToolsets.BlueprintToolset.CompileBlueprint', {'blueprint': {'refPath': BP}, 'bWarningsAsErrors': False}))[:200])
 def K(name): return '(struct :`KeyName` "%s")' % name
 def down(*keys): return '(or ' + ' '.join('(`PlayerController.IsInputKeyDown` _pcon %s)' % K(k) for k in keys) + ' false)'
@@ -68,6 +71,9 @@ DSL = r'''
         (set `self.Hold` 0.0)
         (set `self.Busy` true)
         (set `self.Who` _pc)
+        (`Actor.AddTickPrerequisiteActor` self _pc)
+        (set `/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player.TZ_Grip` (`self.Grip`) (cast `/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player` _pc))
+        (`ActorComponent.AddTickPrerequisiteActor` (`Character.Mesh` _pc) self)
         (set `self.Idx` 0)
         (set `self.Exiting` false)
         (set `self.Grid` false)
@@ -107,6 +113,10 @@ DSL = r'''
   (set `self.Sh` (* (`self.Sh`) (- 1.0 _f0)))
   (set `self.ShT` (- (`self.BT`) (`GameplayStatics.GetWorldDeltaSeconds`)))
   (`Character.PlayAnimMontage` (`self.Who`) (`self.Nxt`) 1.0 "None")
+  (if (>= _i 0)
+    (if (> (`|GetArrayItem` (`self.FixT`) _i) 0.01)
+      (`AnimInstance.Montage_SetPosition` (`SkeletalMeshComponent.GetAnimInstance` (`Character.Mesh` (`self.Who`))) (`self.Nxt`) (`|GetArrayItem` (`self.FixT`) _i))
+      (set `self.P0` (- (`self.P0`) (`KismetMathLibrary.GreaterGreater_VectorRotator` (`|GetArrayItem` (`self.FixS`) _i) _rot)))))
   (set `self.Prev` (`self.Nxt`)))
 
 (event `ZChain`
@@ -152,6 +162,9 @@ DSL = r'''
   (set `self.Sh` (`KismetMathLibrary.MakeVector` 0.0 0.0 0.0))
   (`Actor.SetActorEnableCollision` (`self.Who`) true)
   (`CharacterMovementComponent.SetMovementMode` (`Character.CharacterMovement` (`self.Who`)) "MOVE_Walking" 0)
+  (`ActorComponent.RemoveTickPrerequisiteActor` (`Character.Mesh` (`self.Who`)) self)
+  (`Actor.RemoveTickPrerequisiteActor` self (`self.Who`))
+  (set `/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player.TZ_Grip` 0.0 (cast `/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player` (`self.Who`)))
   (`Controller.ResetIgnoreMoveInput` (`GameplayStatics.GetPlayerController` 0))
   (set `/Game/Sphirus/Player/Camera/AC_Sph_Camera.TravKind` 0 (`/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player.SphCamera` (cast `/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player` (`self.Who`))))
   (set `self.Busy` false))
@@ -166,7 +179,7 @@ DSL = r'''
     (elif (or _done (== _m (`self.MIdle`)))
     (bind _hp (cast `/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player` (`self.Who`)))
     (bind _ri (`/Game/Sphirus/CharacterLab/Hazel_20261106/Playable/BP_HybridA_Player.GR_RawIn` _hp))
-    (bind _ly (`KismetMathLibrary.Dot_VectorVector` _ri (`Actor.GetActorForwardVector` (`self.Who`))))
+    (bind _ly (`KismetMathLibrary.Dot_VectorVector` _ri (`KismetMathLibrary.GetForwardVector` (`KismetMathLibrary.MakeRotator` 0.0 0.0 (.yaw (`Controller.GetControlRotation` _pcon))))))
     (bind _lx (`KismetMathLibrary.Dot_VectorVector` _ri (`Actor.GetActorRightVector` (`self.Who`))))
     (if (and (or RIGHT (> _lx 0.5)) (< (`self.PX`) (`self.XMax`)) HAS_R)
         PLAY_R
@@ -215,6 +228,7 @@ if '--data' in sys.argv:
         'bp = u.load_asset(%r); cdo = u.get_default_object(bp.generated_class())' % PA,
         "fk = sorted(d['fix']); tk = sorted(d['trav'])",
         "cdo.set_editor_property('FixK', fk); cdo.set_editor_property('FixV', [u.Vector(*d['fix'][k]) for k in fk])",
+        "cdo.set_editor_property('FixT', [float(d.get('fixt', {}).get(k, 0.0)) for k in fk]); cdo.set_editor_property('FixS', [u.Vector(*d.get('fixs', {}).get(k, [0, 0, 0])) for k in fk])",
         "cdo.set_editor_property('TravK', tk); cdo.set_editor_property('TravV', [u.Vector(*d['trav'][k]) for k in tk]); cdo.set_editor_property('BT', 0.1); cdo.set_editor_property('NatR', 75.0)",
         'bp.modify()',
         "str((len(cdo.get_editor_property('FixK')), len(cdo.get_editor_property('TravV')), cdo.get_editor_property('BT')))"])

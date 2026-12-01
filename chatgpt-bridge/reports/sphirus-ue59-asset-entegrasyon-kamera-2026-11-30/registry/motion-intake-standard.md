@@ -54,3 +54,28 @@ height over the capsule bottom).
 `lab_test2.txt` (72 zones: started, end mode WALK, not crouched, pelvis 70-100 cm over the capsule bottom) + `run_loco.txt` chains
 (walk -> crouch -> stand -> run -> jump -> land -> sprint -> slide) with `a_reg.py`, `a_seg.py`, `a_sway.py` + natural entries `run_nat.txt`.
 Report TECHNICAL results separately from visual / game-feel acceptance (user).
+
+## 8. Additions (later on 2026-12-01)
+- ROOT YAW CONTRACT: when the body turns, the root turns (`audit_yaw.py`: hip-line heading change vs root yaw change; fix `yaw_norm.py`, snap with
+  `yaw_scale`). A clip that turns the body with a fixed root makes every later join 90-180 deg wrong.
+- JOIN FIT: when the end pose of A and the first frame of B differ, look for the frame of B that continues A (`join_fit.py`) and enter B there
+  (`OFFS` in `zone_data.py` -> FixT / FixS). If no frame fits (> ~35 cm with the contact limbs matched), the two clips are not a sequence: do not chain them.
+- CONTACT OWNER ORDER for the visible hands: traversal (TZ_W) > ledge hang (LH_A*) > EnviroSense (ES_A*) > own wall touch (EN_*) > crouch.
+  EnviroSense objects need the character within ~45 cm (sensor zones); the pack handrail's axis is the UP vector of its mesh.
+- PHYSICAL TIERS on landing stay separate: light land, heavy land, physics fall (FL_LandV), trip / stumble (CT_*). A pack landing clip never replaces
+  the physics fall; test drops for at least 10 s (get-up takes ~7 s).
+
+## 9. Visual contact audit and chain root contract (2026-12-01, visual pass)
+- LOOK, then measure. A hold pose is accepted only after `vis_zone.txt` shots of ONE paused frame (visible body side / back / quarter, the driver
+  mannequin from the same cameras, both hands close) AND the signed distances in `anat/vis/<label>.json` (bones: hand 3-5 cm, fingers 0-2 cm, ball 3-8 cm
+  from the surface; a negative value is inside the prop). If the DRIVER shot is already wrong, the prop or the clip chain is wrong - not the body.
+- CHAIN ROOT CONTRACT (replaces large runtime join shifts): every clip of a root-motion chain has its root under the pelvis (`chain_norm.py`).
+  New zone clip -> add it to the zone spec, run `zone_clips.txt`, `chain_norm_run.txt`, `zone_resample.txt`, `zone_data.py`, `m_z05_mcp.py --data`.
+  A join fix over ~15 cm after that is a real pose difference: find the entry frame (`join_fit.py`) or do not chain the two clips.
+- PROPS FOLLOW CONTACT BONES of the driver in the hold pose, not root travel: surface = finger / toe line. Pack clips grip lips BELOW the walk surface
+  (PAS2 braced hang 13 cm, UT ledge hang 31.5 cm): build the lip, do not move the character.
+- TICK ORDER: an actor that moves the pawn's capsule for an animation must tick after the pawn and before the pawn's mesh; otherwise the pawn reads
+  bone sockets as old pose + new capsule.
+- Hand pin = position AND world rotation of the driver hand (PalmL / PalmR), per hand, only while the hand is planted or raised (`m_p07_mcp.py`).
+- Finger poses come from the MetaHuman Hand Pack through `hp_make.txt`; the grip is applied only while a hand is planted (zone `Grip`).
+- Self-overlap: `a_self.py <label>` (limb capsules, driver vs visible). Overlap that exists only on the visible body is a proportion / pin problem.

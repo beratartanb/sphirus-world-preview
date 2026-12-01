@@ -10,6 +10,8 @@ def rz(v, a): c, s = math.cos(a), math.sin(a); return [v[0] * c - v[1] * s, v[0]
 def yaw_of(q): return math.atan2(2 * (q[3] * q[2] + q[0] * q[1]), 1 - 2 * (q[1] * q[1] + q[2] * q[2]))
 def sim(seq, end=True):
     p = [0.0, 0.0, 0.0]; psi = 0.0; prev = None; low = 0.0; hands = []; feet = []; path = []
+    f = D['fix'].get('None>' + mont(seq[0]))
+    if f: p = [p[k] + f[k] for k in range(3)]
     for c in seq:
         C = clip(c)
         if prev:

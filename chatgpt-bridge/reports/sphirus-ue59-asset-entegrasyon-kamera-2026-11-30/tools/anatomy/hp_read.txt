@@ -1,0 +1,25 @@
+# hp_read.txt (read only): dump MetaHuman Hand Pack Control Rig pose assets (/Game/MetaHumanHandPack/Hands/CRPose_MH_*) -> anat/hp_poses.json
+# {pose: {control: [tx,ty,tz, qx,qy,qz,qw] local transform, ...}}; also prints the API that worked.
+import unreal as u, json, re
+ar=u.AssetRegistryHelpers.get_asset_registry(); out={}; how=''
+ads=[a for a in ar.get_assets_by_path('/Game/MetaHumanHandPack/Hands', recursive=True)]
+for ad in ads:
+    a=ad.get_asset(); nm=str(ad.asset_name); d={}
+    try:
+        names=[str(n) for n in a.get_control_names()]
+    except Exception as e: names=[]; how+=' names_err:'+str(e)[:80]
+    try:
+        p=a.get_editor_property('pose'); cc=p.get_editor_property('copy_of_controls'); how='copy_of_controls'
+        for c in cc:
+            t=c.get_editor_property('local_transform'); q=t.rotation; ot=c.get_editor_property('offset_transform'); oq=ot.rotation
+            d[str(c.get_editor_property('name'))]={'l':[round(t.translation.x,3),round(t.translation.y,3),round(t.translation.z,3),round(q.x,5),round(q.y,5),round(q.z,5),round(q.w,5)],
+                'o':[round(ot.translation.x,3),round(ot.translation.y,3),round(ot.translation.z,3),round(oq.x,5),round(oq.y,5),round(oq.z,5),round(oq.w,5)],
+                'type':str(c.get_editor_property('control_type')),'parent':str(c.get_editor_property('parent_key').get_editor_property('name')) if hasattr(c.get_editor_property('parent_key'),'get_editor_property') else ''}
+    except Exception as e:
+        how+=' prop_err:'+str(e)[:120]
+        try:
+            tx=a.export_text() if hasattr(a,'export_text') else ''; d={'_text':tx[:3000]}
+        except Exception as e2: d={'_err':str(e2)[:200]}
+    out[nm]={'names':names,'ctl':d}
+open(u.Paths.project_saved_dir()+'UE59Work/anat/hp_poses.json','w').write(json.dumps(out))
+str((len(out), how[:300], [m for m in dir(ads[0].get_asset()) if not m.startswith('_')][:60]))

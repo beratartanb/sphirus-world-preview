@@ -16,6 +16,8 @@ Durum etiketleri: **TEKNİK-PASS** (ölçüldü/doğrulandı), **ÇALIŞMA ZAMAN
 | Paket hareketleri karaktere (EK5) | zıplama/düşme/iniş/çömelme/kayma = 8 paket MM veritabanı (X_*), CMC kayma durumu; diğer 69 demo özelliği = BP_Sph_TravZone bölgeleri, L_Sph_TraversalLab (z -20000, evin altında) | TEKNİK-PASS (PIE 69/69), KULLANICI KABULÜ BEKLİYOR |
 | Işık, girdi bölgeleri, eşli hareketler, eski kod silme, FPS (EK6) | alan ışığı + sis gizleme; 5 girdiyle kontrol edilen asılma/tırmanma bölgesi; 3 eşli hareket; 27 kendi hareket ifadesi silindi; çömelme 131; 25/60/120 FPS aynı sonuç | TEKNİK-PASS, KULLANICI KABULÜ BEKLİYOR |
 | EK7: kök neden, anatomi, doğal girdiler, kamera yönetmeni v1 | — | `EK7_2026-12-01_kok_neden_anatomi_traversal_kamera.md` |
+| EK8: açık kalanlar (EnviroSense bağlandı, kamera v2, zincir/dönüş düzeltmeleri, fiziksel düşme, FPS / ev / paket testleri) | — | `EK8_2026-12-01_acik_kalanlar_envirosense_kamera_testler.md` |
+| EK9: görsel geçiş (el savrulması, bilek dönüşü, klip kök normalizasyonu, nesnelerin temas noktalarına göre yeniden ölçülendirilmesi, MetaHuman el pozu kütüphanesi) | — | `EK9_2026-12-01_gorsel_gecis_hizalama_eller.md` |
 | Kalça salınımı azaltma | 3 seviye ölçüldü; göğüs ve karşı rotasyon korunuyor, bacaklar orijinal ayak temasına yeniden çözüldü | TEKNİK-PASS, KULLANICI KABULÜ BEKLİYOR |
 | Korkulu / gizli yürüyüş durumu | Stil veritabanları + mevcut ABP yeniden eşleme yolu PIE'de çalıştı | ÇALIŞMA ZAMANI-PASS; oynanış durumuna (tetikleyici) bağlı DEĞİL |
 | Parkour Vol2 → sürücü iskelet | 64 klip `SphP_*` | TEKNİK-PASS; oyuna bağlı değil |

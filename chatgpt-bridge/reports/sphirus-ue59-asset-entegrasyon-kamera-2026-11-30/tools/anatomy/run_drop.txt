@@ -1,0 +1,20 @@
+# run_drop.txt (PIE): drop the pawn from H cm (optionally with forward speed VX) and record until T seconds. Params LABEL, H, T, optional VX, SET (pawn vars)
+import unreal as u, asyncio, json, math
+exec(open(r'C:\Users\berat\Documents\Unreal Projects\sphirus_UE59\Tools\Anatomy_20261201\anat_rec.py').read())
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0); cm=pawn.get_editor_property('character_movement')
+async def wait(s):
+    t0=u.GameplayStatics.get_time_seconds(w)
+    while u.GameplayStatics.get_time_seconds(w)-t0<s: await asyncio.sleep(0.02)
+for k,v in globals().get('SET',{}).items(): pawn.set_editor_property(k,v)
+st=globals().get('START',(-1200.0,500.0))
+pawn.set_actor_location(u.Vector(st[0],st[1],-20000+92),False,True); pawn.set_actor_rotation(u.Rotator(0,0,0),True); await wait(0.8)
+AR.start(LABEL, globals().get('PV',()), ('CurrentSelectedDatabase','MovementMode'), globals().get('BV',())); await wait(0.2)
+pawn.set_actor_location(u.Vector(st[0],st[1],-20000+92+H),False,True)
+if globals().get('VX'): cm.set_editor_property('velocity',u.Vector(VX,0,0))
+t0=u.GameplayStatics.get_time_seconds(w); modes=[]; last=None; vmin=0
+while u.GameplayStatics.get_time_seconds(w)-t0<T:
+    m=str(cm.get_editor_property('movement_mode')).split('.')[-1].split(':')[0]; vmin=min(vmin,pawn.get_velocity().z)
+    if m!=last: modes.append((round(u.GameplayStatics.get_time_seconds(w)-t0,2),m[5:])); last=m
+    await asyncio.sleep(0.02)
+n=AR.stop(); p=pawn.get_actor_location()
+json.dumps({'modes':modes,'vz_min':round(vmin),'end_z':round(p.z+20000-88),'mont':pawn.get_current_montage().get_name() if pawn.get_current_montage() else ''})

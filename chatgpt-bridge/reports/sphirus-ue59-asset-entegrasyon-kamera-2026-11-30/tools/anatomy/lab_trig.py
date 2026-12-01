@@ -25,5 +25,8 @@ for a in EAS.get_all_level_actors():
     elif any(x in zn for x in ('Hang', 'Freehang', 'LedgeGrab', 'BarelyMadeIt', 'WallSlide', 'QuickDropBelow')): ck = 3
     elif t == 0 and any(x in zn for x in ('Flip', 'Roll', 'Cartwheel', 'handspring', 'Slide', 'Fall', 'Hole', 'JumpDown')): ck = 5
     a.set_editor_property('CamKind', ck)
+    # finger grip while a hand is planted (pawn TZ_Grip): 1.0 = bar / rung, 0.7 = ledge / pole / chain-link, 0.6 = wall holds, 0 = clip fingers
+    gr = 1.0 if any(x in zn for x in ('Ladder', 'BarSwing', 'ZipLine')) else (0.7 if any(x in zn for x in ('Pole', 'Hang', 'Freehang', 'LedgeGrab', 'BarelyMadeIt', 'Fence345', 'DoubleTicTac', 'QuickDropBelow', 'Paired_PullUp')) else (0.6 if any(x in zn for x in ('WallClimb', 'CliffClimb')) else 0.0))
+    a.set_editor_property('Grip', gr)
     a.set_editor_property('Trig', t); a.set_editor_property('NatR', 90.0 if t == 1 else 75.0); out[t].append(zn)
 TRIG = {k: (len(v), sorted(v)) for k, v in out.items()}

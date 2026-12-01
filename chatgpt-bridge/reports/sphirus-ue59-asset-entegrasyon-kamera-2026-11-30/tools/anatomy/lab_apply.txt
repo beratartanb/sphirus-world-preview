@@ -8,6 +8,8 @@ elif STEP == 'grid':
     exec(open(u.Paths.project_dir() + 'Tools/Anatomy_20261201/lab_grid2.py', encoding='utf-8').read()); out = OUT
 elif STEP == 'refit':
     exec(open(u.Paths.project_dir() + 'Tools/Anatomy_20261201/lab_refit.py', encoding='utf-8').read()); out = (REFIT[0], REFIT[1], REFIT[2][:14])
+elif STEP == 'es':
+    exec(open(u.Paths.project_dir() + 'Tools/Anatomy_20261201/lab_es.py', encoding='utf-8').read()); out = OUT
 elif STEP == 'trig':
     exec(open(u.Paths.project_dir() + 'Tools/Anatomy_20261201/lab_trig.py', encoding='utf-8').read()); out = TRIG
 else:

@@ -1,0 +1,80 @@
+# vis_zone.txt (PIE): VISUAL audit of one zone. Params: ZN, SEQ, LABEL, TOTAL, optional ENTRY, MODE, VIEWS, HANDS (bool), DRV (bool).
+# SEQ steps: (key, seconds) | ('W*', s) | ('wait', s) | ('vshot', name). A vshot PAUSES the game and captures the same pose from several views:
+#   visible body: side / back / quarter; driver mannequin (visible body hidden): side / back; close-ups of both hands; and measures the contact
+#   distance of palms / fingers / balls / knees to the nearest world geometry (0 = inside the geometry). Output: anat/shot/<LABEL>_<name>_*.png,
+#   anat/vis/<LABEL>.json
+import unreal as u, asyncio, json, base64, math, os
+exec(open(r'C:\Users\berat\Documents\Unreal Projects\sphirus_UE59\Tools\Anatomy_20261201\anat_rec.py').read())
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0); cm=pawn.get_editor_property('character_movement')
+zones={a.get_editor_property('ZoneName'):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+DM=pawn.get_editor_property('mesh'); VM=[c for c in pawn.get_components_by_class(u.SkeletalMeshComponent) if c.get_name()=='Manny'][0]
+async def key(k,d): await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':k},'value':u.Vector(1,0,0)}],durationSeconds=d)
+async def wait(s):
+    t0=u.GameplayStatics.get_time_seconds(w)
+    while u.GameplayStatics.get_time_seconds(w)-t0<s: await asyncio.sleep(0.02)
+SD=u.Paths.project_saved_dir()+'UE59Work/anat/shot/'; os.makedirs(SD,exist_ok=True); VD=u.Paths.project_saved_dir()+'UE59Work/anat/vis/'; os.makedirs(VD,exist_ok=True)
+async def cap(name, cam, tgt, fov=50.0, size=(640,800)):
+    d=(tgt[0]-cam[0],tgt[1]-cam[1],tgt[2]-cam[2]); ry=math.degrees(math.atan2(d[1],d[0])); rp=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1])))
+    r=await call_tool('SceneCaptureToolset.SceneCaptureToolset.Capture',world=w,camera={'location':{'x':cam[0],'y':cam[1],'z':cam[2]},'rotation':{'pitch':rp,'yaw':ry,'roll':0.0},'projectionMode':'Perspective','fOV':fov},mode=globals().get('MODE','Unlit'),options={'width':size[0],'height':size[1],'screenPercentage':1.0,'visualizationSubMode':''})
+    img=r['image'] if isinstance(r,dict) else getattr(r,'image',None)
+    if isinstance(img,dict): img=img.get('data')
+    if isinstance(img,str): open(SD+LABEL+'_'+name+'.png','wb').write(base64.b64decode(img))
+def zf(off, base):   # (forward, right, up) in the zone frame -> world
+    yaw=math.radians(z.get_actor_rotation().yaw); return (base[0]+off[0]*math.cos(yaw)-off[1]*math.sin(yaw), base[1]+off[0]*math.sin(yaw)+off[1]*math.cos(yaw), base[2]+off[2])
+def v3(v): return (v.x,v.y,v.z)
+# SIGNED distance to the lab props (static mesh actors built from the engine cube / cylinder): > 0 outside, < 0 = depth inside the prop.
+PROPS=[]
+for a in u.GameplayStatics.get_all_actors_of_class(w,u.StaticMeshActor):
+    c=a.get_editor_property('static_mesh_component'); sm=c.get_editor_property('static_mesh')
+    if not sm: continue
+    mn,mx=c.get_local_bounds(); T=c.get_world_transform(); s=T.scale3d
+    PROPS.append((a.get_actor_label(), T.inverse(), ((mn.x+mx.x)/2,(mn.y+mx.y)/2,(mn.z+mx.z)/2), ((mx.x-mn.x)/2,(mx.y-mn.y)/2,(mx.z-mn.z)/2), (abs(s.x),abs(s.y),abs(s.z)), 'Cylinder' in sm.get_name(), v3(a.get_actor_location()), max(mx.x-mn.x,mx.y-mn.y,mx.z-mn.z)*max(abs(s.x),abs(s.y),abs(s.z))))
+def sdf(P, pr):
+    q=u.MathLibrary.transform_location(pr[1],P); l=(q.x-pr[2][0],q.y-pr[2][1],q.z-pr[2][2]); h=pr[3]; s=pr[4]
+    if pr[5]: d=((math.hypot(l[0],l[1])-h[0])*s[0], (abs(l[2])-h[2])*s[2])
+    else: d=tuple((abs(l[i])-h[i])*s[i] for i in range(3))
+    o=math.sqrt(sum(max(x,0.0)**2 for x in d)); return o if o>0 else max(d)
+def near(pt, rad=60.0):
+    P=u.Vector(*pt); best=None
+    for pr in PROPS:
+        if abs(pt[0]-pr[6][0])>pr[7]+rad or abs(pt[1]-pr[6][1])>pr[7]+rad: continue
+        if pr[0].startswith('Floor') or 'Label' in pr[0]: continue
+        d=sdf(P,pr)
+        if d<rad and (best is None or d<best[0]): best=(round(d,1), pr[0])
+    return best
+VOUT={}
+def contacts(mesh):
+    o={}
+    for b in ('hand_l','hand_r','middle_01_l','middle_01_r','middle_03_l','middle_03_r','ball_l','ball_r','foot_l','foot_r','calf_l','calf_r','lowerarm_l','lowerarm_r','pelvis','spine_05','head'):
+        o[b]=near(v3(mesh.get_socket_location(b)))
+    return o
+async def vshot(name):
+    u.GameplayStatics.set_game_paused(w,True); await asyncio.sleep(0.15)
+    pel=v3(VM.get_socket_location('pelvis')); tgt=(pel[0],pel[1],pel[2]+12)
+    views=globals().get('VIEWS',{'side':(-40.0,300.0,20.0),'back':(-300.0,40.0,40.0),'q':(-200.0,-220.0,90.0)})
+    for vn,off in views.items(): await cap(name+'_V_'+vn, zf(off,tgt), tgt)
+    if globals().get('HANDS',True):
+        for s,sg in (('l',-1.0),('r',1.0)):
+            h=v3(VM.get_socket_location('hand_'+s)); m=v3(VM.get_socket_location('middle_01_'+s)); c=((h[0]+m[0])/2,(h[1]+m[1])/2,(h[2]+m[2])/2)
+            await cap(name+'_V_hand_'+s, zf((-6.0,sg*46.0,8.0),c), c, 38.0, (512,512))
+    VOUT[name]={'V':contacts(VM),'D':contacts(DM),'mont':str(DM.get_anim_instance().get_current_active_montage().get_name()) if DM.get_anim_instance().get_current_active_montage() else '', 'cap':v3(pawn.get_actor_location()), 'zone':v3(z.get_actor_location())}
+    if globals().get('DRV',True):
+        VM.set_visibility(False,True); DM.set_visibility(True,False); DM.set_hidden_in_game(False,False); await asyncio.sleep(0.12)
+        for vn in ('side','back'):
+            if vn in views: await cap(name+'_D_'+vn, zf(views[vn],tgt), tgt)
+        DM.set_visibility(False,False); DM.set_hidden_in_game(True,False); VM.set_visibility(True,True); await asyncio.sleep(0.05)
+    u.GameplayStatics.set_game_paused(w,False)
+z=zones[ZN]; zl=z.get_actor_location()
+st=globals().get('STARTOFF',(-60.0,0.0,95.0)); sp=zf(st,(zl.x,zl.y,zl.z))
+pawn.set_actor_location(u.Vector(*sp),False,True); pawn.set_actor_rotation(u.Rotator(0,0,z.get_actor_rotation().yaw),True)
+await wait(0.6); AR.start(LABEL, globals().get('PV',()), globals().get('AV',()), globals().get('BV',()), globals().get('CV',())); await wait(0.3); t0=u.GameplayStatics.get_time_seconds(w)
+await key('LeftMouseButton',0.1); await wait(globals().get('ENTRY',2.2))
+for k,d in SEQ:
+    if k=='W*': asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'W'},'value':u.Vector(1,0,0)}],durationSeconds=d))
+    elif k=='wait': await wait(d)
+    elif k=='vshot': await vshot(d)
+    else: await key(k,d)
+while z.get_editor_property('Busy') and u.GameplayStatics.get_time_seconds(w)-t0<TOTAL: await asyncio.sleep(0.02)
+await wait(1.0); n=AR.stop(); p=pawn.get_actor_location()
+open(VD+LABEL+'.json','w').write(json.dumps(VOUT))
+json.dumps({'n':n,'end':[round(p.x-zl.x),round(p.y-zl.y),round(p.z-zl.z)],'vis':VOUT})

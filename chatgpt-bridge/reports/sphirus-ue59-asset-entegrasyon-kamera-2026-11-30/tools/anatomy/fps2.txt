@@ -1,0 +1,69 @@
+# fps2.txt (PIE): frame-rate battery for the zone player v9 + jump tiers. Params TAG, PARTS (list). Game-time waits, inputs scaled by the measured
+# game/real ratio (fixed-step editors run slower than real time). Results appended to Saved/UE59Work/anat/fps2.json[TAG].
+import unreal as u, asyncio, json, os, time, math
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0); cm=pawn.get_editor_property('character_movement')
+IA={n:u.load_asset('/Game/Sphirus/Player/Input/'+n) for n in ('IA_Sph_Move','IA_Sph_Gait','IA_Sph_Jump','IA_Sph_Crouch')}
+zones={a.get_editor_property('ZoneName'):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+def gt(): return u.GameplayStatics.get_time_seconds(w)
+g0=gt(); r0=time.perf_counter(); await asyncio.sleep(1.0)
+RATIO=max(0.05,(gt()-g0)/max(1e-3,time.perf_counter()-r0))
+async def wait(s):
+    t0=gt()
+    while gt()-t0<s: await asyncio.sleep(0.01)
+def hold(action, vec, s): return asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA[action],'value':u.Vector(*vec)}],durationSeconds=s/RATIO))
+async def key(k,s): await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':k},'value':u.Vector(1,0,0)}],durationSeconds=s/RATIO)
+async def place(x,y,z,yaw=0.0):
+    pawn.set_actor_location(u.Vector(x,y,z),False,True); pawn.set_actor_rotation(u.Rotator(0,0,yaw),True)
+    u.GameplayStatics.get_player_controller(w,0).set_control_rotation(u.Rotator(0,-10,yaw)); await wait(0.8)
+res={}
+async def zone_end(z, tmax):
+    t0=gt(); seen=False; zm=-1e9
+    while gt()-t0<tmax:
+        b=z.get_editor_property('Busy'); seen=seen or b; zm=max(zm,pawn.get_actor_location().z)
+        if seen and not b: break
+        await asyncio.sleep(0.01)
+    await wait(0.15); p=pawn.get_actor_location(); zl=z.get_actor_location()
+    return (int(seen), round(p.x-zl.x), round(p.y-zl.y), round(p.z-zl.z-88), round(zm-zl.z-88))
+if 'ladder' in PARTS:
+    z=zones['Grid_Ladder']; zl=z.get_actor_location(); await place(zl.x-200,zl.y,zl.z+95)
+    t0=gt(); hold('IA_Sph_Move',(0,1,0),11.0)      # one continuous forward hold: walk in (0.2 s into the ladder starts it), climb, top exit
+    seen=False; top=None
+    while gt()-t0<24:
+        b=z.get_editor_property('Busy'); seen=seen or b
+        if seen and not b: break
+        await asyncio.sleep(0.005)
+    p=pawn.get_actor_location(); res['ladder_nat']=(int(seen), round(p.x-zl.x), round(p.z-zl.z-88), round(gt()-t0,2))
+    t1=gt()
+    while gt()-t1<22 and (gt()-t0<11.5 or str(cm.get_editor_property('movement_mode')).find('WALKING')<0 or pawn.get_current_montage()): await asyncio.sleep(0.05)
+if 'chain' in PARTS:
+    z=zones['Ladder_Up']; zl=z.get_actor_location(); await place(zl.x-60,zl.y,zl.z+95); await key('LeftMouseButton',0.1); res['ladder_chain']=await zone_end(z,14)
+if 'fence' in PARTS:
+    z=zones['Fence91']; zl=z.get_actor_location(); await place(zl.x-420,zl.y,zl.z+95)
+    hold('IA_Sph_Move',(0,1,0),2.2); hold('IA_Sph_Gait',(1,0,0),2.2); t0=gt(); j=None
+    while gt()-t0<3.0 and not z.get_editor_property('Busy'):
+        if j is None and pawn.get_actor_location().x>zl.x-45: j=1; asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'SpaceBar'},'value':u.Vector(1,0,0)}],durationSeconds=0.1))
+        await asyncio.sleep(0.005)
+    res['fence_nat']=await zone_end(z,8)
+if 'braced' in PARTS:
+    z=zones['Grid_BracedHang']; zl=z.get_actor_location(); await place(zl.x-60,zl.y,zl.z+95); await key('LeftMouseButton',0.1); await wait(3.2)
+    t0=gt()
+    while gt()-t0<8 and z.get_editor_property('Busy'):
+        await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Move'],'value':u.Vector(0,1,0)}],durationSeconds=0.12)
+    await wait(0.4); p=pawn.get_actor_location(); res['braced_top']=(round(p.x-zl.x), round(p.z-zl.z-88))
+if 'jump' in PARTS:
+    await place(-1200,500,-20000+92); z0=pawn.get_actor_location().z
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Jump'],'value':u.Vector(1,0,0)}],durationSeconds=0.1)
+    t0=gt(); zm=0
+    while gt()-t0<1.4: zm=max(zm,pawn.get_actor_location().z-z0); await asyncio.sleep(0.005)
+    res['jump_apex']=round(zm,1)
+if 'slide' in PARTS:
+    await place(-1300,500,-20000+92); hold('IA_Sph_Move',(0,1,0),2.6); hold('IA_Sph_Gait',(1,0,0),2.6); await wait(1.8); x0=pawn.get_actor_location().x
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0); await wait(2.6)
+    res['slide_x']=round(pawn.get_actor_location().x-x0)
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0); await wait(0.6)
+f0=u.SystemLibrary.get_frame_count(); g1=gt(); await wait(1.0)
+res['ratio']=round(RATIO,2); res['fps_game']=round((u.SystemLibrary.get_frame_count()-f0)/max(1e-3,gt()-g1),1)
+P=u.Paths.project_saved_dir()+'UE59Work/anat/fps2.json'
+old=json.load(open(P)) if os.path.exists(P) else {}
+old.setdefault(TAG,{}).update(res); open(P,'w').write(json.dumps(old))
+json.dumps(res)

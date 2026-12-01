@@ -509,7 +509,8 @@
      "date": "2026-11-30",
      "decision": "BlackEyeCameraManager NOT adopted as PlayerCameraManager now; AC_Sph_Camera stays final authority; staged adoption B1-B4",
      "reason": "source audit: skips ApplyCameraModifiers (engine shakes lost), writes control rotation every frame, orbit look not dt-scaled; see Docs/Camera/organic-camera-director.md"
-    }
+    },
+    "2026-12-01: blend lists (B2) not adopted - no Blueprint-callable lookup; profile arrays on AC_Sph_Camera are the transition table."
    ]
   },
   {
@@ -542,7 +543,8 @@
    "known_issues": [
     "not integrated on the MetaHuman pawn",
     "CoPilot anim-graph writes crash the editor",
-    "NOT integrated on the MetaHuman (2026-12-01): hand-IK AnimBlueprints target the demo mannequin skeleton; visible body has other proportions (shoulders 25.1 vs 35.6 cm). Planned route: run EnviroSense on the DRIVER mesh and pin the visible hands to the driver hands through the existing ledge IK owner (as TZ_W does)."
+    "Integration facts read 2026-12-01: ABP_DT_HandIK_Left/Right and ABP_DT_AnimGraph_Extended_Output are TEMPLATE AnimBlueprints (no target skeleton); the demo ABP_Manny links ONE LinkedAnimGraph (Extended_Output) as the last node before the output pose, and the character carries BP_DT_Cpmt_HandSensingController. So the skeleton is not the blocker; open points are the hand-pose sequences (demo mannequin skeleton asset), the node insertion in ABP_Sph_GASP / ABP_Sph_Body_GASP (use the b59 graph library, not CoPilot), the component + sensor array on the pawn, and handing the visible hand to one owner (LedgeT*/LedgeA* as TZ_W does).",
+    "Integrated 2026-12-01 through the controller component only (no pack AnimBlueprint is linked): finger pose = our HandOpenW overlay for both hands at once (the pack's per-hand pose state machine is not used); the BP_SensableObjectBase test block did not trigger at 40 cm (needs closer contact / setup); handrail axis = UP vector of HandRailMesh (level rail = mesh pitch 90)."
    ],
    "performance": "",
    "licence": {
@@ -555,11 +557,13 @@
    "verification": {
     "state": "PARTIAL",
     "date": "2026-11-30",
-    "evidence": "demo map PIE 30 s no crash (2026-11-30 round 24)"
+    "evidence": "demo map PIE 30 s no crash (2026-11-30 round 24)",
+    "pie_2026_12_01": "lab TravLab_ES: handrail slide 101 frames, hand-to-target 0.1-0.2 cm; button reach 7.5 cm (rec e3_rail / e4_all)"
    },
    "accepted_by_user": false,
    "decisions": [
-    "2026-12-01: integration still open; wall touch stays on the pawn EN_* traces."
+    "2026-12-01: integration still open; wall touch stays on the pawn EN_* traces.",
+    "2026-12-01: IN USE. Brain = BP_DT_Cpmt_HandSensingController on BP_HybridA_Player (SphEnviro); applier = existing body ABP hand IK (m_es01_mcp.py)."
    ]
   },
   {
@@ -2582,13 +2586,25 @@
     "/Game/MetaHumanHandPack"
    ],
    "owned_copies": [],
-   "status": "present",
-   "capabilities": [],
-   "use_for": [],
-   "owner_of": [],
+   "status": "in-use",
+   "capabilities": [
+    "71 Control Rig hand pose assets (right hand, 19 finger FK controls each)",
+    "convertible to AnimSequences on the MetaHuman body skeleton (hp_make.txt)"
+   ],
+   "use_for": [
+    "finger poses for grips / flat hand / relaxed hand on the visible body"
+   ],
+   "owner_of": [
+    "grip finger overlay pose of ABP_Sph_Body_GASP (MH_HP_Grip)"
+   ],
    "dependencies": [],
    "relations": "MetaHuman Hand Pack (Control Rig hand poses)",
-   "known_issues": [],
+   "known_issues": [
+    "poses are right-hand only: the left hand reuses the deltas on the mirrored bones (checked by eye on Grip only)",
+    "the two finger overlays are shared by both hands (no per-hand finger pose)",
+    "pack README names UE 5.7; assets load in 5.9",
+    "the same pack was also installed in the 5.8 project on 2026-12-01 (identical files)"
+   ],
    "performance": "0.00 GB, 72 files",
    "licence": {
     "type": "Fab Standard License (verify per listing)",
@@ -2596,14 +2612,16 @@
     "notes": "NoAI flag not yet checked per listing"
    },
    "alternatives": [],
-   "integration_method": "",
+   "integration_method": "hp_read.txt (dump controls) -> hp_make.txt (bone local = control offset x control delta, both hands) -> SequenceEvaluator of the finger overlay; weight from the pawn (HandGripW)",
    "verification": {
-    "state": "NOT_TESTED",
-    "date": "2026-11-30",
-    "evidence": "inventory_scan_20261130 (disk); kinds {\"pose_asset\": 71}"
+    "state": "TECH_PASS",
+    "date": "2026-12-01",
+    "evidence": "pose sheet Saved/UE59Work/anat/shot/hp_p2_sheet.png (old fist vs Grip / Hold / Grab, old relaxed vs Flat / Relax / Push); in-game grip weights 1.0 / 0.7 / 0.6 on ladder / hangs / wall (rec v4_*)"
    },
    "accepted_by_user": false,
-   "decisions": []
+   "decisions": [
+    "2026-12-01: IN USE for the grip overlay (Holding_Stick). Relaxed overlay stays on the EnviroSense relaxed pose. Candidates kept: Hold, Grab (ledge / pole cup), Flat, Relax, Push."
+   ]
   },
   {
    "id": "folder-splash",

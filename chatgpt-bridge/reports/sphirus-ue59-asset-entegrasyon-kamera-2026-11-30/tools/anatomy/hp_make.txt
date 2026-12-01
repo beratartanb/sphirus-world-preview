@@ -1,0 +1,36 @@
+# hp_make.txt: MetaHuman Hand Pack (Control Rig pose assets, right hand, 19 finger FK controls) -> one-pose AnimSequences on the MetaHuman body skeleton,
+# both hands (the left hand takes the same local deltas on its mirrored bones). Param POSES = {new name: pack pose}. Source data anat/hp_poses.json
+# (hp_read.txt). New assets under /Game/Sphirus/Player/Anim/Hands/HP/ (duplicates of the existing overlay sequence, finger tracks rewritten):
+# bone local rotation = control offset rotation (MetaHuman bind, 6-11 deg from this skeleton's reference) x control local rotation; translation / scale = reference.
+import unreal as u, json
+AL=u.AnimationLibrary; AP=u.AnimPoseExtensions; EAL=u.EditorAssetLibrary
+SRC='/Game/Sphirus/Player/Anim/Hands/src/MH_U_AS_GripHands'; DST='/Game/Sphirus/Player/Anim/Hands/HP/'
+D=json.load(open(u.Paths.project_saved_dir()+'UE59Work/anat/hp_poses.json'))
+FB=[f+j for f in ('thumb_',) for j in ('01','02','03')]+[f+j for f in ('index_','middle_','ring_','pinky_') for j in ('metacarpal','01','02','03')]
+_o=u.AnimPoseEvaluationOptions()
+def qmul(a,b): return u.Quat(a.w*b.x+a.x*b.w+a.y*b.z-a.z*b.y, a.w*b.y-a.x*b.z+a.y*b.w+a.z*b.x, a.w*b.z+a.x*b.y-a.y*b.x+a.z*b.w, a.w*b.w-a.x*b.x-a.y*b.y-a.z*b.z)
+out={}
+for new,src in POSES.items():
+    path=DST+new
+    if EAL.does_asset_exist(path): a=u.load_asset(path)
+    else: a=EAL.duplicate_asset(SRC,path)
+    ctl=a.get_editor_property('controller'); N=AL.get_num_frames(a)+1; have=[str(x) for x in AL.get_animation_track_names(a)]
+    # reference locals: a bone without a track evaluates at the reference pose
+    for s in ('l','r'):
+        for b in FB:
+            if b+'_'+s in have: ctl.remove_bone_track(b+'_'+s)
+    P=AP.get_anim_pose_at_time(a,0.0,_o); ref={}
+    for s in ('l','r'):
+        for b in FB: ref[b+'_'+s]=AP.get_bone_pose(P,b+'_'+s,u.AnimPoseSpaces.LOCAL)
+    C=D[src]['ctl']; miss=[]; chk=[]
+    for s in ('l','r'):
+        for b in FB:
+            c=C.get(b+'_r_ctrl'); r=ref[b+'_'+s]
+            if not c: miss.append(b); q=r.rotation
+            else:
+                l=c['l']; o=c['o']; q=qmul(u.Quat(o[3],o[4],o[5],o[6]),u.Quat(l[3],l[4],l[5],l[6]))   # pack offset (MetaHuman bind) x control delta
+                if s=='r' and b in ('index_01','thumb_02'): o=c['o']; chk.append((b,[round(x,3) for x in (r.rotation.x,r.rotation.y,r.rotation.z,r.rotation.w)],o[3:]))
+            ctl.add_bone_curve(b+'_'+s) if hasattr(ctl,'add_bone_curve') else ctl.add_bone_track(b+'_'+s)
+            ctl.set_bone_track_keys(b+'_'+s,[r.translation]*N,[q]*N,[r.scale3d]*N)
+    a.modify(); out[new]={'frames':N,'missing':miss,'ref_vs_offset':chk}
+open(u.Paths.project_saved_dir()+'UE59Work/anat/hp_make.json','w').write(json.dumps(out)); str(out)[:900]

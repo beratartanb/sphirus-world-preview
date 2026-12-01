@@ -1,0 +1,7 @@
+# zone_resample.txt: re-sample every zone clip (anat/zone_clips.json) into anat/clip/<name>.json (after a root rewrite)
+import unreal as u, json
+exec(open(u.Paths.project_dir()+'Tools/Anatomy_20261201/clip_sample.py').read())
+d=json.load(open(u.Paths.project_saved_dir()+'UE59Work/anat/zone_clips.json')); n=0
+for k in sorted(d):
+    CSsave(d[k]['seqs'][0][0]); n+=1
+n

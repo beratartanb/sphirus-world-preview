@@ -1,0 +1,12 @@
+# rtg_read.txt (read only): per-op settings of RTG_Sph_UEFN_to_MH -> anat/rtg_ops.txt
+import unreal as u, re
+r=u.load_asset('/Game/Sphirus/Player/GASP/Rig/RTG_Sph_UEFN_to_MH'); c=u.IKRetargeterController.get_controller(r); out=[]
+n=c.get_num_retarget_ops(); out.append('ops %d'%n)
+for i in range(n):
+    out.append('--- op %d %s enabled %s'%(i,c.get_op_name(i),c.get_retarget_op_enabled(i)))
+    try:
+        oc=c.get_op_controller(i); out.append('ctrl '+type(oc).__name__+' : '+' '.join(m for m in dir(oc) if not m.startswith('_') and ('set' in m or 'get' in m) and 'editor_property' not in m))
+        if hasattr(oc,'get_settings'):
+            s=oc.get_settings(); out.append('settings '+type(s).__name__); out.append(s.export_text())
+    except Exception as e: out.append('err '+str(e)[:200])
+open(u.Paths.project_saved_dir()+'UE59Work/anat/rtg_ops.txt','w',encoding='utf-8').write('\n'.join(out)); len(out)

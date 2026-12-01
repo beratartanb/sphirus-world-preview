@@ -27,13 +27,19 @@ for zn, g in Z.GRID.items():
     pairs |= {(a, b) for a in nodes for b in nodes} | {(a, e[0]) for a in nodes for e in ex} | {(e[i], e[i + 1]) for e in ex for i in range(len(e) - 1)}
 for zn, p in Z.PAIRED.items(): clips.add(cn(p['me']))
 fix, trav, big = {}, {}, []
+# (A, B) -> seconds into B where B's pose continues A's end pose (join_fit.py)
+OFFS = {('SphP_BracedHang_Struggle_Loop', 'SphP_BracedHang_Struggle_Mantle'): 0.33, ('SphP_HitWall_Midair2Freehang', 'SphP_Freehang_Struggle_Loop'): 1.25}
+fixt, fixs = {}, {}
 for a, b in sorted(pairs):
     A, B = clip(a), clip(b)
     if not A or not B: print('MISSING', a, b); continue
-    h = hang(A, -1) and hang(B, 0); e = len(A['rows']) - 1
-    if h: v = sub(ref(A, e, h), ref(B, 0, h))
+    e = len(A['rows']) - 1; j0 = int(round(OFFS.get((a, b), 0.0) * 30.0)); h = hang(A, -1) and hang(B, j0)
+    if j0:
+        r0, rj = B['rows'][0]['root'], B['rows'][j0]['root']; key = mont(a) + '>' + mont(b)
+        fixt[key] = j0 / 30.0; fixs[key] = act(qrot(qinv(r0[3:]), sub(rj[:3], r0[:3])))
+    if h: v = sub(ref(A, e, h), ref(B, j0, h))
     else:
-        fa = (rel(A, e, 'foot_l'), rel(A, e, 'foot_r')); fb = (rel(B, 0, 'foot_l'), rel(B, 0, 'foot_r'))
+        fa = (rel(A, e, 'foot_l'), rel(A, e, 'foot_r')); fb = (rel(B, j0, 'foot_l'), rel(B, j0, 'foot_r'))
         both = abs(fa[0][2] - fa[1][2]) < 6.0 and abs(fb[0][2] - fb[1][2]) < 6.0
         if both: v = [((fa[0][k] + fa[1][k]) - (fb[0][k] + fb[1][k])) / 2 for k in range(3)]
         else:
@@ -42,8 +48,8 @@ for a, b in sorted(pairs):
             if la == lb: v = sub(fa[la], fb[lb])
             else:
                 pa, pb = rel(A, e, 'pelvis'), rel(B, 0, 'pelvis'); v = [pa[0] - pb[0], pa[1] - pb[1], min(fa[0][2], fa[1][2]) - min(fb[0][2], fb[1][2])]
-    if dist(v, [0, 0, 0]) > 0.5: fix[mont(a) + '>' + mont(b)] = act(v)
-    res = max(dist(sub(rel(A, e, x), v), rel(B, 0, x)) for x in ('pelvis', 'hand_l', 'hand_r', 'foot_l', 'foot_r'))
+    if dist(v, [0, 0, 0]) > 0.5 or j0: fix[mont(a) + '>' + mont(b)] = act(v)
+    res = max(dist(sub(rel(A, e, x), v), rel(B, j0, x)) for x in ('pelvis', 'hand_l', 'hand_r', 'foot_l', 'foot_r'))
     if res > 12: big.append((round(res), a[5:], b[5:]))
 for c in sorted(clips):
     C = clip(c)
@@ -57,7 +63,17 @@ for c in sorted(clips):
     v = [pe[0], pe[1] - 5.0, lf]            # capsule goes under the body when the zone ends (blended with the montage blend-out)
     if math.hypot(v[0], v[1]) > 12 or abs(v[2]) > 6: fix[mont(c) + '>END'] = act(v); nend += 1
 print('end fixes', nend)
-json.dump({'fix': fix, 'trav': trav}, open(W + r'\zone_data.json', 'w'))
+# START fixes (key "None>A": ZPlay looks up GetObjectName(null) = "None"): with the root under the pelvis (chain_norm.py) a first clip that starts
+# crouched / mid-stride has its feet above the root; the capsule goes down by that much over the blend-in so the feet stay on the ground.
+# Not for clips that start in the air (the capsule is where the body is).
+firsts = set(cn(z[1][0][0]) for z in Z.Z.values()) | set(cn(g['steps'][0]) for g in Z.GRID.values()); nst = 0
+for c in sorted(firsts):
+    C = clip(c)
+    if not C or 'Midair' in c or 'fromFalling' in c: continue
+    lf = min(rel(C, 0, 'foot_l')[2], rel(C, 0, 'foot_r')[2]) - 9.0
+    if abs(lf) > 3.0: fix['None>' + mont(c)] = [0.0, 0.0, round(-lf, 2)]; nst += 1
+print('start fixes', nst)
+json.dump({'fix': fix, 'trav': trav, 'fixt': fixt, 'fixs': fixs}, open(W + r'\zone_data.json', 'w'))
 print('fix pairs', len(fix), 'of', len(pairs), '| trav', len(trav))
 for k, v in sorted(fix.items(), key=lambda kv: -dist(kv[1], [0, 0, 0]))[:40]: print('   %-90s %s' % (k.replace('AM_Z_', ''), [round(x) for x in v]))
 print('joins whose POSE still differs > 12 cm after the root fix (real pose change, blended over the join):')

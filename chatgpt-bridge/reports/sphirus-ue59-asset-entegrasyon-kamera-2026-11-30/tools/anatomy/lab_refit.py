@@ -48,6 +48,9 @@ for zn, (g, steps) in zs['Z'].items():
         if sill: box('Obs_%s_S' % zn, (wx, y0, Z0 + sill / 2.0), (20, 160, sill))
     z = A.get('Zone_' + zn); assert z, zn
     z.set_actor_location(u.Vector(x0, y0, zt), False, False)
+    st = []
+    for c, n in steps: st += [u.load_asset(zs['ZDIR'] + '/Clips/AM_Z_' + c.split('/')[-1].split('_', 1)[1])] * n
+    z.set_editor_property('Steps', st)   # chains follow zone_spec (recomposed 2026-12-01)
     l = A.get('Lbl_' + zn)
     if l: l.set_actor_location(u.Vector(x0 - 160, y0, zt + 140), False, False)
     OUT[zn] = (round(dx), round(dy), round(dz), round(H))

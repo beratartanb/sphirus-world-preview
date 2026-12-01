@@ -1,0 +1,21 @@
+# abp_nodes.txt: list every node of every graph of an AnimBlueprint (type, selected properties, wired inputs). Params ABP, OUT, optional CUT (chars per node)
+exec(open(__import__('unreal').Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(__import__('unreal').Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+from qa_graph import obj
+import re
+a = u.load_asset(ABP); lines = []; CUTN = globals().get('CUT', 420)
+for g in B.list_graphs(a):
+    gn = str(g.get_path_name()).split(':')[-1]; N = [pn(x) for x in B.find_nodes(g)]
+    lines.append('== GRAPH %s (%d nodes)' % (gn, len(N)))
+    for p in N:
+        o = obj(p); tn = type(o).__name__.replace('AnimGraphNode_', 'AG:').replace('K2Node_', '')
+        try: t = o.get_editor_property('node').export_text()
+        except Exception: t = ''
+        keep = re.findall(r'(BoneName="[^"]+"|SlotName="[^"]+"|Alpha=[-0-9.]+|IKRetargeterAsset=[^,)]+|ControlRigClass=[^,)]+|InstanceClass=[^,)]+|Sequence=[^,)]+|PoseAsset=[^,)]+|CachePoseName="[^"]+"|Name="[^"]+"|EffectorLocationSpace=\w+|bEnable\w+=True)', t)
+        i = info(p); ins = []
+        for x in i.input_pins:
+            n = str(x.name); s = src((p, n))
+            if s: ins.append(n + '<-' + str(s[0][1]) + '@' + str(s[0][0]).split('.')[-1])
+        outs = [str(x.name) for x in i.output_pins]
+        lines.append(('%s [%s] | %s | in: %s | out: %s' % (str(p).split('.')[-1], tn, ' '.join(dict.fromkeys(keep)), ' '.join(ins), ' '.join(outs[:6])))[:CUTN])
+open(OUT, 'w', encoding='utf-8').write('\n'.join(lines)); str(len(lines))

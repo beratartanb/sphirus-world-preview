@@ -1,0 +1,17 @@
+# zone_clips.txt (read only): every montage used by BP_Sph_TravZone instances in the open level (+ class defaults) -> its AnimSequence, and whether that
+# sequence is also referenced by a PoseSearch database (then the capsule contract owns its root, not the chain contract). -> anat/zone_clips.json
+import unreal as u, json
+ar=u.AssetRegistryHelpers.get_asset_registry(); out={}
+ms=[a for a in ar.get_assets_by_path('/Game/Sphirus', recursive=True) if str(a.asset_class_path.asset_name)=='AnimMontage' and str(a.asset_name).startswith('AM_Z_')]
+for ad in ms:
+    m=ad.get_asset(); seqs=[]
+    for st in m.get_editor_property('slot_anim_tracks'):
+        for sg in st.get_editor_property('anim_track').get_editor_property('anim_segments'):
+            r=sg.get_editor_property('anim_reference')
+            if r: seqs.append([r.get_path_name().split('.')[0], sg.get_editor_property('anim_start_time'), sg.get_editor_property('anim_end_time'), sg.get_editor_property('anim_play_rate')])
+    for s in seqs:
+        refs=[str(x) for x in ar.get_referencers(s[0], u.AssetRegistryDependencyOptions())]
+        s.append([x for x in refs if 'PSD_' in x or 'PoseSearch' in x or '/DB' in x]); s.append(len([x for x in refs if 'AM_Z_' in x]))
+    bi=m.get_editor_property('blend_in'); bo=m.get_editor_property('blend_out')
+    out[str(ad.asset_name)]={'path':str(ad.package_name),'seqs':seqs,'bin':bi.get_editor_property('blend_time'),'bout':bo.get_editor_property('blend_time'),'len':m.get_play_length()}
+open(u.Paths.project_saved_dir()+'UE59Work/anat/zone_clips.json','w').write(json.dumps(out,indent=0)); len(out)

@@ -1,0 +1,25 @@
+# hp_view.txt (PIE: borrows the first SkeletalMeshActor of the level, e.g. a paired-zone partner): preview hand-pose sequences on a temporary copy of the visible body mesh. Params SEQS (list of asset paths), TAG, optional SIDES.
+# Output anat/shot/hp_<TAG>_<name>_<side><view>.png (384 px). The dummy actor is destroyed at the end.
+import unreal as u, asyncio, base64, math, os
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world()
+mesh=u.load_asset('/Game/Sphirus/CharacterLab/B127_20261127/Body/SKM_Sph_B127_BodyMesh')
+a=u.GameplayStatics.get_all_actors_of_class(w,u.SkeletalMeshActor)[0]; c=a.get_editor_property('skeletal_mesh_component')
+c.set_skeletal_mesh_asset(mesh) if hasattr(c,'set_skeletal_mesh_asset') else c.set_skinned_asset_and_update(mesh)
+c.set_visibility(True,True); a.set_actor_hidden_in_game(False)
+SD=u.Paths.project_saved_dir()+'UE59Work/anat/shot/'
+async def cap(name, cam, tgt, fov=30.0):
+    d=(tgt[0]-cam[0],tgt[1]-cam[1],tgt[2]-cam[2]); ry=math.degrees(math.atan2(d[1],d[0])); rp=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1])))
+    r=await call_tool('SceneCaptureToolset.SceneCaptureToolset.Capture',world=w,camera={'location':{'x':cam[0],'y':cam[1],'z':cam[2]},'rotation':{'pitch':rp,'yaw':ry,'roll':0.0},'projectionMode':'Perspective','fOV':fov},mode='Unlit',options={'width':384,'height':384,'screenPercentage':1.0,'visualizationSubMode':''})
+    img=r['image'] if isinstance(r,dict) else getattr(r,'image',None)
+    if isinstance(img,dict): img=img.get('data')
+    if isinstance(img,str): open(SD+'hp_'+TAG+'_'+name+'.png','wb').write(base64.b64decode(img))
+n=0
+for sp in SEQS:
+    s=u.load_asset(sp); c.play_animation(s,True); await asyncio.sleep(0.5)
+    for sd in globals().get('SIDES',('r',)):
+        h=c.get_socket_location('hand_'+sd); m=c.get_socket_location('middle_01_'+sd); e=c.get_socket_location('lowerarm_'+sd)
+        ctr=((h.x+m.x)/2+ (m.x-h.x)*0.5,(h.y+m.y)/2+(m.y-h.y)*0.5,(h.z+m.z)/2+(m.z-h.z)*0.5)
+        ax=u.Vector(m.x-h.x,m.y-h.y,m.z-h.z); ax.normalize(); up=u.Vector(0,0,1); side=ax.cross(up); side.normalize(); nrm=side.cross(ax)
+        for vn,dv in (('a',side),('b',side*-1.0)):
+            cam=(ctr[0]+dv.x*55+nrm.x*14,ctr[1]+dv.y*55+nrm.y*14,ctr[2]+dv.z*55+nrm.z*14); await cap(sp.split('/')[-1]+'_'+sd+vn,cam,ctr); n+=1
+n

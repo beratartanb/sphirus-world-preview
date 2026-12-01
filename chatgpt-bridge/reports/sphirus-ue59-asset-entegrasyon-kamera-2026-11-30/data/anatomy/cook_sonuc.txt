@@ -1,0 +1,11 @@
+Paketleme / paket testi (2026-12-01)
+- Pisirme (cook): Success, 0 hata, 24-25 uyari (StoryFramework FText), 3936 paket. Komut: RunUAT BuildCookRun -build -cook -iterate -map=<lab haritasi>+<oyun modu>+<oyun ornegi> -AdditionalCookerOptions="-NoDefaultMaps -NoGameAlwaysCook" -stage -pak -archive
+- Paket: BUILD SUCCESSFUL, Saved/UE59Work/anat/pkg/Windows/sphirus.exe (yaklasik 1,7 GB icerik)
+- Calistirma 1: GECERSIZ. Oyun modu pakete girmemisti (yalnizca harita pisirilmisti): oyun GameModeBase ile acildi, karakter dogmadi, 2,4 milyon "Accessed None" uyarisi. Rapor edilen bir gecis degildir.
+- Calistirma 2 (oyun modu + oyun ornegi eklendi): oyun sinifi BP_GM_GR_GraceRanger_C, harita 1,56 sn'de yuklendi, karakter dogdu (ekran goruntusu media/pkg_run2.png), 2400 kare, 0 hata, 31 uyari (hepsi editor arac kayitlari: ToolsetRegistry), temiz cikis.
+- Sinir: paketlenmis oyunda girdi surulmedi (editor araclari pakette yok). Bu bir acilis / bosta durma testidir; traversal zincirleri pakette denenmedi.
+- Kare sureleri (bosta, 1280x720 pencere, ilk 600 kare haric):
+  FrameTime n 1800 mean 10.73 ms p50 10.71 p95 11.32 p99 11.92 max 16.43 fps 93
+  GameThreadTime n 1800 mean 4.59 ms p50 4.51 p95 5.23 p99 6.13 max 8.21
+  RenderThreadTime n 1800 mean 10.73 ms p50 10.70 p95 11.29 p99 11.88 max 16.53
+  GPUTime n 1800 mean 9.91 ms p50 9.91 p95 10.10 p99 10.46 max 10.91

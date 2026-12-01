@@ -93,3 +93,12 @@ All inside `AC_Sph_Camera` tick, inserted before the final CamWant / collision b
 Measured (a_cam.py, lab map): crouch distance 167 -> 152 cm, air +16 cm, ladder 223 cm centred (side 23 -> 12 cm) and raised, rotation step <= 0.11 deg
 per frame (no automatic rotation), landing dip 2.5 cm on a 48 cm jump. NOT done: per-state profile data asset, Black Eye blend lists / shot cameras,
 fear / stealth states, sharp-turn / reverse states, 30/60/120 curve comparison, house-map calibration (ladder framing cuts the feet: DT_Z needs tuning).
+
+## 7. Director v2 (2026-12-01, `m_cam27_mcp.py`)
+- Profile = data on the owner: `CP_L / CP_Z / CP_Y` (7 entries by TravKind), `CS_L / CS_Z / CS_Fov` (5 entries: crouch, air, stealth, fear, sharp turn).
+  Edit the arrays on `AC_Sph_Camera` (class defaults); no graph change needed for tuning.
+- New weights: `DS_St` / `DS_Fe` from `Mood` (1 stealth, 2 fear; instance-editable hook, no gameplay writer yet), `DS_Turn` (travel-direction turn rate
+  60..240 deg/s above 80 cm/s), `DS_FovAdd` (filtered FOV term).
+- Measured: stealth 168 -> 140 cm, height 72 -> 59 cm, FOV 66 -> 64; fear 150 cm, FOV 68.6; ladder 247 cm centred, height 98; DS_Turn 0.6 on a 90 deg turn.
+- Black Eye B2 (blend lists) evaluated and NOT adopted: no Blueprint-callable lookup, consumed only by the Black Eye priority stack (CHANGELOG).
+- Still open: gameplay writer for Mood, hallucination optics beyond the existing resonance envelope, B3 / B4 shot cameras, house-map calibration by eye.

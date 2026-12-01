@@ -21,8 +21,11 @@ async def shot(name, off=None, fov=50.0):
 if cm.is_crouching():
     await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0); await wait(0.4)
 st=globals().get('START',(-800.0,0.0)); fz=globals().get('FLOORZ',-20000.0)
-pawn.set_actor_location(u.Vector(st[0],st[1],fz+92),False,True); pawn.set_actor_rotation(u.Rotator(0,0,globals().get('YAW',0.0)),True)
-u.GameplayStatics.get_player_controller(w,0).set_control_rotation(u.Rotator(0,-10,globals().get('YAW',0.0))); await wait(0.8)
+if st != 'here':
+    pawn.set_actor_location(u.Vector(st[0],st[1],fz+92),False,True); pawn.set_actor_rotation(u.Rotator(0,0,globals().get('YAW',0.0)),True)
+    u.GameplayStatics.get_player_controller(w,0).set_control_rotation(u.Rotator(0,-10,globals().get('YAW',0.0)))
+else: fz=pawn.get_actor_location().z-92
+await wait(0.8)
 AR.start(LABEL, globals().get('PV',()), globals().get('AV',('CurrentSelectedDatabase','MovementMode')), globals().get('BV',()), globals().get('CV',())); await wait(0.2)
 for s in PLAN:
     k=s[0]

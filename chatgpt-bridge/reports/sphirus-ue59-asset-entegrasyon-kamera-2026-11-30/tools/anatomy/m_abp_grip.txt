@@ -1,0 +1,17 @@
+# m_abp_grip.txt (editor, no PIE): ABP_Sph_Body_GASP - the grip finger overlay (weight HandGripW) takes the MetaHuman Hand Pack pose
+# MH_HP_Grip (CRPose_MH_Holding_Stick, converted by hp_make.txt) instead of MH_U_AS_GripHands (tight fist). Param SEQ (new sequence path), DRY.
+# Only the Sequence property of the one SequenceEvaluator changes; compile, no save (save with gsave.sh, never together with the pawn).
+import unreal as u
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+from qa_graph import obj
+a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); ag=B.get_graph(a,'AnimGraph'); new=u.load_asset(SEQ); assert new, SEQ; out=[]
+for x in B.find_nodes(ag):
+    p=pn(x); o=obj(p)
+    if 'SequenceEvaluator' in type(o).__name__:
+        nd=o.get_editor_property('node'); s=nd.get_editor_property('sequence'); out.append(s.get_name() if s else None)
+        if s and s.get_name()==globals().get('OLD','MH_U_AS_GripHands') and not globals().get('DRY',False):
+            nd.set_editor_property('sequence',new); o.set_editor_property('node',nd); out.append('-> '+new.get_name())
+if not globals().get('DRY',False):
+    L.compile_blueprint(a); out.append('errors '+str(errs(a)))
+str(out)

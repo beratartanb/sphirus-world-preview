@@ -1,0 +1,15 @@
+# tbik_read.txt (read only): settings of every TwoBoneIK node in ABP_Sph_Body_GASP (bone, joint-target space / location / bone, flags, input pins)
+import unreal as u, re
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+from qa_graph import obj
+a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); ag=B.get_graph(a,'AnimGraph'); out=[]
+def g1(pat, t):
+    m=re.search(pat, t); return m.group(1) if m else None
+for x in B.find_nodes(ag):
+    p=pn(x); o=obj(p)
+    if 'TwoBoneIK' in type(o).__name__:
+        t=o.get_editor_property('node').export_text()
+        out.append(str([g1(r'IKBone=\(BoneName="(\w+)"',t), g1(r'JointTargetLocationSpace=(\w+)',t), g1(r'JointTargetLocation=\(([^)]*)\)',t), g1(r'JointTarget=\((.{0,110})',t),
+                        'relrot', g1(r'bMaintainEffectorRelRot=(\w+)',t), 'twist', g1(r'bAllowTwist=(\w+)',t), [str(i.name) for i in info(p).input_pins]]))
+open(u.Paths.project_saved_dir()+'UE59Work/anat/tbik.out','w').write('\n'.join(out)); len(out)
