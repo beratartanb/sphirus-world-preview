@@ -1,0 +1,60 @@
+{
+  "scope": "isolated factory scene; not MetaHuman certification",
+  "blender": "5.3.0",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "length": 1.0,
+      "local_axis_y": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "tip",
+      "parent": "root",
+      "length": 1.0,
+      "local_axis_y": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "normalized_weights": true,
+  "deformed_vertex_delta": 0.7653668270011136,
+  "export": {
+    "ok": true,
+    "preset": "unreal_skeletal",
+    "format": "fbx",
+    "files": [
+      {
+        "file": "C:\\Users\\berat\\OneDrive\\Documents\\Unreal Projects\\ActionAdventureMovementS\\Saved\\CodexReadiness_20261201\\synthetic-rig.fbx",
+        "ok": true,
+        "kb": 35.7,
+        "objects": [
+          "FixtureRig",
+          "FixtureBody"
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "roundtrip": {
+    "armatures": 1,
+    "meshes": 1,
+    "bone_names": [
+      "root",
+      "tip"
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "actions": 2
+  },
+  "status": "PASS"
+}

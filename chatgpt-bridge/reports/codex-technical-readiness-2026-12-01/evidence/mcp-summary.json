@@ -1,0 +1,98 @@
+{
+  "connections": [
+    {
+      "name": "unreal-mcp",
+      "runtimeStatus": "connected",
+      "serverInfo": {
+        "name": "unreal-mcp",
+        "title": "",
+        "version": "5.9.0-60738873",
+        "description": null,
+        "icons": null,
+        "websiteUrl": null
+      },
+      "tool_count": 4
+    },
+    {
+      "name": "nwiro-kit",
+      "runtimeStatus": "connected",
+      "serverInfo": {
+        "name": "nwiro",
+        "title": null,
+        "version": "1.0.0",
+        "description": null,
+        "icons": null,
+        "websiteUrl": null
+      },
+      "tool_count": 227
+    },
+    {
+      "name": "blender",
+      "runtimeStatus": "connected",
+      "serverInfo": {
+        "name": "MCP for Blender",
+        "title": null,
+        "version": "1.30.0",
+        "description": null,
+        "icons": null,
+        "websiteUrl": null
+      },
+      "tool_count": 10
+    }
+  ],
+  "calls": [
+    {
+      "server": "unreal-mcp",
+      "tool": "call_tool",
+      "response": {
+        "id": 8,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"returnValue\":\"/Game/Sphirus/Test/L_Sph_TraversalLab_Play\"}"
+            }
+          ],
+          "structuredContent": {
+            "returnValue": "/Game/Sphirus/Test/L_Sph_TraversalLab_Play"
+          }
+        }
+      }
+    },
+    {
+      "server": "nwiro-kit",
+      "tool": "get_level_actors",
+      "response": {
+        "id": 9,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\r\n\t\"success\": true,\r\n\t\"actors\": [\r\n\t\t{\r\n\t\t\t\"name\": \"PlayerStart_0\",\r\n\t\t\t\"label\": \"PlayerStart\",\r\n\t\t\t\"class\": \"PlayerStart\",\r\n\t\t\t\"location\": \"(-800, 0, -19900)\"\r\n\t\t}\r\n\t],\r\n\t\"count\": 1\r\n}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "server": "blender",
+      "tool": "get_scene_info",
+      "response": {
+        "id": 10,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Error getting scene info: Communication error with Blender: Connection closed before receiving any data"
+            }
+          ],
+          "structuredContent": {
+            "result": "Error getting scene info: Communication error with Blender: Connection closed before receiving any data"
+          },
+          "isError": false
+        }
+      }
+    }
+  ],
+  "interpretation": "Blender connected describes client protocol only; scene response is a textual error despite isError:false."
+}

@@ -1,0 +1,418 @@
+{
+  "build": {
+    "MajorVersion": 5,
+    "MinorVersion": 9,
+    "PatchVersion": 0,
+    "Changelist": 60738873,
+    "CompatibleChangelist": 0,
+    "IsLicenseeVersion": 0,
+    "IsPromotedBuild": 1,
+    "BranchName": "++UE5+Release-5.9"
+  },
+  "checks": [
+    {
+      "topic": "CMC root-motion application",
+      "file": "Source/Runtime/Engine/Classes/GameFramework/CharacterMovementComponent.h",
+      "sha256": "68c5cce04ff32958467ec59862542e5dc5c5bb1b9d9bcc8a4ec416e785bfdc55",
+      "symbols": {
+        "ApplyRootMotionToVelocity": [
+          2844
+        ],
+        "HasAnimRootMotion": [
+          2860,
+          2866
+        ],
+        "SetMovementMode": [
+          227,
+          235,
+          1276,
+          1280
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "animation worker update",
+      "file": "Source/Runtime/Engine/Classes/Animation/AnimInstance.h",
+      "sha256": "79d66ad923c93a83442f579c264379ff3dd2df8bf888d77b4bbe8674539fad2e",
+      "symbols": {
+        "NativeThreadSafeUpdateAnimation": [
+          1441,
+          1445
+        ],
+        "RootMotionMode": [
+          372,
+          446,
+          1064
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "tick prerequisites",
+      "file": "Source/Runtime/Engine/Classes/Components/ActorComponent.h",
+      "sha256": "c2490615da3764defde9224f1c1787c49bac003b8bd053e2aa4526f0788b00de",
+      "symbols": {
+        "AddTickPrerequisiteActor": [
+          1358
+        ],
+        "AddTickPrerequisiteComponent": [
+          1362
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "Motion Warping",
+      "file": "Plugins/Animation/MotionWarping/Source/MotionWarping/Public/MotionWarpingComponent.h",
+      "sha256": "407756d853ad9346cfde71fcc65dff837ae1171101eaf8efb9fc1b1f534dd5fc",
+      "symbols": {
+        "AddOrUpdateWarpTargetFromTransform": [
+          196,
+          223,
+          234
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "Physics Control",
+      "file": "Plugins/Animation/PhysicsControl/Source/PhysicsControl/Public/PhysicsControlComponent.h",
+      "sha256": "2d5f8249f529cb7d7936ac672f90f8883a4ce9a9e5efece89bef483367081391",
+      "symbols": {
+        "CreateControl": [
+          91
+        ],
+        "CreateControlsFromLimbBones": [
+          241
+        ],
+        "SetControlData": [
+          349
+        ],
+        "SetBodyModifierMovementType": [
+          1203
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "StateTree",
+      "file": "Plugins/Runtime/StateTree/Source/StateTreeModule/Public/StateTreeExecutionContext.h",
+      "sha256": "606f46d4e23e4a619067e035d5e16a1870bdc2d72dbf864fe960c6f3336863fe",
+      "symbols": {
+        "FStartParameters": [
+          464,
+          514,
+          516
+        ],
+        "BindDelegate": [
+          554,
+          563
+        ],
+        "FinishTask": [
+          45,
+          46,
+          277,
+          811,
+          814,
+          820,
+          1654
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "Gameplay Tags",
+      "file": "Source/Runtime/GameplayTags/Classes/GameplayTagContainer.h",
+      "sha256": "918b52b5852a8f74d974f436c9076332a7d47833f240b49d6471bd9988c01f3c",
+      "symbols": {
+        "MatchesTag": [
+          86,
+          91
+        ],
+        "MatchesTagExact": [
+          95,
+          100
+        ],
+        "FGameplayTagQuery": [
+          464,
+          628,
+          717,
+          725,
+          737,
+          742,
+          744,
+          745,
+          748,
+          749,
+          751,
+          752,
+          815,
+          846,
+          854,
+          855,
+          856,
+          857,
+          858,
+          860,
+          976,
+          988,
+          1014,
+          1020
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "Enhanced Input",
+      "file": "Plugins/EnhancedInput/Source/EnhancedInput/Public/InputAction.h",
+      "sha256": "5552e9d2f41627abf86cf8ea7905db18682074e20c95e5dc0da72eca7ed52580",
+      "symbols": {
+        "UInputAction": [
+          55,
+          66,
+          67,
+          205,
+          217,
+          253,
+          277
+        ],
+        "ValueType": [
+          62,
+          116
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "UObject pointer",
+      "file": "Source/Runtime/CoreUObject/Public/UObject/ObjectPtr.h",
+      "sha256": "23bfe0054758668d2ffbd3501c0d2762204433a97293fa4a6a153cf0ac872163",
+      "symbols": {
+        "TObjectPtr": [
+          27,
+          36,
+          39,
+          56,
+          59,
+          189,
+          191,
+          399,
+          425,
+          432,
+          507,
+          516,
+          519,
+          522,
+          526,
+          527,
+          528,
+          534,
+          540,
+          544,
+          549,
+          550,
+          553,
+          558,
+          563,
+          568,
+          574,
+          584,
+          594,
+          599,
+          605,
+          610,
+          616,
+          617,
+          620,
+          630,
+          641,
+          647,
+          653,
+          658,
+          681,
+          684,
+          699,
+          702,
+          705,
+          708,
+          717,
+          745,
+          818,
+          823,
+          835,
+          836,
+          862,
+          876,
+          884,
+          885,
+          886,
+          887,
+          893,
+          899,
+          922,
+          928,
+          934,
+          946,
+          1011,
+          1016,
+          1033,
+          1044,
+          1050,
+          1056,
+          1078,
+          1090,
+          1092,
+          1096,
+          1110,
+          1112,
+          1115,
+          1117,
+          1129,
+          1132,
+          1154,
+          1178,
+          1202,
+          1221,
+          1245,
+          1263,
+          1265,
+          1270,
+          1272,
+          1278,
+          1286,
+          1293,
+          1295,
+          1300,
+          1314,
+          1316,
+          1319,
+          1321,
+          1324,
+          1326,
+          1331,
+          1336,
+          1338,
+          1340,
+          1345,
+          1351,
+          1353,
+          1358,
+          1364,
+          1365,
+          1367,
+          1372,
+          1382,
+          1389,
+          1412,
+          1425,
+          1444,
+          1464,
+          1468,
+          1521,
+          1525,
+          1542,
+          1588,
+          1602,
+          1620,
+          1748,
+          1773,
+          1780,
+          1783,
+          1794,
+          1817,
+          1820,
+          1858,
+          1864,
+          1866,
+          1871,
+          1892,
+          1979,
+          1985,
+          2008
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "automation tests",
+      "file": "Source/Runtime/Core/Public/Misc/AutomationTest.h",
+      "sha256": "343511c51d69745480185a4cb8a85adfb110dbdb16a10db5d312f9c2ce42b414",
+      "symbols": {
+        "IMPLEMENT_SIMPLE_AUTOMATION_TEST": [
+          4584,
+          4773,
+          4843
+        ],
+        "FAutomationTestBase": [
+          60,
+          1030,
+          1136,
+          1174,
+          1304,
+          1386,
+          1483,
+          1490,
+          1535,
+          1552,
+          1607,
+          1646,
+          1702,
+          1733,
+          1741,
+          1744,
+          2939,
+          2943,
+          3124,
+          3466,
+          3537,
+          3554,
+          4774,
+          4780,
+          4786,
+          4788,
+          4844,
+          4846,
+          4848,
+          5442
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "Asset Registry",
+      "file": "Source/Runtime/AssetRegistry/Public/AssetRegistry/IAssetRegistry.h",
+      "sha256": "3ea171eaf6a071caf8e1a93393fbab4b3a643224cff70ce87628cb3841885e08",
+      "symbols": {
+        "GetAssetsByPath": [
+          311
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    },
+    {
+      "topic": "tickable editor subsystem",
+      "file": "Source/Editor/UnrealEd/Public/Editor.h",
+      "sha256": "217486c7e138cb96ac42bbb9dd5d265fe4a5283b9acbfc69f8056ed46e5a3407",
+      "symbols": {
+        "GEditor": [
+          32,
+          330,
+          333,
+          336,
+          504,
+          506,
+          515,
+          517
+        ]
+      },
+      "status": "HEADER_VERIFIED"
+    }
+  ],
+  "optional_retarget_name_search": {
+    "ProximityIK": [],
+    "PelvisVolume": [],
+    "LimbTwist": []
+  },
+  "limit": "Header/signature existence only; not a C++ compile, API binding or runtime feature certification."
+}

@@ -1,0 +1,91 @@
+{
+  "scope": "SYNTHETIC ONLY; not the eight project competence verdicts",
+  "passed": 8,
+  "cases": [
+    {
+      "id": 1,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "first_divergence": "retarget",
+        "max_angle_delta_deg": 25
+      }
+    },
+    {
+      "id": 2,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "all_mean_cm": 9.5,
+        "stance_mean_cm": 1.5,
+        "stance_count": 2
+      }
+    },
+    {
+      "id": 3,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "extracted_cm": 10,
+        "zone_cm": 10,
+        "capsule_cm": 20,
+        "diagnosis": "two translation writers"
+      }
+    },
+    {
+      "id": 4,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "success": [],
+        "cancel": [
+          "lock"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "claim": "authored fall; no simulation evidence",
+        "required_next": "body state + response to changed impact"
+      }
+    },
+    {
+      "id": 6,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "same_final_channel_writers": [
+          "AC_Sph_Camera",
+          "BE_PCM"
+        ],
+        "conflict": true
+      }
+    },
+    {
+      "id": 7,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "true_worst_cm": 12,
+        "defect_frame": 17,
+        "sparse_0_3s_max_cm": 0,
+        "fps": 60
+      }
+    },
+    {
+      "id": 8,
+      "status": "PASS",
+      "scope": "SYNTHETIC measurement example",
+      "evidence": {
+        "input_to_action_ms": 8,
+        "input_to_body_ms": 33,
+        "control_return_ms": 400,
+        "settle_after_handoff_ms": 500,
+        "sampling_uncertainty_ms": 16.67
+      }
+    }
+  ]
+}
