@@ -2601,9 +2601,9 @@
    "relations": "MetaHuman Hand Pack (Control Rig hand poses)",
    "known_issues": [
     "poses are right-hand only: the left hand reuses the deltas on the mirrored bones (checked by eye on Grip only)",
-    "the two finger overlays are shared by both hands (no per-hand finger pose)",
     "pack README names UE 5.7; assets load in 5.9",
-    "the same pack was also installed in the 5.8 project on 2026-12-01 (identical files)"
+    "the same pack was also installed in the 5.8 project on 2026-12-01 (identical files)",
+    "open-hand weight is still one expression for both hands (grip weight is per hand since 2026-12-01)"
    ],
    "performance": "0.00 GB, 72 files",
    "licence": {
@@ -2620,7 +2620,8 @@
    },
    "accepted_by_user": false,
    "decisions": [
-    "2026-12-01: IN USE for the grip overlay (Holding_Stick). Relaxed overlay stays on the EnviroSense relaxed pose. Candidates kept: Hold, Grab (ledge / pole cup), Flat, Relax, Push."
+    "2026-12-01: IN USE for the grip overlay (Holding_Stick). Relaxed overlay stays on the EnviroSense relaxed pose. Candidates kept: Hold, Grab (ledge / pole cup), Flat, Relax, Push.",
+    "2026-12-01 (pass 2): finger overlays split per hand in ABP_Sph_Body_GASP (m_abp08.txt); grip weight from each hand's own planted state."
    ]
   },
   {

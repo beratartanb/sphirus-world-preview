@@ -1,0 +1,54 @@
+# m_abp09.txt (editor, no PIE, no save): ABP_Sph_Body_GASP - traversal leg solver in the foot's OWN frame.
+# A world-space foot pin written by the pawn is one pose frame late (a_pin.py w14: p95 7 cm, max 20-31 cm on moving feet). Two extra TwoBoneIK nodes
+# (foot_l / foot_r) run after the existing foot IK: effector = the foot bone itself in bone space + KneeFL / KneeFR (0 = the foot stays exactly where
+# this frame's pose put it; the pawn writes the toe-to-wall push here), joint target = calf bone space + KneeOL / KneeOR (knee guard), alpha
+# KneeAL / KneeAR. The first pair keeps its world-space targets for locomotion (clearance, stance, slopes).
+import unreal as u, re
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+T=u.BlueprintToolset; out=[]
+a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); have=[str(v.name) for v in T.list_variables(a,None)]
+assert 'KneeAL' not in have,'already built'
+for n,t in (('KneeFL','Vector'),('KneeFR','Vector'),('KneeAL','float'),('KneeAR','float')): T.add_variable(a,n,t)
+L.compile_blueprint(a)
+ag=T.get_graph(a,'AnimGraph')
+def infos(): return list(T.get_node_infos(list(T.find_nodes(ag))))
+def pin(i,name,o=False):
+    ps=i.output_pins if o else i.input_pins; m=[p for p in ps if str(p.name)==name]; assert m,(name,[str(p.name) for p in ps]); return m[0]
+def gt(v):
+    r=[t for t in T.find_node_types(ag,v+'Al',None) if str(t).startswith('Değişkenler') or str(t).startswith('Variables')]; assert r,v; return r[0]
+def rep(t,key,val):
+    t2,c=re.subn(key+r'=(\([^()]*(\([^()]*\)[^()]*)*\)|[^,()]*)',key+'='+val,t,count=1)
+    if not c: t2=t[:-1]+','+key+'='+val+')'
+    return t2
+I=infos()
+def ntext(i):
+    try: return i.node.get_editor_property('node').export_text()
+    except Exception: return ''
+FI=[i for i in I if 'TwoBoneIK' in type(i.node).__name__ and 'IKBone=(BoneName="foot_' in ntext(i)]; assert len(FI)==2,len(FI)
+# the foot node that is last in the chain: its output feeds a node that is not a foot IK
+last=None
+for i in FI:
+    cons=[c.node for c in i.output_pins[0].connected_pins]; assert len(cons)==1
+    if cons[0] not in [f.node for f in FI]: last=i; consumer=T.get_node_infos([cons[0]])[0]
+assert last is not None
+cpin=[p for p in consumer.input_pins if any(c.node==last.node for c in p.connected_pins)][0]
+T.disconnect_pins(last.output_pins[0].pin_id,cpin.pin_id); prev=last.output_pins[0].pin_id; k=0
+for s in ('l','r'):
+    n=T.create_node(ag,'Animation|SkeletalControls|İkiKemikIK',u.IntPoint(4200+k*380,1500)); assert n; nd=n.get_editor_property('node'); tx=nd.export_text()
+    tx=rep(tx,'IKBone','(BoneName="foot_%s")'%s); tx=rep(tx,'EffectorLocationSpace','BCS_BoneSpace'); tx=rep(tx,'JointTargetLocationSpace','BCS_BoneSpace')
+    tx=rep(tx,'EffectorTarget','(bUseSocket=False,BoneReference=(BoneName="foot_%s"),SocketReference=(SocketName="None"))'%s)
+    tx=rep(tx,'JointTarget','(bUseSocket=False,BoneReference=(BoneName="calf_%s"),SocketReference=(SocketName="None"))'%s); tx=rep(tx,'bAllowStretching','False')
+    nd.import_text(tx); n.set_editor_property('node',nd); chk=n.get_editor_property('node').export_text()
+    assert 'EffectorLocationSpace=BCS_BoneSpace' in chk and chk.count('BoneName="foot_%s"'%s)>=2, chk[:700]
+    i=T.get_node_infos([n])[0]; S=s.upper()
+    T.connect_pins(prev,[p for p in i.input_pins if 'Pose' in str(p.name)][0].pin_id)
+    for v,pname,y in (('KneeF'+S,'EffectorLocation',1650),('KneeA'+S,'Alpha',1750),('KneeO'+S,'JointTargetLocation',1850)):
+        g=T.create_node(ag,gt(v),u.IntPoint(4000+k*380,y)); gi=T.get_node_infos([g])[0]; T.connect_pins(gi.output_pins[0].pin_id,pin(i,pname).pin_id)
+    prev=i.output_pins[0].pin_id; k+=1
+T.connect_pins(prev,cpin.pin_id)
+L.compile_blueprint(a); e=errs(a); out.append('errors '+str(e))
+cdo=u.get_default_object(a.generated_class())
+for n in ('KneeAL','KneeAR'): cdo.set_editor_property(n,0.0)
+out.append('foot IK nodes '+str(len([i for i in infos() if 'TwoBoneIK' in type(i.node).__name__ and 'IKBone=(BoneName="foot_' in ntext(i)])))
+open(u.Paths.project_saved_dir()+'UE59Work/anat/m_abp09.out','w',encoding='utf8').write('\n'.join(out)); str(out)[:1500]

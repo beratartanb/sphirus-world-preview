@@ -1,0 +1,31 @@
+# sweep_zone.txt (PIE): record every chain zone (non Grid_) with the bone recorder, one file per zone (rec/<TAG>_<zone>.json), and dump the lab props
+# once (anat/props.json) so contact / penetration can be measured offline (a_sweep.py). Params: B0, B1 (slice of the sorted zone names), TAG,
+# optional ONLY (list of zone names).
+import unreal as u, asyncio, json, os, math
+exec(open(r'C:\Users\berat\Documents\Unreal Projects\sphirus_UE59\Tools\Anatomy_20261201\anat_rec.py').read())
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0)
+zones={str(a.get_editor_property('ZoneName')):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+W=u.Paths.project_saved_dir()+'UE59Work/anat/'
+if not os.path.exists(W+'props.json') or globals().get('PROPS',False):
+    P=[]
+    for a in u.GameplayStatics.get_all_actors_of_class(w,u.StaticMeshActor):
+        c=a.get_editor_property('static_mesh_component'); sm=c.get_editor_property('static_mesh')
+        if not sm: continue
+        mn,mx=c.get_local_bounds(); T=c.get_world_transform(); s=T.scale3d; q=T.rotation; l=T.translation
+        P.append({'n':a.get_actor_label(),'p':[l.x,l.y,l.z],'q':[q.x,q.y,q.z,q.w],'c':[(mn.x+mx.x)/2,(mn.y+mx.y)/2,(mn.z+mx.z)/2],'h':[(mx.x-mn.x)/2,(mx.y-mn.y)/2,(mx.z-mn.z)/2],'s':[abs(s.x),abs(s.y),abs(s.z)],'cyl':'Cylinder' in sm.get_name()})
+    open(W+'props.json','w').write(json.dumps({'props':P,'zones':{n:[z.get_actor_location().x,z.get_actor_location().y,z.get_actor_location().z,z.get_actor_rotation().yaw] for n,z in zones.items()}}))
+names=globals().get('ONLY') or [n for n in sorted(zones) if not n.startswith('Grid_')][B0:B1]; res={}
+for zn in names:
+    z=zones[zn]; zl=z.get_actor_location()
+    pawn.set_actor_location(u.Vector(zl.x-60,zl.y,zl.z+95),False,True); pawn.set_actor_rotation(u.Rotator(0,0,0),True)
+    for _ in range(5): await asyncio.sleep(0.1)
+    AR.start(TAG+'_'+zn,globals().get('PV',()),(),globals().get('BV',()),()); await asyncio.sleep(0.2)
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'LeftMouseButton'},'value':u.Vector(1,0,0)}],durationSeconds=0.1)
+    t0=u.GameplayStatics.get_time_seconds(w); busy_seen=False
+    while u.GameplayStatics.get_time_seconds(w)-t0<16:
+        b=z.get_editor_property('Busy'); busy_seen=busy_seen or b
+        if busy_seen and not b: break
+        await asyncio.sleep(0.05)
+    for _ in range(6): await asyncio.sleep(0.1)
+    n=AR.stop(); res[zn]=(int(busy_seen),str(n)[:12],round(u.GameplayStatics.get_time_seconds(w)-t0,1))
+open(W+'sweep_%s_%s.json'%(TAG,names[0]),'w').write(json.dumps(res)); str(res)[:1500]

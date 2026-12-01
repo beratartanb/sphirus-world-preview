@@ -11,6 +11,10 @@ J = ('Fence', 'Hurdle', 'LazyVault', 'HoodSlide', 'RollVault', 'GateVault', 'Tic
 M = ('Ladder_Up', 'Grid_Ladder', 'WallClimb', 'Grid_WallClimb', 'Pole', 'Grid_Pole', 'NarrowSpace', 'LedgeWalk', 'BalanceBeam', 'Crawl', 'DuckUnder', 'Squeeze', 'CliffClimb')
 A = ('FallingLedgeGrab', 'HitWall', 'FreehangStruggle')
 out = {0: [], 1: [], 2: [], 3: []}
+RUNG = {}; SNAP = []
+for a in EAS.get_all_level_actors():
+    lb = a.get_actor_label()
+    if '_Rung0' in lb: o, e = a.get_actor_bounds(False); RUNG[lb] = o.z + e.z
 for a in EAS.get_all_level_actors():
     if a.get_class() != cls: continue
     zn = str(a.get_editor_property('ZoneName')); t = 0
@@ -28,5 +32,10 @@ for a in EAS.get_all_level_actors():
     # finger grip while a hand is planted (pawn TZ_Grip): 1.0 = bar / rung, 0.7 = ledge / pole / chain-link, 0.6 = wall holds, 0 = clip fingers
     gr = 1.0 if any(x in zn for x in ('Ladder', 'BarSwing', 'ZipLine')) else (0.7 if any(x in zn for x in ('Pole', 'Hang', 'Freehang', 'LedgeGrab', 'BarelyMadeIt', 'Fence345', 'DoubleTicTac', 'QuickDropBelow', 'Paired_PullUp')) else (0.6 if any(x in zn for x in ('WallClimb', 'CliffClimb')) else 0.0))
     a.set_editor_property('Grip', gr)
+    # contact layer v2 (m_p08): toes to the wall on flat climb walls; rung lattice for the hand snap (from the zone's own rung props)
+    a.set_editor_property('FootWall', 1.0 if any(x in zn for x in ('WallClimb', 'CliffClimb')) else 0.0)
+    r0 = RUNG.get(zn + '_Rung00'); r1 = RUNG.get(zn + '_Rung01')
+    a.set_editor_property('SnapP', (r1 - r0) if (r0 is not None and r1 is not None) else 0.0); a.set_editor_property('SnapZ', (r0 - a.get_actor_location().z) if r0 is not None else 0.0)
+    if r0 is not None: SNAP.append((zn, round(r0 - a.get_actor_location().z, 1), round(r1 - r0, 1)))
     a.set_editor_property('Trig', t); a.set_editor_property('NatR', 90.0 if t == 1 else 75.0); out[t].append(zn)
-TRIG = {k: (len(v), sorted(v)) for k, v in out.items()}
+TRIG = (SNAP, {k: len(v) for k, v in out.items()})

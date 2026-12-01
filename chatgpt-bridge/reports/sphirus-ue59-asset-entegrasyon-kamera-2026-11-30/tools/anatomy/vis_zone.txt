@@ -45,7 +45,7 @@ def near(pt, rad=60.0):
 VOUT={}
 def contacts(mesh):
     o={}
-    for b in ('hand_l','hand_r','middle_01_l','middle_01_r','middle_03_l','middle_03_r','ball_l','ball_r','foot_l','foot_r','calf_l','calf_r','lowerarm_l','lowerarm_r','pelvis','spine_05','head'):
+    for b in ('hand_l','hand_r','middle_01_l','middle_01_r','middle_03_l','middle_03_r','ball_l','ball_r','foot_l','foot_r','calf_l','calf_r','thigh_l','thigh_r','middle_02_l','middle_02_r','lowerarm_l','lowerarm_r','pelvis','spine_05','head'):
         o[b]=near(v3(mesh.get_socket_location(b)))
     return o
 async def vshot(name):
@@ -57,7 +57,7 @@ async def vshot(name):
         for s,sg in (('l',-1.0),('r',1.0)):
             h=v3(VM.get_socket_location('hand_'+s)); m=v3(VM.get_socket_location('middle_01_'+s)); c=((h[0]+m[0])/2,(h[1]+m[1])/2,(h[2]+m[2])/2)
             await cap(name+'_V_hand_'+s, zf((-6.0,sg*46.0,8.0),c), c, 38.0, (512,512))
-    VOUT[name]={'V':contacts(VM),'D':contacts(DM),'mont':str(DM.get_anim_instance().get_current_active_montage().get_name()) if DM.get_anim_instance().get_current_active_montage() else '', 'cap':v3(pawn.get_actor_location()), 'zone':v3(z.get_actor_location())}
+    VOUT[name]={'V':contacts(VM),'D':contacts(DM),'mont':str(DM.get_anim_instance().get_current_active_montage().get_name()) if DM.get_anim_instance().get_current_active_montage() else '', 'cap':v3(pawn.get_actor_location()), 'zone':v3(z.get_actor_location()), 'vars':{n:round(float(pawn.get_editor_property(n)),2) for n in ('TZ_W','TZ_KSL','TZ_KSR','TZ_FWL','TZ_FWR','TZ_HZL','TZ_HZR','TZ_GripW','TZ_GripWR','TZ_PL','TZ_PR')}, 'pos':{m:{b:[round(c,1) for c in v3(mm.get_socket_location(b))] for b in ('pelvis','thigh_l','thigh_r','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r','hand_l','hand_r','middle_02_l','middle_02_r')} for m,mm in (('V',VM),('D',DM))}}
     if globals().get('DRV',True):
         VM.set_visibility(False,True); DM.set_visibility(True,False); DM.set_hidden_in_game(False,False); await asyncio.sleep(0.12)
         for vn in ('side','back'):
@@ -65,6 +65,7 @@ async def vshot(name):
         DM.set_visibility(False,False); DM.set_hidden_in_game(True,False); VM.set_visibility(True,True); await asyncio.sleep(0.05)
     u.GameplayStatics.set_game_paused(w,False)
 z=zones[ZN]; zl=z.get_actor_location()
+for _k,_v in globals().get('ZSET',{}).items(): z.set_editor_property(_k,_v)
 st=globals().get('STARTOFF',(-60.0,0.0,95.0)); sp=zf(st,(zl.x,zl.y,zl.z))
 pawn.set_actor_location(u.Vector(*sp),False,True); pawn.set_actor_rotation(u.Rotator(0,0,z.get_actor_rotation().yaw),True)
 await wait(0.6); AR.start(LABEL, globals().get('PV',()), globals().get('AV',()), globals().get('BV',()), globals().get('CV',())); await wait(0.3); t0=u.GameplayStatics.get_time_seconds(w)

@@ -1,0 +1,19 @@
+# prop_apply.txt (editor, lab level OPEN, no PIE): apply Tools/Anatomy_20261201/prop_fit.json (prop_fit.py) to the chain-zone props: resize / move
+# the carved boxes in place (label lookup) and spawn / update the Lip_<zone>_<k> boxes (folder TravLab). Run it again after lab_refit.py.
+import unreal as u, json
+EAS=u.get_editor_subsystem(u.EditorActorSubsystem); CUBE=u.load_asset('/Engine/BasicShapes/Cube'); gray=u.load_asset('/Engine/EngineMaterials/DefaultMaterial')
+F=json.load(open(u.Paths.project_dir()+'Tools/Anatomy_20261201/prop_fit.json')); A={a.get_actor_label():a for a in EAS.get_all_level_actors()}; nb=0; nl=0; miss=[]
+keep=set()
+for zn,r in F.items():
+    for n,v in r['boxes'].items():
+        a=A.get(n)
+        if a is None: miss.append(n); continue
+        a.set_actor_location(u.Vector(v[0],v[1],v[2]),False,False); a.set_actor_scale3d(u.Vector(v[3]/100.0,v[4]/100.0,v[5]/100.0)); nb+=1
+    for l in r['lips']:
+        n=l[0]; a=A.get(n); keep.add(n)
+        if a is None:
+            a=EAS.spawn_actor_from_object(CUBE,u.Vector(l[1],l[2],l[3]),u.Rotator(0,0,0)); a.set_actor_label(n); a.set_folder_path('TravLab'); a.get_editor_property('static_mesh_component').set_material(0,gray)
+        a.set_actor_location(u.Vector(l[1],l[2],l[3]),False,False); a.set_actor_scale3d(u.Vector(l[4]/100.0,l[5]/100.0,l[6]/100.0)); nl+=1
+old=[a for n,a in A.items() if n.startswith('Lip_') and n not in keep]
+for a in old: EAS.destroy_actor(a)
+str(('boxes',nb,'lips',nl,'removed old lips',len(old),'missing',miss))

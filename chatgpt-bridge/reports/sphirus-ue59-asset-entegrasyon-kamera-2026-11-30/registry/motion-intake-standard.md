@@ -79,3 +79,16 @@ Report TECHNICAL results separately from visual / game-feel acceptance (user).
 - Hand pin = position AND world rotation of the driver hand (PalmL / PalmR), per hand, only while the hand is planted or raised (`m_p07_mcp.py`).
 - Finger poses come from the MetaHuman Hand Pack through `hp_make.txt`; the grip is applied only while a hand is planted (zone `Grip`).
 - Self-overlap: `a_self.py <label>` (limb capsules, driver vs visible). Overlap that exists only on the visible body is a proportion / pin problem.
+
+## 10. Contact layer and zone sweep (2026-12-01, open-items pass)
+- A WORLD-SPACE IK target written by the pawn is one pose frame old. Use it only for a contact that is (nearly) still (planted hand: < 60 cm/s).
+  Anything that must follow a moving limb is solved in the limb's own frame inside the AnimGraph (foot solver: KneeF* / KneeO* / KneeA*).
+- An actor that moves the capsule after the pawn tick must add that motion to the pawn's world targets (zone v11: pawn `TZ_Loc`).
+- Correction layers that assume an upright trunk (lean limiter, posture servo) are OFF while a zone montage plays (x (1 - TZ_W)). New layer -> check a
+  cartwheel / roll clip: visible-to-driver hand distance must stay near the proportion offset (10-14 cm), not 30+.
+- Visible body is larger than the driver (thigh +5.4 cm): knees are kept out of geometry by turning them sideways (knee guard), never by moving the
+  foot or the pelvis. Toes reach a flat wall only on zones with `FootWall`; hands snap to rungs only on zones with a rung lattice (`SnapZ` / `SnapP`).
+- SWEEP before acceptance of a zone set: `sweep.sh TAG B0 B1` (all zones), `a_sweep.py TAG`. A zone is clean when no DRIVER bone is more than 6 cm
+  inside a prop; a penetration that the driver has too is a PROP / clip mismatch, one that only the visible body has is a proportion problem.
+- Prop fit: `prop_fit.py TAG` -> `prop_apply.txt` on the lab level -> battery (`lab_test2.txt`). A fit that changes where or how a zone ENDS is wrong
+  (the carved face was the support): `prop_revert.py`. Run `prop_apply.txt` again after `lab_refit.py`.

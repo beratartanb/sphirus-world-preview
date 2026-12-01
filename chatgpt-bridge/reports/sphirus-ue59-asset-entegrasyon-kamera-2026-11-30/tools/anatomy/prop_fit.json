@@ -1,0 +1,364 @@
+{
+"BarelyMadeIt": {
+"boxes": {
+"Pad_BarelyMadeIt": [
+2518.0,
+3000.0,
+-19843.8,
+56.1,
+220.0,
+313.4
+]
+},
+"lips": [],
+"log": [
+"Pad_BarelyMadeIt x1 -164"
+]
+},
+"BracedHang": {
+"boxes": {
+"Pad_BracedHang": [
+2560.9,
+-2000.0,
+-19895.0,
+141.9,
+220.0,
+211.0
+]
+},
+"lips": [
+[
+"Lip_BracedHang_0",
+2643.8,
+-1999.7,
+-19806.0,
+14.5,
+100.7,
+5.0
+]
+],
+"log": [
+"Pad_BracedHang x1 -78",
+"lip 0 for BracedHang_Loop",
+"lip 1 for BracedHang_Struggle_Mantle",
+"lip 2 for BracedHang_Struggle_Mantle",
+"lips for Mantle dropped (end state)"
+]
+},
+"CliffClimb": {
+"boxes": {
+"Pad_CliffClimb": [
+2600.0,
+-4000.0,
+-19897.8,
+220.0,
+220.0,
+205.4
+]
+},
+"lips": [],
+"log": [
+"Pad_CliffClimb z1 -15",
+"Top_CliffClimb COMPLEX (not fitted: 960 spheres inside, e.g. calf_l+foot_l @Climb_Start_fromCliffTop)"
+]
+},
+"DoubleTicTac": {
+"boxes": {
+"Top_DoubleTicTac": [
+3016.9,
+1066.4,
+-19844.3,
+207.5,
+300.0,
+311.4
+]
+},
+"lips": [],
+"log": [
+"Top_DoubleTicTac x0 -32"
+]
+},
+"FreehangStruggle": {
+"boxes": {
+"Pad_FreehangStruggle": [
+2521.9,
+-1000.0,
+-19935.3,
+63.7,
+220.0,
+130.3
+],
+"Top_FreehangStruggle": [
+2814.9,
+-995.5,
+-19903.3,
+232.7,
+300.0,
+193.5
+]
+},
+"lips": [
+[
+"Lip_FreehangStruggle_0",
+2695.0,
+-994.8,
+-19774.5,
+24.0,
+89.2,
+5.0
+]
+],
+"log": [
+"Pad_FreehangStruggle x1 -156",
+"Top_FreehangStruggle x0 -7",
+"lip 0 for Freehang_Struggle_Loop"
+]
+},
+"Hole": {
+"boxes": {
+"Pad_Hole": [
+5200.2,
+9000.0,
+-19790.6,
+220.4,
+220.0,
+419.8
+]
+},
+"lips": [],
+"log": [
+"Pad_Hole x1 -31",
+"REVERTED: end state changed in the battery"
+]
+},
+"JumpDownHero": {
+"boxes": {
+"Pad_JumpDownHero": [
+5199.9,
+10000.0,
+-19740.0,
+219.8,
+220.0,
+521.1
+]
+},
+"lips": [],
+"log": [
+"Pad_JumpDownHero x1 -29",
+"lip 0 for JumpDownHeroLanding",
+"REVERTED: end state changed in the battery"
+]
+},
+"Ladder_SlideDown": {
+"boxes": {
+"Pad_Ladder_SlideDown": [
+-0.09999999999999432,
+-6000.0,
+-19911.2,
+220.2,
+220.0,
+178.7
+]
+},
+"lips": [],
+"log": [
+"Pad_Ladder_SlideDown x0 -138",
+"REVERTED: end state changed in the battery"
+]
+},
+"Ladder_Up": {
+"boxes": {
+"Top_Ladder_Up": [
+151.1,
+-7001.8,
+-19794.4,
+185.1,
+300.0,
+411.2
+]
+},
+"lips": [],
+"log": [
+"Top_Ladder_Up x0 -55"
+]
+},
+"LedgeHang": {
+"boxes": {
+"Pad_LedgeHang": [
+2600.0,
+-5000.0,
+-19893.9,
+220.0,
+220.0,
+213.3
+]
+},
+"lips": [
+[
+"Lip_LedgeHang_0",
+2764.7,
+-5010.7,
+-19804.4,
+12.9,
+63.2,
+5.0
+]
+],
+"log": [
+"Pad_LedgeHang z1 -16",
+"lip 0 for Ledge_Climb_HangingIdle"
+]
+},
+"Paired_BoostUp": {
+"boxes": {
+"Paired_BoostUp_Ledge": [
+14329.9,
+7000.0,
+-19851.0,
+320.3,
+500.0,
+298.0
+]
+},
+"lips": [],
+"log": [
+"Paired_BoostUp_Ledge x0 -122",
+"lip 0 for Paired_HelpPersonBoostUpLe",
+"REVERTED: end state changed in the battery"
+]
+},
+"Paired_HelpEachOther": {
+"boxes": {
+"Paired_HelpEachOther_Ledge": [
+14308.6,
+10000.0,
+-19852.0,
+362.7,
+500.0,
+296.0
+]
+},
+"lips": [
+[
+"Lip_Paired_HelpEachOther_0",
+14004.4,
+10002.3,
+-19931.1,
+46.3,
+48.7,
+5.0
+],
+[
+"Lip_Paired_HelpEachOther_1",
+14101.6,
+9970.9,
+-19729.5,
+11.2,
+34.0,
+5.0
+]
+],
+"log": [
+"Paired_HelpEachOther_Ledge x0 -37",
+"lip 0 for Paired_HelpEachOtherUpALed",
+"lip 1 for Paired_HelpEachOtherUpALed"
+]
+},
+"Paired_PullUp": {
+"boxes": {
+"Paired_PullUp_Ledge": [
+14278.3,
+8500.0,
+-19851.0,
+283.4,
+500.0,
+298.0
+]
+},
+"lips": [
+[
+"Lip_Paired_PullUp_0",
+14004.3,
+8502.4,
+-19931.1,
+46.1,
+48.7,
+5.0
+],
+[
+"Lip_Paired_PullUp_1",
+14101.6,
+8470.9,
+-19731.3,
+11.2,
+34.0,
+5.0
+]
+],
+"log": [
+"Paired_PullUp_Ledge x0 -47",
+"lip 0 for Paired_HelpPersonPullUpToL",
+"lip 1 for Paired_HelpPersonPullUpToL"
+]
+},
+"QuickDropBelow": {
+"boxes": {
+"Pad_QuickDropBelow": [
+10396.1,
+8000.0,
+-19912.6,
+212.1,
+220.0,
+175.8
+]
+},
+"lips": [],
+"log": [
+"Pad_QuickDropBelow x1 -8"
+]
+},
+"WallClimb": {
+"boxes": {
+"Top_WallClimb": [
+2751.0,
+-7002.0,
+-19805.6,
+191.9,
+300.0,
+388.8
+]
+},
+"lips": [
+[
+"Lip_WallClimb_0",
+2644.1,
+-6999.9,
+-19831.4,
+12.0,
+66.9,
+5.0
+]
+],
+"log": [
+"Top_WallClimb x0 -48",
+"lip 0 for Wall_Climb_Start_fromStand"
+]
+},
+"WallClimb_FromRun": {
+"boxes": {
+"Top_WallClimb_FromRun": [
+2874.9,
+-6002.9,
+-19898.8,
+240.5,
+300.0,
+202.3
+]
+},
+"lips": [],
+"log": [
+"Top_WallClimb_FromRun x0 -114",
+"REVERTED: end state changed in the battery"
+]
+}
+}

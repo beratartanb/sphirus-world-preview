@@ -1,0 +1,68 @@
+# m_abp08.txt (editor, no PIE, no save): ABP_Sph_Body_GASP - (1) knee direction input, (2) finger overlays per hand.
+# (1) The two foot TwoBoneIK nodes take JointTargetLocation (calf bone space) from KneeOL / KneeOR (0 = today's behaviour: the knee keeps its bend
+#     direction). The pawn writes an offset to turn the knee out of geometry (longer visible thigh: knee 13-17 cm ahead of the driver in deep flexion).
+# (2) The open / grip finger overlays were one layer for both hands. The existing nodes become LEFT-hand layers (HandOpenW / HandGripW) and two new
+#     LayeredBoneBlend nodes + evaluators carry the RIGHT hand (HandOpenWR / HandGripWR): one hand can hold while the other is free.
+# Save with gsave.sh (never together with the pawn).
+import unreal as u
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+T=u.BlueprintToolset; out=[]
+a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); have=[str(v.name) for v in T.list_variables(a,None)]
+for n,t in (('KneeOL','Vector'),('KneeOR','Vector'),('HandGripWR','float'),('HandOpenWR','float')):
+    if n not in have: T.add_variable(a,n,t)
+L.compile_blueprint(a)
+ag=T.get_graph(a,'AnimGraph')
+def infos(): return list(T.get_node_infos(list(T.find_nodes(ag))))
+def pin(i,name,o=False):
+    ps=i.output_pins if o else i.input_pins; m=[p for p in ps if str(p.name)==name]; assert m,(name,[str(p.name) for p in ps]); return m[0]
+def mk(t,x,y):
+    n=T.create_node(ag,t,u.IntPoint(x,y)); assert n,t; return n
+def gt(v):
+    r=[t for t in T.find_node_types(ag,v+'Al',None) if str(t).startswith('Değişkenler') or str(t).startswith('Variables')]; assert r,v; return r[0]
+def ntext(i):
+    try: return i.node.get_editor_property('node').export_text()
+    except Exception: return ''
+I=infos()
+# (1) knee
+for i in I:
+    if 'TwoBoneIK' not in type(i.node).__name__: continue
+    tx=ntext(i)
+    for s,v in (('foot_l','KneeOL'),('foot_r','KneeOR')):
+        if 'IKBone=(BoneName="%s")'%s in tx:
+            jp=pin(i,'JointTargetLocation')
+            if len(jp.connected_pins): out.append('knee '+s+' already'); continue
+            g=mk(gt(v),3300,1200+(200 if s[-1]=='r' else 0)); gi=T.get_node_infos([g])[0]; T.connect_pins(gi.output_pins[0].pin_id,jp.pin_id); out.append('knee '+s+' bound')
+# (2) fingers
+FING=['thumb_01','index_metacarpal','middle_metacarpal','ring_metacarpal','pinky_metacarpal']
+def setside(node,s):
+    nd=node.get_editor_property('node'); ls=nd.get_editor_property('layer_setup'); ip=ls[0]; bf=[]
+    for f in FING:
+        b=u.BranchFilter(); b.set_editor_property('bone_name','%s_%s'%(f,s)); b.set_editor_property('blend_depth',0); bf.append(b)
+    ip.set_editor_property('branch_filters',bf); nd.set_editor_property('layer_setup',[ip]); node.set_editor_property('node',nd)
+LB=[i for i in I if 'LayeredBoneBlend' in type(i.node).__name__]
+if len(LB)==4: out.append('fingers already')
+else:
+    assert len(LB)==2,len(LB)
+    def wname(i): c=pin(i,'BlendWeights_0').connected_pins; return str(T.get_node_infos([c[0].node])[0].output_pins[0].name) if len(c) else ''
+    op=[i for i in LB if wname(i)=='HandOpenW'][0]; gr=[i for i in LB if wname(i)=='HandGripW'][0]
+    ev=[str(t) for t in T.find_node_types(ag,'ÖğesiniDeğerlendir',None)]
+    T_OPEN=[t for t in ev if "'MH_U_AS_RelaxedFlatHands'" in t][0]; T_GRIP=[t for t in ev if "'MH_HP_Grip'" in t][0]; T_LBB='Animation|Blends|Kemikbaşınakatmanlanankarışım'
+    l2c=[i for i in I if 'LocalToComponentSpace' in type(i.node).__name__][0]; lin=pin(l2c,'LocalPose')
+    setside(op.node,'l'); setside(gr.node,'l')
+    def insert(after,consumer_pin,tseq,wv,x):
+        nl=mk(T_LBB,x,420); setside(nl,'r'); ns=mk(tseq,x-300,620); nw=mk(gt(wv),x-300,770)
+        il=T.get_node_infos([nl])[0]; isq=T.get_node_infos([ns])[0]; iw=T.get_node_infos([nw])[0]; ia=T.get_node_infos([after.node])[0]
+        T.disconnect_pins(ia.output_pins[0].pin_id,consumer_pin.pin_id)
+        T.connect_pins(ia.output_pins[0].pin_id,pin(il,'BasePose').pin_id); T.connect_pins(isq.output_pins[0].pin_id,pin(il,'BlendPoses_0').pin_id)
+        T.connect_pins(iw.output_pins[0].pin_id,pin(il,'BlendWeights_0').pin_id); T.connect_pins(il.output_pins[0].pin_id,consumer_pin.pin_id)
+    insert(op,pin(gr,'BasePose'),T_OPEN,'HandOpenWR',360); insert(gr,lin,T_GRIP,'HandGripWR',760); out.append('fingers split')
+L.compile_blueprint(a); e=errs(a); out.append('errors '+str(e))
+cdo=u.get_default_object(a.generated_class())
+for n in ('HandGripWR','HandOpenWR'): cdo.set_editor_property(n,0.0)
+I=infos()
+for i in I:
+    if 'LayeredBoneBlend' in type(i.node).__name__:
+        f=[str(b.get_editor_property('bone_name')) for b in i.node.get_editor_property('node').get_editor_property('layer_setup')[0].get_editor_property('branch_filters')]
+        out.append('LBB %s w<-%s base<-%s'%(f[0],[str(T.get_node_infos([c.node])[0].output_pins[0].name) for c in pin(i,'BlendWeights_0').connected_pins],[type(c.node).__name__[-22:] for c in pin(i,'BasePose').connected_pins]))
+open(u.Paths.project_saved_dir()+'UE59Work/anat/m_abp08.out','w',encoding='utf8').write('\n'.join(out)); str(out)[:1500]

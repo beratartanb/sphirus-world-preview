@@ -18,6 +18,7 @@ Durum etiketleri: **TEKNİK-PASS** (ölçüldü/doğrulandı), **ÇALIŞMA ZAMAN
 | EK7: kök neden, anatomi, doğal girdiler, kamera yönetmeni v1 | — | `EK7_2026-12-01_kok_neden_anatomi_traversal_kamera.md` |
 | EK8: açık kalanlar (EnviroSense bağlandı, kamera v2, zincir/dönüş düzeltmeleri, fiziksel düşme, FPS / ev / paket testleri) | — | `EK8_2026-12-01_acik_kalanlar_envirosense_kamera_testler.md` |
 | EK9: görsel geçiş (el savrulması, bilek dönüşü, klip kök normalizasyonu, nesnelerin temas noktalarına göre yeniden ölçülendirilmesi, MetaHuman el pozu kütüphanesi) | — | `EK9_2026-12-01_gorsel_gecis_hizalama_eller.md` |
+| EK10: EK9'da düzelmeyenler (diz koruması, ayağın duvara oturması, basamağa el oturması, el başına parmak, serbest hareketlerde kollar, 72 bölgenin ölçümle taranması, nesne uydurma, regresyon, paket) | — | `EK10_2026-12-01_duzelmeyenler_diz_el_ayak_tarama.md` |
 | Kalça salınımı azaltma | 3 seviye ölçüldü; göğüs ve karşı rotasyon korunuyor, bacaklar orijinal ayak temasına yeniden çözüldü | TEKNİK-PASS, KULLANICI KABULÜ BEKLİYOR |
 | Korkulu / gizli yürüyüş durumu | Stil veritabanları + mevcut ABP yeniden eşleme yolu PIE'de çalıştı | ÇALIŞMA ZAMANI-PASS; oynanış durumuna (tetikleyici) bağlı DEĞİL |
 | Parkour Vol2 → sürücü iskelet | 64 klip `SphP_*` | TEKNİK-PASS; oyuna bağlı değil |
