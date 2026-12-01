@@ -1,0 +1,252 @@
+{
+ "jump_idle": {
+  "dbs": [
+   [
+    0.0,
+    "CM_Idles"
+   ],
+   [
+    0.37,
+    "Sph_X_Jumps"
+   ],
+   [
+    1.0,
+    "Sph_X_Lands_Light"
+   ],
+   [
+    1.4,
+    "CM_Idles"
+   ]
+  ],
+  "vmax": 0,
+  "zmax": 61,
+  "sp": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "jump_run": {
+  "dbs": [
+   [
+    0.0,
+    "CM_Idles"
+   ],
+   [
+    0.09,
+    "Sph_N_Walk_F_Starts"
+   ],
+   [
+    0.4,
+    "Relaxed_Stand_Run_F_GaitTransitions"
+   ],
+   [
+    1.52,
+    "Sph_X_Jumps"
+   ],
+   [
+    2.14,
+    "Sph_X_Lands_Light"
+   ],
+   [
+    2.47,
+    "Sph_N_Run_F_Loops"
+   ],
+   [
+    3.12,
+    "Sph_N2_Walk_F_Loops"
+   ]
+  ],
+  "vmax": 460,
+  "zmax": 61,
+  "mode": "WALK"
+ },
+ "jump_sprint": {
+  "dbs": [
+   [
+    0.0,
+    "Sph_R_Walk_Stops"
+   ],
+   [
+    0.1,
+    "Sph_N_Walk_F_Starts"
+   ],
+   [
+    0.43,
+    "Relaxed_Stand_Run_F_GaitTransitions"
+   ],
+   [
+    0.57,
+    "Relaxed_Stand_Sprint_Loops"
+   ],
+   [
+    1.92,
+    "Sph_X_Jumps"
+   ],
+   [
+    2.51,
+    "Sph_X_Lands_Light"
+   ],
+   [
+    2.98,
+    "Relaxed_Stand_Sprint_Loops"
+   ],
+   [
+    3.16,
+    "Sph_N2_Walk_F_Loops"
+   ]
+  ],
+  "vmax": 582,
+  "zmax": 55,
+  "mode": "WALK"
+ },
+ "drop250": {
+  "dbs": [
+   [
+    0.0,
+    "Sph_R_Walk_Stops"
+   ],
+   [
+    0.04,
+    "Sph_X_Jumps"
+   ],
+   [
+    0.71,
+    "Sph_X_Lands_Heavy"
+   ],
+   [
+    1.38,
+    "CM_Idles"
+   ]
+  ],
+  "vmax": 47,
+  "zmax": 246,
+  "mode": "WALK"
+ },
+ "drop450": {
+  "dbs": [
+   [
+    0.0,
+    "CM_Idles"
+   ],
+   [
+    0.05,
+    "Sph_X_Jumps"
+   ],
+   [
+    0.93,
+    "Sph_X_Lands_Heavy"
+   ],
+   [
+    1.68,
+    "CM_Idles"
+   ]
+  ],
+  "vmax": 0,
+  "zmax": 446,
+  "mode": "WALK"
+ },
+ "crouch": {
+  "dbs": [
+   [
+    0.0,
+    "CM_Idles"
+   ],
+   [
+    0.37,
+    "Sph_X_Crouch_Idles"
+   ],
+   [
+    1.35,
+    "Sph_X_Crouch_Loops"
+   ],
+   [
+    3.31,
+    "Sph_X_Crouch_Idles"
+   ],
+   [
+    3.57,
+    "Sph_X_Crouch_Loops"
+   ],
+   [
+    3.92,
+    "Sph_X_Crouch_Idles"
+   ]
+  ],
+  "vmax": 131,
+  "zmax": -4,
+  "sp": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   131,
+   131,
+   131,
+   131,
+   131,
+   131,
+   54,
+   131,
+   131,
+   131,
+   131,
+   0,
+   0,
+   0
+  ]
+ },
+ "slide": {
+  "dbs": [
+   [
+    0.0,
+    "CM_Idles"
+   ],
+   [
+    0.09,
+    "Sph_N_Run_F_Starts"
+   ],
+   [
+    0.75,
+    "Relaxed_Stand_Sprint_Loops"
+   ],
+   [
+    1.9,
+    "Sph_X_Slides"
+   ],
+   [
+    3.54,
+    "Sph_X_Slide_Exits"
+   ],
+   [
+    4.03,
+    "Sph_X_Crouch_Idles"
+   ]
+  ],
+  "vmax": 543,
+  "zmax": -4,
+  "sp": [
+   0,
+   171,
+   259,
+   350,
+   429,
+   489,
+   511,
+   447,
+   391,
+   328,
+   266,
+   202,
+   91,
+   0,
+   0
+  ]
+ }
+}

@@ -13,7 +13,7 @@ S = ('(and (%sNavMovementComponent.IsCrouching%s %s) (and (%sNavMovementComponen
 MARK = '%.1f' % SV
 def edit(scope, fn):
     r = T('BlueprintToolsets.BlueprintDslToolset.Read', {'assetPath': PA, 'scope': scope}); rv = r['content']['returnValue']; d = rv['dsl']
-    if 'IsMovingOnGround' in d and MARK in d: print('S01', scope, 'already'); return
+    if 'IsMovingOnGround' in d and MARK in d and 'IsCrouching' in d: print('S01', scope, 'already'); return
     o, n = fn(d); assert o in d, scope
     r2 = T('BlueprintToolsets.BlueprintDslToolset.Edit', {'assetPath': PA, 'revision': rv['revision'], 'scope': scope, 'edits': [{'oldString': o, 'newString': n}]})
     print('S01', scope, 'ok' if not (isinstance(r2, dict) and r2.get('isError')) else str(r2)[:900])
@@ -33,4 +33,5 @@ def props(d):
 edit('CalculateGroundFriction', wrap_return(FR))
 edit('CalculateBrakingDeceleration', wrap_return(BR))
 edit('Get_PropertiesForAnimation', props)
+edit('CalculateMaxAcceleration', wrap_return(0.0))   # s02: no input acceleration while sliding (CMC re-adds the braked speed under held input)
 print('S01 COMPILE', str(T('BlueprintToolsets.BlueprintToolset.CompileBlueprint', {'blueprint': {'refPath': BP}, 'bWarningsAsErrors': False}))[:300])

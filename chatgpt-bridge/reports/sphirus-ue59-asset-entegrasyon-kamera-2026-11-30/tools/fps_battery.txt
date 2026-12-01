@@ -1,0 +1,56 @@
+import json,os
+u=unreal
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0)
+cm=pawn.get_editor_property('character_movement'); ai=pawn.get_editor_property('mesh').get_anim_instance()
+IA={n:u.load_asset('/Game/Sphirus/Player/Input/'+n) for n in ('IA_Sph_Move','IA_Sph_Gait','IA_Sph_Jump','IA_Sph_Crouch','IA_Sph_Sprint')}
+zones={a.get_editor_property('ZoneName'):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+import time
+g0=u.GameplayStatics.get_time_seconds(w); r0=time.perf_counter()
+await asyncio.sleep(1.0)
+RATIO=max(0.05,(u.GameplayStatics.get_time_seconds(w)-g0)/max(1e-3,time.perf_counter()-r0))   # game seconds per real second (fixed-step < 1)
+async def key(k,d): await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':k},'value':u.Vector(1,0,0)}],durationSeconds=d/RATIO)
+async def wait(s):
+    t0=u.GameplayStatics.get_time_seconds(w)
+    while u.GameplayStatics.get_time_seconds(w)-t0<s: await asyncio.sleep(0.02)
+res={}
+async def uncrouch():
+    if cm.is_crouching():
+        await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0); await wait(0.3)
+async def zone(zn, seq, total):
+    await uncrouch()
+    z=zones[zn]; zl=z.get_actor_location()
+    pawn.set_actor_location(u.Vector(zl.x-60,zl.y,zl.z+95),False,True); pawn.set_actor_rotation(u.Rotator(0,0,0),True)
+    await wait(0.5); t0=u.GameplayStatics.get_time_seconds(w)
+    await key('LeftMouseButton',0.1); await wait(2.2)
+    for k,d in seq:
+        if k=='W*':   # hold W until the zone finishes (frame-rate/time-ratio independent)
+            fut=asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'W'},'value':u.Vector(1,0,0)}],durationSeconds=d/RATIO))
+        else: await key(k,d)
+    while z.get_editor_property('Busy') and u.GameplayStatics.get_time_seconds(w)-t0<total: await asyncio.sleep(0.02)
+    await wait(0.4); p=pawn.get_actor_location()
+    res[zn]=(round(p.x-zl.x),round(p.y-zl.y),round(p.z+20000-92),str(cm.get_editor_property('movement_mode')).split('.')[-1][5:9])
+HOLD=globals().get('HOLD',2.0)
+async def slide():
+    await uncrouch()
+    pawn.set_actor_location(u.Vector(-800,0,-20000+92),False,True); pawn.set_actor_rotation(u.Rotator(0,0,0),True)
+    u.GameplayStatics.get_player_controller(w,0).set_control_rotation(u.Rotator(0,-10,0)); await wait(0.6)
+    asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Move'],'value':u.Vector(0,1,0)},{'action':IA['IA_Sph_Sprint'],'value':u.Vector(1,0,0)}],durationSeconds=HOLD/RATIO))
+    await wait(1.8); x0=pawn.get_actor_location().x
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0)
+    t0=u.GameplayStatics.get_time_seconds(w); sl=0.0; v0=pawn.get_velocity().x; tr=[]
+    while u.GameplayStatics.get_time_seconds(w)-t0<3.0:
+        if str(ai.get_editor_property('MovementMode')).find('SLID')>=0: sl=u.GameplayStatics.get_time_seconds(w)-t0
+        tr.append(round(pawn.get_velocity().x)); await asyncio.sleep(0.02)
+    res['slide']=(round(pawn.get_actor_location().x-x0),round(sl,2),round(v0),tr[::8])
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0)
+if 'fence' in PARTS: await zone('Fence91',[],8)
+if 'ladder' in PARTS: await zone('Ladder_Up',[],10)
+if 'wall' in PARTS: await zone('Grid_WallClimb',[('W',2.2),('Q',0.2)],10)
+if 'gladder' in PARTS: await zone('Grid_Ladder',[('W*',9.0)],14)
+if 'slide' in PARTS: await slide()
+f0=u.SystemLibrary.get_frame_count(); g0=u.GameplayStatics.get_time_seconds(w); await wait(1.0)
+res['ratio']=round(RATIO,2); res['fps_game']=round((u.SystemLibrary.get_frame_count()-f0)/(u.GameplayStatics.get_time_seconds(w)-g0),1)
+P=u.Paths.project_saved_dir()+'UE59Work/parkour/fps_test.json'
+old=json.load(open(P)) if os.path.exists(P) else {}
+old.setdefault(TAG,{}).update(res); open(P,'w').write(json.dumps(old))
+res

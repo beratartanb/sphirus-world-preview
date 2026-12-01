@@ -81,3 +81,30 @@ Z = {
  'Bound':          ('ground', [(P+'Sprint2Bound',1),(P+'BoundLoop',2),(P+'Bound2Sprint',1)]),
  'FallFaceDown':   ('ground', [(P+'Fall_MidairFallingForward2Facedown',1),(P+'FaceDown2GetUp',1)]),
 }
+
+# ---- input-driven grid zones (BP_Sph_TravZone Mode 1): entry steps, idle, per-direction cells, exits. x = sideways cells, y = vertical cells.
+GRID = {
+ 'Grid_LedgeHang':  dict(group='grid', steps=[(T+'Ledge_Climb_Standing_To_HangingIdle', 1)], idle=T+'Ledge_Climb_HangingIdle',
+                         left=[T+'Ledge_Climb_Left'], right=[T+'Ledge_Climb_Right'], up=[], down=[],
+                         top=[T+'Ledge_Climb_HangingIdle_To_4Limbs_Hold_Idle', T+'Climb_End_toCliffTop'], bottom=[], xmin=-3, xmax=3, ymax=0),
+ 'Grid_BracedHang': dict(group='grid', steps=[(P+'DropDownToClimb_Idle2BracedHang', 1)], idle=P+'BracedHang_Loop',
+                         left=[P+'BracedHang_JumpLeft'], right=[P+'BracedHang_JumpRight'], up=[], down=[],
+                         top=[P+'BracedHang_Mantle'], bottom=[], xmin=-2, xmax=2, ymax=0),
+ 'Grid_WallClimb':  dict(group='grid', steps=[(T+'Wall_Climb_Start_fromStanding', 1)], idle=T+'Wall_Climb_4Limbs_Hold_Idle',
+                         left=[T+'Wall_Climb_Left'], right=[T+'Wall_Climb_Right'], up=[T+'Wall_Climb_Up_LeftHand', T+'Wall_Climb_Up_RightHand'],
+                         down=[T+'Wall_Climb_Down_LeftHand', T+'Wall_Climb_Down_RightHand'],
+                         top=[T+'Wall_Climb_4Limbs_Hold_Idle_To_Ledge_Climb_HangIdle', T+'Climb_End_toCliffTop'], bottom=[T+'Wall_Climb_End_toStanding'], xmin=-2, xmax=2, ymax=4),
+ 'Grid_Ladder':     dict(group='grid', steps=[(T+'Ladder_Climb_Up_Start', 1)], idle=T+'Ladder_Climb_Idle',
+                         left=[], right=[], up=[T+'Ladder_Climb_Up_Loop'], down=[T+'Ladder_Climb_Down_Loop'],
+                         top=[T+'Ladder_Climb_End_toPlatform'], bottom=[T+'Ladder_Climb_Up_Cancel'], xmin=0, xmax=0, ymax=6),
+ 'Grid_Pole':       dict(group='grid', steps=[(T+'Pole_Climb_Enter', 1)], idle=T+'Pole_Climb_Idle',
+                         left=[], right=[], up=[T+'Pole_Climb_Up'], down=[T+'Pole_Climb_Down'],
+                         top=[], bottom=[T+'Pole_Climb_Exit_StepBack'], xmin=0, xmax=0, ymax=3),
+}
+
+# ---- paired zones (UT 2.1): player plays 'me' as a zone chain, the lab partner (UEFN mannequin) plays 'partner' from the same origin.
+PAIRED = {   # partner offset (fwd, up) and ledge (front, depth, height) from LevelUltimateTraversals demo placements (2026-12-01)
+ 'Paired_BoostUp':      dict(me=T+'Paired_HelpPersonBoostUpLedge_Actor2', partner=T+'Paired_HelpPersonBoostUpLedge_Actor1', poff=(120.0, 0.0), ledge=(170.0, 320.0, 298.0)),
+ 'Paired_PullUp':       dict(me=T+'Paired_HelpPersonPullUpToLedge_Actor1', partner=T+'Paired_HelpPersonPullUpToLedge_Actor2', poff=(142.0, 300.0), ledge=(90.0, 330.0, 298.0)),
+ 'Paired_HelpEachOther':dict(me=T+'Paired_HelpEachOtherUpALedge_Actor1', partner=T+'Paired_HelpEachOtherUpALedge_Actor2', poff=(-120.0, 0.0), ledge=(90.0, 400.0, 296.0)),
+}

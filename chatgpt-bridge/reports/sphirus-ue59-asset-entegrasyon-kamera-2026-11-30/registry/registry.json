@@ -57,7 +57,8 @@
    "known_issues": [
     "many InPlace duplicates",
     "arcade clips (flips, wall run, cartwheels) must stay out of active selection",
-    "ZipLine_Loop / Pole SlideDown_Loop / hang idles are in place (no travel during the loop). Cliff start clip turns the body 180 deg (lab geometry uses root yaw)."
+    "UT ledge hang has no ledge climb-up clip: exit = HangingIdle_To_4Limbs + Climb_End_toCliffTop (ends ~6 cm low, zone lifts 12 cm).",
+    "Paired clips carry no relative actor offset: offsets taken from the demo map LevelUltimateTraversals."
    ],
    "performance": "",
    "licence": {
@@ -92,7 +93,8 @@
      "decision": "PRODUCTION phase 1: GR_TravTry dispatches only through AC_Sph_Traversal with new-pack montages (GASP contract: FrontLedge/BackFloor SkewWarp, attach warp point, distance_from_ledge); our JU/MS/MC/BR/GC branches deleted; WR/LG/TA/HC/CT_Over flags off",
      "reason": "user 2026-12-01: cancel ours, bring the new ones with their own logic, no mixing with our jump/climb clips"
     },
-    "2026-12-01 user: pack moves replace ours. Jump/fall/land/crouch/slide = X_* MM DBs (ABP CM remap + pawn GR_NormVals/GR_TempoVals); every other demo feature = traversal-lab zone (BP_Sph_TravZone, one owner) in L_Sph_TraversalLab (z -20000, streamed under L_GR_SphirusHouse; standalone L_Sph_TraversalLab_Play). PIE 2026-12-01: all 69 zones trigger with the Use key, play the full chain, end walking on the expected platform (TECH-PASS; visual acceptance pending)."
+    "2026-12-01 user: pack moves replace ours. Jump/fall/land/crouch/slide = X_* MM DBs (ABP CM remap + pawn GR_NormVals/GR_TempoVals); every other demo feature = traversal-lab zone (BP_Sph_TravZone, one owner) in L_Sph_TraversalLab (z -20000, streamed under L_GR_SphirusHouse; standalone L_Sph_TraversalLab_Play). PIE 2026-12-01: all 69 zones trigger with the Use key, play the full chain, end walking on the expected platform (TECH-PASS; visual acceptance pending).",
+    "2026-12-01 later: input-driven grid zones (ledge hang, wall climb, ladder, pole) + paired help-up with a mannequin partner; own LG/HC/DH/WR/TA/MS/MC/BR/LS code deleted from the pawn."
    ]
   },
   {
@@ -168,7 +170,8 @@
      "decision": "PRODUCTION phase 1: GR_TravTry dispatches only through AC_Sph_Traversal with new-pack montages (GASP contract: FrontLedge/BackFloor SkewWarp, attach warp point, distance_from_ledge); our JU/MS/MC/BR/GC branches deleted; WR/LG/TA/HC/CT_Over flags off",
      "reason": "user 2026-12-01: cancel ours, bring the new ones with their own logic, no mixing with our jump/climb clips"
     },
-    "2026-12-01 user: pack moves replace ours. Jump/fall/land/crouch/slide = X_* MM DBs (ABP CM remap + pawn GR_NormVals/GR_TempoVals); every other demo feature = traversal-lab zone (BP_Sph_TravZone, one owner) in L_Sph_TraversalLab (z -20000, streamed under L_GR_SphirusHouse; standalone L_Sph_TraversalLab_Play). PIE 2026-12-01: all 69 zones trigger with the Use key, play the full chain, end walking on the expected platform (TECH-PASS; visual acceptance pending)."
+    "2026-12-01 user: pack moves replace ours. Jump/fall/land/crouch/slide = X_* MM DBs (ABP CM remap + pawn GR_NormVals/GR_TempoVals); every other demo feature = traversal-lab zone (BP_Sph_TravZone, one owner) in L_Sph_TraversalLab (z -20000, streamed under L_GR_SphirusHouse; standalone L_Sph_TraversalLab_Play). PIE 2026-12-01: all 69 zones trigger with the Use key, play the full chain, end walking on the expected platform (TECH-PASS; visual acceptance pending).",
+    "2026-12-01 later: PAS2 braced hang is an input-driven grid zone (JumpLeft/Right cells, Mantle exit)."
    ]
   },
   {

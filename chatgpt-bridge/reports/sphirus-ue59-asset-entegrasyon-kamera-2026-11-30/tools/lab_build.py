@@ -1,4 +1,5 @@
 # lab_build.py: L_Sph_TraversalLab (z -20000, below the house world): floor, light, PlayerStart, one BP_Sph_TravZone per zone_spec entry
+# NOTE unreal.Rotator positional order is (roll, pitch, yaw).
 # (Steps = AM_Z_* chain), start pad (raised when the move ends lower), end platform where the move ends higher, text label.
 # Zone faces +X: clip +Y (mesh forward) = world +X, clip +X = world -Y. Run in the OPEN lab level (LAB_STAGE 'level' then 'zones').
 import unreal as u
@@ -11,7 +12,7 @@ def box(name, c, size, mesh=None):
     a = EAS.spawn_actor_from_object(mesh or CUBE, u.Vector(c[0], c[1], c[2]), u.Rotator(0, 0, 0))
     a.set_actor_scale3d(u.Vector(size[0] / 100.0, size[1] / 100.0, size[2] / 100.0)); a.set_actor_label(name); a.set_folder_path(LAB); return a
 def label(txt, c, yaw=180.0):
-    t = EAS.spawn_actor_from_class(u.TextRenderActor, u.Vector(*c), u.Rotator(0, yaw, 0)); r = t.get_editor_property('text_render')
+    t = EAS.spawn_actor_from_class(u.TextRenderActor, u.Vector(*c), u.Rotator(0, 0, yaw)); r = t.get_editor_property('text_render')
     r.set_editor_property('text', txt); r.set_editor_property('world_size', 40.0); r.set_editor_property('horizontal_alignment', u.HorizTextAligment.EHTA_CENTER)
     t.set_actor_label('Lbl_' + txt); t.set_folder_path(LAB); return t
 def mname(c): return zs['ZDIR'] + '/Clips/AM_Z_' + c.split('/')[-1].split('_', 1)[1]
@@ -31,7 +32,7 @@ OUT = {}
 stage = globals().get('LAB_STAGE', 'level')
 if stage == 'play':      # persistent play map only: spawn, light (the content level streams into the house world, which has its own light)
     ps = EAS.spawn_actor_from_class(u.PlayerStart, u.Vector(-800, 0, Z0 + 100), u.Rotator(0, 0, 0)); ps.set_folder_path(LAB)
-    sun = EAS.spawn_actor_from_class(u.DirectionalLight, u.Vector(0, 0, Z0 + 1500), u.Rotator(-50, 30, 0)); sun.set_folder_path(LAB)
+    sun = EAS.spawn_actor_from_class(u.DirectionalLight, u.Vector(0, 0, Z0 + 1500), u.Rotator(0, -50, 30)); sun.set_folder_path(LAB)
     sky = EAS.spawn_actor_from_class(u.SkyLight, u.Vector(0, 0, Z0 + 1500), u.Rotator(0, 0, 0)); sky.set_folder_path(LAB)
     atm = EAS.spawn_actor_from_class(u.SkyAtmosphere, u.Vector(0, 0, Z0), u.Rotator(0, 0, 0)); atm.set_folder_path(LAB)
     OUT['play'] = True

@@ -8,6 +8,9 @@ clips = []
 for z, (g, steps) in zs['Z'].items():
     for c, n in steps:
         if c not in clips: clips.append(c)
+for z, gd in zs.get('GRID', {}).items():
+    for c in [x for x, n in gd['steps']] + [gd['idle']] + gd['left'] + gd['right'] + gd['up'] + gd['down'] + gd['top'] + gd['bottom']:
+        if c not in clips: clips.append(c)
 def mname(c): return 'AM_Z_' + c.split('/')[-1].split('_', 1)[1]
 ZB = {}
 for c in clips[globals().get('ZB_FROM', 0):globals().get('ZB_TO', 9999)]:
