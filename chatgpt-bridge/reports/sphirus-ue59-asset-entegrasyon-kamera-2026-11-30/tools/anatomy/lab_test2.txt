@@ -1,0 +1,26 @@
+import json,os
+u=unreal
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0)
+cm=pawn.get_editor_property('character_movement'); ai=pawn.get_editor_property('mesh').get_anim_instance()
+zones={a.get_editor_property('ZoneName'):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+names=[n for n in sorted(zones) if not n.startswith('Grid_')][B0:B1]; res={}
+for zn in names:
+    z=zones[zn]; zl=z.get_actor_location(); ns=len(z.get_editor_property('Steps'))
+    pawn.set_actor_location(u.Vector(zl.x-60,zl.y,zl.z+95),False,True); pawn.set_actor_rotation(u.Rotator(0,0,0),True)
+    for _ in range(5): await asyncio.sleep(0.1)
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'LeftMouseButton'},'value':u.Vector(1,0,0)}],durationSeconds=0.1)
+    t0=u.GameplayStatics.get_time_seconds(w); n=0; last=None; busy_seen=False
+    while u.GameplayStatics.get_time_seconds(w)-t0<16:
+        b=z.get_editor_property('Busy'); busy_seen=busy_seen or b
+        m=ai.get_current_active_montage()
+        if m is not None and m!=last: n+=1; last=m
+        if busy_seen and not b: break
+        await asyncio.sleep(0.05)
+    for _ in range(8): await asyncio.sleep(0.1)
+    p=pawn.get_actor_location()
+    pel=pawn.get_editor_property('mesh').get_socket_location('pelvis').z-(p.z-pawn.get_editor_property('capsule_component').get_scaled_capsule_half_height())
+    res[zn]=(int(busy_seen),n,ns,round(u.GameplayStatics.get_time_seconds(w)-t0,1),round(p.x-zl.x),round(p.y-zl.y),round(p.z-zl.z-92),str(cm.get_editor_property('movement_mode')).split('.')[-1][5:9],int(cm.is_crouching()),round(pel))
+P=u.Paths.project_saved_dir()+'UE59Work/anat/lab_test2.json'
+old=json.load(open(P)) if os.path.exists(P) else {}
+old.update(res); open(P,'w').write(json.dumps(old))
+res

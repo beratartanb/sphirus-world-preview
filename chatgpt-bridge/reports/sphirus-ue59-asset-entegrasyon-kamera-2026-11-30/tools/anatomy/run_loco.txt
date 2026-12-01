@@ -1,0 +1,37 @@
+# run_loco.txt (PIE): scripted locomotion run with the anatomy recorder. Params: LABEL, PLAN, optional START (x, y), YAW, PV/AV/BV, CAM, MODE.
+# PLAN steps: ('wait', s) | ('move', (right, fwd), s) held in the background | ('jump',) | ('crouch',) | ('sprint', s) | ('gait', s) | ('shot', name) | ('stop',)
+import unreal as u, asyncio, json, base64, math, os
+exec(open(r'C:\Users\berat\Documents\Unreal Projects\sphirus_UE59\Tools\Anatomy_20261201\anat_rec.py').read())
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0); cm=pawn.get_editor_property('character_movement')
+IA={n:u.load_asset('/Game/Sphirus/Player/Input/'+n) for n in ('IA_Sph_Move','IA_Sph_Gait','IA_Sph_Jump','IA_Sph_Crouch','IA_Sph_Sprint')}
+async def wait(s):
+    t0=u.GameplayStatics.get_time_seconds(w)
+    while u.GameplayStatics.get_time_seconds(w)-t0<s: await asyncio.sleep(0.02)
+def hold(action, vec, s): return asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA[action],'value':u.Vector(*vec)}],durationSeconds=s))
+async def shot(name, off=None, fov=50.0):
+    off = off or globals().get('CAM', (-60.0, 330.0, 20.0)); yaw = math.radians(pawn.get_actor_rotation().yaw)
+    tgt = pawn.get_editor_property('mesh').get_socket_location('pelvis')
+    cx = tgt.x + off[0]*math.cos(yaw) - off[1]*math.sin(yaw); cy = tgt.y + off[0]*math.sin(yaw) + off[1]*math.cos(yaw); cz = tgt.z + off[2]
+    d = (tgt.x-cx, tgt.y-cy, tgt.z-cz); ry = math.degrees(math.atan2(d[1], d[0])); rp = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
+    r = await call_tool('SceneCaptureToolset.SceneCaptureToolset.Capture', world=w, camera={'location': {'x': cx, 'y': cy, 'z': cz}, 'rotation': {'pitch': rp, 'yaw': ry, 'roll': 0.0}, 'projectionMode': 'Perspective', 'fOV': fov}, mode=globals().get('MODE', 'Unlit'), options={'width': 640, 'height': 800, 'screenPercentage': 1.0, 'visualizationSubMode': ''})
+    img = r['image'] if isinstance(r, dict) else getattr(r, 'image', None)
+    if isinstance(img, dict): img = img.get('data')
+    dd = u.Paths.project_saved_dir() + 'UE59Work/anat/shot/'; os.makedirs(dd, exist_ok=True)
+    if isinstance(img, str): open(dd + LABEL + '_' + name + '.png', 'wb').write(base64.b64decode(img))
+if cm.is_crouching():
+    await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0); await wait(0.4)
+st=globals().get('START',(-800.0,0.0)); fz=globals().get('FLOORZ',-20000.0)
+pawn.set_actor_location(u.Vector(st[0],st[1],fz+92),False,True); pawn.set_actor_rotation(u.Rotator(0,0,globals().get('YAW',0.0)),True)
+u.GameplayStatics.get_player_controller(w,0).set_control_rotation(u.Rotator(0,-10,globals().get('YAW',0.0))); await wait(0.8)
+AR.start(LABEL, globals().get('PV',()), globals().get('AV',('CurrentSelectedDatabase','MovementMode')), globals().get('BV',()), globals().get('CV',())); await wait(0.2)
+for s in PLAN:
+    k=s[0]
+    if k=='wait': await wait(s[1])
+    elif k=='move': hold('IA_Sph_Move',(s[1][0],s[1][1],0),s[2])
+    elif k=='sprint': hold('IA_Sph_Sprint',(1,0,0),s[1])
+    elif k=='gait': hold('IA_Sph_Gait',(1,0,0),s[1])
+    elif k=='jump': await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Jump'],'value':u.Vector(1,0,0)}],durationSeconds=0.1)
+    elif k=='crouch': await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'action':IA['IA_Sph_Crouch'],'value':u.Vector(1,0,0)}],durationSeconds=0.0)
+    elif k=='shot': await shot(s[1], s[2] if len(s)>2 else None)
+await wait(0.3); n=AR.stop(); p=pawn.get_actor_location()
+json.dumps({'n':n,'end':[round(p.x),round(p.y),round(p.z-fz)]})

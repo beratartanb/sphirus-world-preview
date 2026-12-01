@@ -1,0 +1,30 @@
+# abp_chain.txt: dump the pose chain of an AnimBlueprint AnimGraph (root -> sources). Param ABP, OUT
+exec(open(__import__('unreal').Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(__import__('unreal').Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+from qa_graph import obj
+import re
+a = u.load_asset(ABP); ag = B.get_graph(a, 'AnimGraph'); N = [pn(x) for x in B.find_nodes(ag)]
+lines = []; seen = set()
+def desc(p):
+    o = obj(p); tn = type(o).__name__.replace('AnimGraphNode_', '')
+    try: t = o.get_editor_property('node').export_text()
+    except Exception: t = ''
+    keep = re.findall(r'(BoneName="[^"]+"|SlotName="[^"]+"|Alpha=[-0-9.]+|AlphaInputType=\w+|IKRetargeterAsset=[^,)]+|ControlRigClass=[^,)]+|bMaintainEffectorRelRot=\w+|RotationMode=\w+|TranslationMode=\w+|RotationSpace=\w+|LayerSetup=|InstanceClass=[^,)]+|Tag="[^"]+"|Sequence=[^,)]+|PoseAsset=[^,)]+)', t)
+    binds = []
+    for x in info(p).input_pins:
+        n = str(x.name)
+        if 'Pose' in n or n in ('Source', 'Base', 'Additive', 'ComponentPose', 'LocalPose', 'Result', 'A', 'B'): continue
+        s = src((p, n))
+        if s: binds.append(n + '<-' + str(s[0][1]) + '@' + type(obj(s[0][0])).__name__.replace('K2Node_', ''))
+    return tn, ' '.join(dict.fromkeys(keep))[:260], ' '.join(binds)[:300]
+def walk(p, d):
+    tn, k, b = desc(p); lines.append('%s%s | %s | %s' % ('  ' * d, tn, k, b))
+    if p in seen: lines.append('  ' * d + '  (seen)'); return
+    seen.add(p); ins = [str(x.name) for x in info(p).input_pins]
+    for n in ins:
+        s = src((p, n))
+        for q in s:
+            tq = type(obj(q[0])).__name__
+            if tq.startswith('AnimGraphNode'): walk(q[0], d + (1 if len([1 for m in ins if src((p, m)) and type(obj(src((p, m))[0][0])).__name__.startswith('AnimGraphNode')]) > 1 else 0))
+root = [p for p in N if type(obj(p)).__name__ == 'AnimGraphNode_Root'][0]; walk(root, 0)
+open(OUT, 'w', encoding='utf-8').write('\n'.join(lines)); str(len(lines))

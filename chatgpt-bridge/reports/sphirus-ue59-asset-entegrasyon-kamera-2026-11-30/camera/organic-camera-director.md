@@ -70,3 +70,26 @@ framing priority, lens, shake class, collision mode, player-input priority). Sev
 Per-frame: position/rotation jumps (> 8 cm or > 2 deg in one frame without a cut), FOV rate, focus hunting, wall intersection, character
 out of frame, auto-rotation while the player looks, state switches per minute, 30/60/120 FPS equality of curves (fixed-step replays),
 GameThread cost of the camera tick. Visual: close-shoulder captures of arms/hips/feet, the house->forest->lake course recording.
+
+## 6. Implemented state (2026-12-01, director v1 — `Tools/Anatomy_20261201/m_cam26_mcp.py`, saved manifest cam26)
+All inside `AC_Sph_Camera` tick, inserted before the final CamWant / collision block; master switch `DS_On` (1), every term scaled by Reduce Motion.
+
+| Layer (section 3) | State | What runs |
+|---|---|---|
+| 2 Motion reader | PARTIAL | speed, Accel, VzF (existing) + fall speed of the last airborne frame `DS_Vz`, look activity `DS_Look` (control-rotation rate > 10 deg/s) |
+| 3 Environment | EXISTING | 5 probes -> `Open` |
+| 4 State director | v1 | weights `DS_Cr` (crouch), `DS_Air` (falling), traversal kind `TravKind` 1 ladder/pole, 2 wall, 3 hang, 4 vault, 5 acrobatics, 6 paired (written by `BP_Sph_TravZone.CamKind`), blended by FInterpTo (clamped dt). No per-state data asset yet: values are literals in m_cam26 |
+| 5 Follow | EXISTING | head-normalised pivot, LagPivot |
+| 6 Momentum | PARTIAL | Kick (existing) + landing spring `DS_LandZ` (critically damped, kicked by fall speed, max 14 cm; no shake) |
+| 7 Look-ahead | v1 (position only) | pivot lead toward travel `DS_LeadR` (+-14 cm) / `DS_LeadF` (-6..12 cm), fades with `DS_Look`; never writes control rotation |
+| 8 Composition | EXISTING | HeadX / HeadY screen position |
+| 9 Traversal | v1 | deltas `DT_L` / `DT_Z` / `DT_Y` (side offset reduction) on the generic climb framing (ClimbA: CL_D 70, CL_Z 40) |
+| 10 Interaction | EXISTING | station contexts Ctx* |
+| 11 Lens | EXISTING | FOV by speed, focus, aperture |
+| 12 Psychological | EXISTING (resonance only) | fear / stress optics NOT implemented |
+| 13 Black Eye bridge | B0 only | shakes; B1-B4 NOT started (manager audit unchanged) |
+| 14 Final evaluation | EXISTING | one writer, collision last |
+
+Measured (a_cam.py, lab map): crouch distance 167 -> 152 cm, air +16 cm, ladder 223 cm centred (side 23 -> 12 cm) and raised, rotation step <= 0.11 deg
+per frame (no automatic rotation), landing dip 2.5 cm on a 48 cm jump. NOT done: per-state profile data asset, Black Eye blend lists / shot cameras,
+fear / stealth states, sharp-turn / reverse states, 30/60/120 curve comparison, house-map calibration (ladder framing cuts the feet: DT_Z needs tuning).

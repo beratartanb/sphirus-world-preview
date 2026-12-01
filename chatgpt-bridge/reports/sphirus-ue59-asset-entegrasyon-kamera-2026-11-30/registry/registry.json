@@ -58,7 +58,9 @@
     "many InPlace duplicates",
     "arcade clips (flips, wall run, cartwheels) must stay out of active selection",
     "UT ledge hang has no ledge climb-up clip: exit = HangingIdle_To_4Limbs + Climb_End_toCliffTop (ends ~6 cm low, zone lifts 12 cm).",
-    "Paired clips carry no relative actor offset: offsets taken from the demo map LevelUltimateTraversals."
+    "Paired clips carry no relative actor offset: offsets taken from the demo map LevelUltimateTraversals.",
+    "Clips are in-place or use per-clip root bases: MM use needs cap_norm (capsule contract), chains need join fixes (zone_data.py). Ledge / pole / ladder idles sit 38-170 cm off the neighbouring clips' root base.",
+    "Movement_Jump_InPlace = tuck jump (knees to chest), Traversal_Sneak = very low stealth walk: not the plain jump / crouch."
    ],
    "performance": "",
    "licence": {
@@ -94,7 +96,8 @@
      "reason": "user 2026-12-01: cancel ours, bring the new ones with their own logic, no mixing with our jump/climb clips"
     },
     "2026-12-01 user: pack moves replace ours. Jump/fall/land/crouch/slide = X_* MM DBs (ABP CM remap + pawn GR_NormVals/GR_TempoVals); every other demo feature = traversal-lab zone (BP_Sph_TravZone, one owner) in L_Sph_TraversalLab (z -20000, streamed under L_GR_SphirusHouse; standalone L_Sph_TraversalLab_Play). PIE 2026-12-01: all 69 zones trigger with the Use key, play the full chain, end walking on the expected platform (TECH-PASS; visual acceptance pending).",
-    "2026-12-01 later: input-driven grid zones (ledge hang, wall climb, ladder, pole) + paired help-up with a mannequin partner; own LG/HC/DH/WR/TA/MS/MC/BR/LS code deleted from the pawn."
+    "2026-12-01 later: input-driven grid zones (ledge hang, wall climb, ladder, pole) + paired help-up with a mannequin partner; own LG/HC/DH/WR/TA/MS/MC/BR/LS code deleted from the pawn.",
+    "2026-12-01: plain jump / crouch moved back to GASP Relaxed; UT stays for traversal chains, heavy landing roll, slides, stealth style."
    ]
   },
   {
@@ -145,7 +148,9 @@
    "known_issues": [
     "most hang/tic-tac clips are IN-PLACE (root static, pelvis moves): need root extraction before root-motion use",
     "DoubleTicTac reaches a ~4 m ledge (unrealistic for Sphirus)",
-    "In-place clips (rolls, window dives, hang mantles, tic-tacs, BarelyMadeIt) had no root motion: root extracted from pelvis travel (trav_build.extract_root_xyz) on the project copies."
+    "In-place clips (rolls, window dives, hang mantles, tic-tacs, BarelyMadeIt) had no root motion: root extracted from pelvis travel (trav_build.extract_root_xyz) on the project copies.",
+    "In-place clips with baked travel (RunningSlide_Start 678 cm, drops 27-101 cm): normalised with cap_norm 2026-12-01.",
+    "Exit clips of rolls / mantles end with the body off the root (END fixes in zone_data.py)."
    ],
    "performance": "",
    "licence": {
@@ -171,7 +176,8 @@
      "reason": "user 2026-12-01: cancel ours, bring the new ones with their own logic, no mixing with our jump/climb clips"
     },
     "2026-12-01 user: pack moves replace ours. Jump/fall/land/crouch/slide = X_* MM DBs (ABP CM remap + pawn GR_NormVals/GR_TempoVals); every other demo feature = traversal-lab zone (BP_Sph_TravZone, one owner) in L_Sph_TraversalLab (z -20000, streamed under L_GR_SphirusHouse; standalone L_Sph_TraversalLab_Play). PIE 2026-12-01: all 69 zones trigger with the Use key, play the full chain, end walking on the expected platform (TECH-PASS; visual acceptance pending).",
-    "2026-12-01 later: PAS2 braced hang is an input-driven grid zone (JumpLeft/Right cells, Mantle exit)."
+    "2026-12-01 later: PAS2 braced hang is an input-driven grid zone (JumpLeft/Right cells, Mantle exit).",
+    "2026-12-01: heavy landings + slides in MM after cap_norm; rest = zone chains."
    ]
   },
   {
@@ -535,7 +541,8 @@
    "relations": "body ABP already uses its relaxed/grip poses",
    "known_issues": [
     "not integrated on the MetaHuman pawn",
-    "CoPilot anim-graph writes crash the editor"
+    "CoPilot anim-graph writes crash the editor",
+    "NOT integrated on the MetaHuman (2026-12-01): hand-IK AnimBlueprints target the demo mannequin skeleton; visible body has other proportions (shoulders 25.1 vs 35.6 cm). Planned route: run EnviroSense on the DRIVER mesh and pin the visible hands to the driver hands through the existing ledge IK owner (as TZ_W does)."
    ],
    "performance": "",
    "licence": {
@@ -551,7 +558,9 @@
     "evidence": "demo map PIE 30 s no crash (2026-11-30 round 24)"
    },
    "accepted_by_user": false,
-   "decisions": []
+   "decisions": [
+    "2026-12-01: integration still open; wall touch stays on the pawn EN_* traces."
+   ]
   },
   {
    "id": "story-framework",

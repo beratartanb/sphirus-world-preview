@@ -1,0 +1,34 @@
+# run_zone.txt (PIE): record one zone run. Params: ZN, SEQ [(key, seconds) or ('W*', s)], TOTAL, LABEL, optional PV/AV/BV lists.
+import unreal as u, asyncio, json
+exec(open(r'C:\Users\berat\Documents\Unreal Projects\sphirus_UE59\Tools\Anatomy_20261201\anat_rec.py').read())
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0); cm=pawn.get_editor_property('character_movement')
+zones={a.get_editor_property('ZoneName'):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+async def key(k,d): await call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':k},'value':u.Vector(1,0,0)}],durationSeconds=d)
+async def wait(s):
+    t0=u.GameplayStatics.get_time_seconds(w)
+    while u.GameplayStatics.get_time_seconds(w)-t0<s: await asyncio.sleep(0.02)
+import base64, math, os
+async def shot(name, off=None, fov=50.0):
+    # offscreen capture of the PIE world; off = (forward, right, up) from the pawn in the ZONE frame, looking at the pelvis
+    off = off or globals().get('CAM', (-60.0, 330.0, 20.0)); yaw = math.radians(z.get_actor_rotation().yaw)
+    tgt = pawn.get_editor_property('mesh').get_socket_location('pelvis')
+    cx = tgt.x + off[0]*math.cos(yaw) - off[1]*math.sin(yaw); cy = tgt.y + off[0]*math.sin(yaw) + off[1]*math.cos(yaw); cz = tgt.z + off[2]
+    d = (tgt.x-cx, tgt.y-cy, tgt.z-cz); ry = math.degrees(math.atan2(d[1], d[0])); rp = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
+    r = await call_tool('SceneCaptureToolset.SceneCaptureToolset.Capture', world=w, camera={'location': {'x': cx, 'y': cy, 'z': cz}, 'rotation': {'pitch': rp, 'yaw': ry, 'roll': 0.0}, 'projectionMode': 'Perspective', 'fOV': fov}, mode=globals().get('MODE', 'Unlit'), options={'width': 640, 'height': 800, 'screenPercentage': 1.0, 'visualizationSubMode': ''})
+    img = r['image'] if isinstance(r, dict) else getattr(r, 'image', None)
+    if isinstance(img, dict): img = img.get('data')
+    dd = u.Paths.project_saved_dir() + 'UE59Work/anat/shot/'; os.makedirs(dd, exist_ok=True)
+    open(dd + LABEL + '_' + name + '.png', 'wb').write(base64.b64decode(img)) if isinstance(img, str) else open(dd + LABEL + '_' + name + '.txt', 'w').write(str(r)[:2000])
+z=zones[ZN]; zl=z.get_actor_location()
+pawn.set_actor_location(u.Vector(zl.x-60,zl.y,zl.z+95),False,True); pawn.set_actor_rotation(u.Rotator(0,0,0),True)
+await wait(0.6); AR.start(LABEL, globals().get('PV',()), globals().get('AV',()), globals().get('BV',()), globals().get('CV',())); await wait(0.3); t0=u.GameplayStatics.get_time_seconds(w)
+await key('LeftMouseButton',0.1); await wait(globals().get('ENTRY',2.2))
+for k,d in SEQ:
+    if k=='W*': asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'W'},'value':u.Vector(1,0,0)}],durationSeconds=d))
+    elif k=='wait': await wait(d)
+    elif k=='shot': await shot(d)
+    elif k=='shotf': await shot(d, (220.0, 0.0, 40.0)) if False else await shot(d, (-330.0, 60.0, 30.0))
+    else: await key(k,d)
+while z.get_editor_property('Busy') and u.GameplayStatics.get_time_seconds(w)-t0<TOTAL: await asyncio.sleep(0.02)
+await wait(1.2); n=AR.stop(); p=pawn.get_actor_location()
+json.dumps({'n':n,'zone':[zl.x,zl.y,zl.z],'end':[p.x-zl.x,p.y-zl.y,p.z-zl.z]})

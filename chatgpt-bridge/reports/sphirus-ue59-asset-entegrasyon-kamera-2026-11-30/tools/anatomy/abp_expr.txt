@@ -1,0 +1,32 @@
+# abp_expr.txt: print the expression tree feeding variable-set nodes in an AnimBlueprint EventGraph. Params ABP, VARS (list), OUT, DEPTH
+exec(open(__import__('unreal').Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(__import__('unreal').Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+from qa_graph import obj
+a = u.load_asset(ABP); g = B.get_graph(a, 'EventGraph'); N = [pn(x) for x in B.find_nodes(g)]
+def title(p):
+    o = obj(p); t = type(o).__name__.replace('K2Node_', ''); i = info(p)
+    if t == 'VariableSet': return 'Set:' + [str(x.name) for x in i.input_pins][-1]
+    if t == 'VariableGet': return str([str(x.name) for x in i.output_pins][0])
+    for k in ('title', 'node_title', 'name'):
+        v = getattr(i, k, None)
+        if v: return ' '.join(str(v).split())[:40]
+    return t
+def expr(p, d):
+    if d <= 0: return '..'
+    t = title(p); ins = []
+    for x in info(p).input_pins:
+        n = str(x.name)
+        if n in ('execute', 'self', 'WorldContextObject'): continue
+        if title(p).startswith('Set:') and n != title(p)[4:]: continue
+        s = src((p, n))
+        if s: ins.append(n + '=' + expr(s[0][0], d - 1))
+        else:
+            dv = str(getattr(x, 'default_value', '') or '')
+            if dv and dv not in ('0', '0.0', '0.000000', '0, 0, 0', 'false'): ins.append(n + '=' + dv[:24])
+    return t + ('(' + ', '.join(ins) + ')' if ins else '')
+out = []
+for p in N:
+    t = title(p)
+    if t.startswith('Set:') and t[4:] in VARS:
+        out.append(t[4:] + ' := ' + expr(p, DEPTH))
+open(OUT, 'w', encoding='utf-8').write('\n\n'.join(out)); str(len(out))
