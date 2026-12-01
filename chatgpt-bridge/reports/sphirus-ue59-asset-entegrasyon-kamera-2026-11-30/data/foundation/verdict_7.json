@@ -1,0 +1,70 @@
+{
+  "SingleLegHops": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "SlopeSlide": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "SlopeSlide_side_08 / SlopeSlide_side_09 / SlopeSlide_side_11: on the flat run-out the whole body leans back about 25-30 degrees behind the feet, reads as falling backwards (driver too)",
+      "SlopeSlide_side_02 / SlopeSlide_front_02: at the step-off one knee rests on the block top while the leading leg hangs free beside the block corner, no surface visible under the leading foot (driver too)",
+      "SlopeSlide_side_04..07 / SlopeSlide_front_04..07: NOT VERIFIABLE - foot and trailing-hand contact with the slope cannot be judged from these camera angles (slope seen face-on, no edge or shadow reference)"
+    ]
+  },
+  "SlopeSlide_Sit": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "SlopeSlide_Sit_side_02 / SlopeSlide_Sit_front_02: seated slide pose starts beside the top corner of the start block, hips level with the block top and both legs over the edge with no surface visible under them (driver too)",
+      "SlopeSlide_Sit_front_04 / SlopeSlide_Sit_front_05: tucked foot overlaps the shin of the extended leg (possible foot-through-leg, only a few cm of clearance in SlopeSlide_Sit_side_04)",
+      "SlopeSlide_Sit_side_08 / SlopeSlide_Sit_side_09: on the flat run-out the body leans back about 25-30 degrees behind the feet (driver too)",
+      "SlopeSlide_Sit_side_04..06: NOT VERIFIABLE - seat contact with the slope cannot be judged from these camera angles"
+    ]
+  },
+  "StepAcross": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "StepUp100": {
+    "verdict": "FAIL",
+    "issues": [
+      "StepUp100_front_12 / StepUp100_side_12 (single frames between sheet instants 11 and 13): torso comes horizontally out of the block face about 35 cm below the block top, hips and both legs are inside the block, only head, shoulders and arms are outside (driver too, StepUp100_drv_12)",
+      "StepUp100_side_13: rear leg and back are cut off at the block edge during the step-down (driver too)",
+      "StepUp100_side_05..10 / StepUp100_front_05..10: NOT VERIFIABLE, suspect - no block top edge or front face can be identified under the crouching / kneeling character; in StepUp100_side_10 the feet are about 50 px above the far edge of the checker surface, in StepUp100_front_05..10 the ground strip starts directly in front of the knees with no block face between; contact with the block top could not be confirmed (driver same place)",
+      "StepUp100_front_00 / StepUp100_front_02 / StepUp100_front_03: front view blocked by the block from the waist down, feet and hand contact at the step-up not visible"
+    ]
+  },
+  "TicTacVault": {
+    "verdict": "FAIL",
+    "issues": [
+      "TicTacVault_front_05 / TicTacVault_side_05: body lies back horizontally about 0.7 m above the flat ground with no obstacle under hips or hand, the vault is done in open air (the block seen behind in the side view is background, its base is well above the character's ground line in TicTacVault_side_03) (driver too)",
+      "TicTacVault_front_04 / TicTacVault_side_04: supporting hand is planted on nothing, palm at knee height in the air, no block at the hand in the front view (driver too)",
+      "TicTacVault_front_06 / TicTacVault_side_06: seated pose hangs in the air above the landing pad, nothing under or behind the hips (driver too)",
+      "TicTacVault_front_01 / TicTacVault_side_01: tic-tac kick leg extended to a foot plant in the air, no wall at the foot (driver too)",
+      "TicTacVault_side_08 / TicTacVault_front_08 (last instant, repeated): sequence ends in a mid-stride walking pose with the legs crossing in the front view, no normal standing end pose shown (driver too)"
+    ]
+  },
+  "WallClimb": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "WallClimb_front_00..17: NOT VERIFIABLE - front camera is completely behind the wall, the character is not visible at any of these nine instants; hand, knee and foot contact with the wall is judged from the side view only",
+      "WallClimb_side_02 / WallClimb_side_04: deep frog squat hanging on the flat wall face, both feet tucked under the hips about 20 cm off the wall, not planted on it (driver too)",
+      "WallClimb_side_09: upper hand hooked into a claw with the wrist flexed against the flat wall face, the driver's hand is flat on the wall"
+    ]
+  },
+  "WallClimb_FromRun": {
+    "verdict": "FAIL",
+    "issues": [
+      "WallClimb_FromRun_side_03 / WallClimb_FromRun_front_03: character is sunk into the block top up to the hips, thighs flat on the surface and both lower legs inside the block (driver too)",
+      "WallClimb_FromRun_side_04 / WallClimb_FromRun_front_04 / WallClimb_FromRun_side_07 / WallClimb_FromRun_front_07: wall-climb frog squat with both hands reaching up is played in the air above the block top, hands grip nothing and feet are off the surface - climbing air (driver too)",
+      "WallClimb_FromRun_side_05 / WallClimb_FromRun_front_05: hanging climb pose with one leg dangling and arms raised to an invisible wall, again in the air over the top surface (driver too)",
+      "WallClimb_FromRun_side_02 / WallClimb_FromRun_front_01 / WallClimb_FromRun_front_02: NOT VERIFIABLE - both cameras are blocked by the wall, the run-up contact with the wall face is not visible"
+    ]
+  },
+  "WallRun_L": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "WallRun_L_front_00..05: NOT VERIFIABLE - front camera is completely behind the wall, the character is not visible during the whole wall run; the side camera looks straight at the wall, so foot / hand contact with the wall cannot be judged at any instant",
+      "WallRun_L_side_08 / WallRun_L_front_08 (last instant, repeated): sequence ends in a mid-run stride with one foot off the ground, no normal standing end pose shown (driver too)"
+    ]
+  }
+}

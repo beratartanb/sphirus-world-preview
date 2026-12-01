@@ -1,0 +1,76 @@
+{
+  "Hurdle106": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "JumpDownHero": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "KneeSlide": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "KneeSlide_side_08 / KneeSlide_front_08: last captured instant (repeated to the end of the sheet) is not a normal stand - knees bent, torso leaning forward, rear heel lifted, arms held forward like a run-stop (driver too, so the capture ends before the settle or the exit never reaches idle)",
+      "KneeSlide_front_04: left thigh/knee reads raised to belly height while KneeSlide_side_04 shows both knees on the floor - the two cameras do not agree at this instant, could not be resolved at 400x500 (no penetration seen)"
+    ]
+  },
+  "Ladder_SlideDown": {
+    "verdict": "FAIL",
+    "issues": [
+      "Ladder_SlideDown_side_03 / front_03: whole body has sunk through the top of the platform the ladder stands on - only the top of the head and one hand are above the surface (driver too: the ladder only goes up from the platform, the slide goes down into the block)",
+      "Ladder_SlideDown_side_04, side_05 / front_04, front_05: character completely inside the block, invisible from both cameras (driver too)",
+      "Ladder_SlideDown_side_07 / front_07 (final instant, repeated): character does not stand - she clings to the side face of a block with hands on its top edge, knees pulled up and both feet in the air well above the floor; from the front only the top of the head shows over the edge (driver too)",
+      "Ladder_SlideDown_side_06 / front_06: one instant standing on the lower ground pressed against the knee-high platform edge (knee touching the block face), then at 07 she is hanging on a wall again - position jumps, move is not at a consistent place",
+      "Ladder_SlideDown_side_02 / front_02: both hands open with splayed fingers next to the ladder rails, not closed around a rail or rung"
+    ]
+  },
+  "Ladder_Up": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Ladder_Up_front_00 .. front_09: front camera is blocked by the wall (only checker wall in frame), front_11 shows only the ladder top - the climb itself could be judged from the side camera only",
+      "Ladder_Up_side_02: both hands open with splayed fingers at the ladder, not closed around a rung (driver's hands read as closed fists on the rung)",
+      "Ladder_Up_side_03 / side_06 / side_09: bent knees and fingertips reach past the ladder plane onto the wall face line (driver too) - the ladder is flush on the wall so the knees have no room; small, could not be confirmed as penetration at this size",
+      "Ladder_Up_side_17 / front_17: last instant is a walking stride away from the ladder, not a settled stand (driver too)"
+    ]
+  },
+  "LazyVault": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "LazyVault_side_07 / LazyVault_front_07: last captured instant (repeated to the end of the sheet) is not a normal stand - knees bent, torso leaning forward, rear heel lifted, run-stop stance (driver too)",
+      "LazyVault_side_02: lower foot of the lifted leg is at / slightly into the approach face of the block just under its top edge (driver too), brief"
+    ]
+  },
+  "LedgeHang": {
+    "verdict": "FAIL",
+    "issues": [
+      "LedgeHang_side_07, side_10, side_20, side_22, side_25: hands do not hold the wall - in the side view they grip a small block floating in the air about a forearm length in front of the wall face, the wall top corner is clearly apart from the hands (driver too; front camera looks along that axis so the hands only appear to sit on the wall top edge)",
+      "LedgeHang_side_07 .. side_25: body hangs with a wide visible gap between chest / hips and the wall face (roughly half a metre), front_07 / front_20 show the feet well in front of the wall base - hanging in air beside the wall (driver too)",
+      "LedgeHang_side_07, side_20, side_22, side_25 / front_07, front_20: while hanging fully stretched the toes are at floor level (same height as the standing feet in side_27) - ledge only at standing reach, reads as standing on tiptoe with arms up (driver too)",
+      "LedgeHang_side_05: transition frame sits in mid-air with thighs horizontal and both hands held out in front holding nothing (driver too)",
+      "LedgeHang_side_27: small block still floats in the air above and in front of the head after the drop - the hand target is not part of the wall (test geometry)"
+    ]
+  },
+  "LedgeWalk": {
+    "verdict": "FAIL",
+    "issues": [
+      "LedgeWalk_side_06, side_07, side_08: both forearms and hands are inside the wall behind her - arms end as stumps at the elbows at shoulder height (driver too)",
+      "LedgeWalk_front_05, front_06, front_08: from the camera behind the wall a skin-coloured fingertip / hand sliver pokes out of the wall face - hand goes right through the wall",
+      "LedgeWalk_side_04, side_05: left forearm and hand hidden in the wall (arm ends at the elbow) while the driver's left arm is stretched out sideways along the wall and fully visible - arm does not do what the driver's does",
+      "LedgeWalk_side_02: left hand folded back at the shoulder with only a sliver showing, driver's left arm is extended sideways with the forearm visible",
+      "LedgeWalk_side_04: lifted left lower leg is cut off below the knee, only a toe sliver shows near the floor - shin and foot inside the wall behind (driver too)",
+      "LedgeWalk_side_05, side_07, side_09: right forearm cut off below the elbow with a detached hand fragment showing at hip height - forearm passes through the wall (driver similar)",
+      "LedgeWalk_front_00 .. front_13: front camera is behind the wall for every instant, no usable front view of the character"
+    ]
+  },
+  "LedgeWalk_Crouched": {
+    "verdict": "FAIL",
+    "issues": [
+      "LedgeWalk_Crouched_side_02: head and shoulders are inside the wall she bends toward - only hips, back and arms are visible, no head (driver's head hidden too)",
+      "LedgeWalk_Crouched_front_02: from the camera behind the wall a dark brown piece (hair / top of the head) pokes out of the wall face - head goes through the wall",
+      "LedgeWalk_Crouched_front_12: a hand (fingers) pokes out of the middle of the wall face while she walks off along the wall; in side_12 the wall-side arm is not visible - hand through the wall",
+      "LedgeWalk_Crouched_front_11, front_13: skin-coloured body part shows at the wall's end edge at hip height - arm brushing through / around the wall end during the exit",
+      "LedgeWalk_Crouched_side_13: last instant is a mid-step with knees bent and legs crossing, not a settled stand (driver too)",
+      "LedgeWalk_Crouched_front_00 .. front_13: front camera is behind the wall for every instant, no usable front view of the character"
+    ]
+  }
+}

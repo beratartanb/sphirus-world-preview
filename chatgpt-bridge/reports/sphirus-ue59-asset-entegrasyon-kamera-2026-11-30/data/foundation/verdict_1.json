@@ -1,0 +1,67 @@
+{
+  "Backflip": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Backhandspring": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Backhandspring_side_08 / Backhandspring_front_08: last captured instant is not a normal stand - both knees bent, weight on the toes with heels raised, hands held in front of the pelvis (driver too; after the near-upright Backhandspring_side_06 the character steps again in _07 and is still unsettled at the end)"
+    ]
+  },
+  "BalanceBeam": {
+    "verdict": "FAIL",
+    "issues": [
+      "BalanceBeam_side_04, _06, _08, _12, _14: both feet are not visible, the legs are cut off at ankle height by the beam surface - feet sunk into the beam top for the whole walk (driver too: BalanceBeam_drv_04..14 cut at the same line)",
+      "BalanceBeam_front_10 / BalanceBeam_front_12: both shins end at the beam edge with no feet visible, seen from the second camera as well, so it is not a one-camera occlusion (feet inside the beam)",
+      "BalanceBeam_front_06 / BalanceBeam_front_14: stance leg cut at the ankle and a small detached skin fragment (toes) shows below the cut line - foot passing through the beam",
+      "BalanceBeam_side_16 / BalanceBeam_front_16: lunge, the front foot is hidden inside the surface while the rear foot is visible on it; only a toe fragment of the front foot shows (driver too)",
+      "BalanceBeam_side_22 / BalanceBeam_front_22: last captured instant is not a settled stand - one foot on the end of the beam block, the other leg bent with the foot lower beside/in front of the block"
+    ]
+  },
+  "BarSwing": {
+    "verdict": "FAIL",
+    "issues": [
+      "BarSwing_side_04 / BarSwing_front_04: both hands reach up and close on empty air - there is no bar at the hands, the bars of the test geometry are far above and off to the side (driver too) - the swing is performed at the wrong place",
+      "BarSwing_side_05 / BarSwing_front_05: body hangs back at about 45 degrees from hands that hold nothing, one leg straight down with the foot at about floor level, i.e. the 'swing' happens just above the ground with no bar (driver too)",
+      "BarSwing_side_06 / BarSwing_front_06: body nearly horizontal in mid-air, arms spread and bent, still no bar anywhere near the hands (driver too)",
+      "BarSwing_front_05: the two hands are at clearly different heights and far apart (one above the head, one out to the side), not a two-hand bar grip"
+    ]
+  },
+  "BarelyMadeIt": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Bound": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Bound_side_16 / Bound_front_16: last captured instant is still mid-stride (one foot on the ground, the other leg bent up behind, torso leaning forward) - no standing end state is shown, so the end of the move cannot be confirmed (driver too)"
+    ]
+  },
+  "BracedHang": {
+    "verdict": "FAIL",
+    "issues": [
+      "BracedHang_front_15 (also single frames BracedHang_front_13, _14, _16): the whole body is to the left of the wall's end, both hands are raised in open air beside the wall and grip nothing - the character hangs in mid-air off the end of the wall (driver too: BracedHang_drv_13 / _15 same placement; wall too narrow for the sideways travel or move at the wrong place)",
+      "BracedHang_side_15: fingers of the upper hand are open and stick up above the wall's top corner instead of gripping the edge",
+      "Single frame BracedHang_side_13: one hand lies flat on the wall top at chest height, the other arm is raised free in the air, both legs dangle with the feet clear of the wall and the ground - not a hang from the edge (driver too)",
+      "Single frame BracedHang_front_17: back on the wall but both hands are at shoulder height on the flat wall face below the top edge, the head is above the top edge - hands not on the ledge",
+      "BracedHang_side_04, _08, _11, _19: in the 'braced' hang the knees touch the wall but both feet are tucked under the pelvis with the toes pointing down, a visible gap between the soles and the wall (minor; driver similar)"
+    ]
+  },
+  "Cabinet_Lift": {
+    "verdict": "FAIL",
+    "issues": [
+      "Cabinet_Lift_front_15: a knee pokes out through the front of the solid lower panel of the frame (driver too: Cabinet_Lift_drv_15 body embedded in the slab)",
+      "Cabinet_Lift_front_08 / Cabinet_Lift_front_13: skin fragment (knee) showing through the solid lower panel below the opening",
+      "Cabinet_Lift_front_04: a fist comes through the panel just below the sill of the opening; Cabinet_Lift_side_04: fists, forearms and the front knee are pushed into the slab",
+      "Cabinet_Lift_side_06 to _21: the front half of the torso, the face and the front leg stay inside the plane of the frame for the whole move, a hand shows on the far side of the slab in Cabinet_Lift_side_11 / _13 / _15 (driver too) - character stands inside the test geometry",
+      "Cabinet_Lift_front_21: last instant, both arms held out away from the body with the hands hovering over the sill, not a normal relaxed stand"
+    ]
+  },
+  "Cartwheel": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Cartwheel_side_08 / Cartwheel_front_08: last captured instant is not a normal stand - knees bent, legs crossed in mid-step, weight on the toes with heels raised, hands held in front of the pelvis (driver too)"
+    ]
+  }
+}

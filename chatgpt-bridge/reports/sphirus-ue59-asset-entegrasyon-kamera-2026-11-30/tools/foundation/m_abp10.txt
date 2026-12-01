@@ -1,0 +1,77 @@
+# m_abp10.txt (editor, no PIE, no save): ABP_Sph_Body_GASP - CONTACT PLAN applier (replaces the pawn-driven traversal contact layer).
+# The driver clip carries the plan as curves (contact_solve.py -> ct_bake.txt). the event graph (m_abp10_event.txt) copies them into five vectors while THIS
+# AnimBP updates (after the driver mesh evaluated: no frame of lag), and the graph applies them right after the retarget:
+#   CtPel  -> Modify Bone pelvis (additive translation, component space)     the body hangs from / stands on its contacts
+#   CtFL/R -> the foot-frame Two Bone IK pair (effector = foot bone space)   free leg back to the source joint angles, planted foot on the driver's foot
+#   CtHL/R -> a new hand-frame Two Bone IK pair (effector = hand bone space) planted hand on the driver's hand
+# All zero without curves (locomotion): no-op.
+# STEP='vars'  : add the variables, compile.          (run before the pawn function is written)
+# STEP='graph' : AnimGraph nodes, compile. The event graph part is m_abp10_event.txt.
+import unreal as u, re
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+T=u.BlueprintToolset; out=[]
+a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); have=[str(v.name) for v in T.list_variables(a,None)]
+if STEP=='vars':
+    for n in ('CtPel','CtFL','CtFR','CtHL','CtHR'):
+        if n not in have: T.add_variable(a,n,'Vector')
+    L.compile_blueprint(a); out.append('vars ok, errors '+str(errs(a)))
+if STEP=='graph':
+    ag=T.get_graph(a,'AnimGraph'); eg=T.get_graph(a,'EventGraph')
+    def infos(g=ag): return list(T.get_node_infos(list(T.find_nodes(g))))
+    def pin(i,name,o=False):
+        ps=i.output_pins if o else i.input_pins; m=[p for p in ps if str(p.name)==name]; assert m,(name,[str(p.name) for p in ps]); return m[0]
+    def gt(v):
+        r=[t for t in T.find_node_types(ag,v+'Al',None) if str(t).startswith('Değişkenler') or str(t).startswith('Variables')]; assert r,v; return r[0]
+    def rep(t,key,val):
+        t2,c=re.subn(key+r'=(\([^()]*(\([^()]*\)[^()]*)*\)|[^,()]*)',key+'='+val,t,count=1)
+        if not c: t2=t[:-1]+','+key+'='+val+')'
+        return t2
+    def ntext(i):
+        try: return i.node.get_editor_property('node').export_text()
+        except Exception: return ''
+    def getter(v,x,y):
+        g=T.create_node(ag,gt(v),u.IntPoint(x,y)); return T.get_node_infos([g])[0].output_pins[0].pin_id
+    I=infos(); assert not [i for i in I if 'TwoBoneIK' in type(i.node).__name__ and 'EffectorLocationSpace=BCS_BoneSpace' in ntext(i) and 'IKBone=(BoneName="hand_' in ntext(i)],'already built'
+    # 1. pelvis shift right after Local To Component
+    l2c=[i for i in I if 'LocalToComponentSpace' in type(i.node).__name__]; assert len(l2c)==1; l2c=l2c[0]
+    cons=[c for c in l2c.output_pins[0].connected_pins]; assert len(cons)==1; consumer=T.get_node_infos([cons[0].node])[0]
+    cpin=[p for p in consumer.input_pins if any(c.node==l2c.node for c in p.connected_pins)][0]
+    T.disconnect_pins(l2c.output_pins[0].pin_id,cpin.pin_id)
+    n=T.create_node(ag,[t for t in T.find_node_types(ag,'Kemi',None) if 'SkeletalControls' in str(t) and 'Dönüştürme' in str(t)][0],u.IntPoint(-2600,1500)); nd=n.get_editor_property('node'); tx=nd.export_text()
+    for k,v in (('BoneToModify','(BoneName="pelvis")'),('TranslationMode','BMM_Additive'),('RotationMode','BMM_Ignore'),('ScaleMode','BMM_Ignore'),('TranslationSpace','BCS_ComponentSpace')): tx=rep(tx,k,v)
+    nd.import_text(tx); n.set_editor_property('node',nd); i=T.get_node_infos([n])[0]
+    T.connect_pins(l2c.output_pins[0].pin_id,pin(i,'ComponentPose').pin_id); T.connect_pins(getter('CtPel',-2800,1650),pin(i,'Translation').pin_id); T.connect_pins(i.output_pins[0].pin_id,cpin.pin_id)
+    out.append('pelvis node '+str('TranslationSpace=BCS_ComponentSpace' in n.get_editor_property('node').export_text()))
+    # 2. foot-frame pair: effector <- CtFL / CtFR, alpha 1, joint target = the calf itself
+    I=infos(); FF=[i for i in I if 'TwoBoneIK' in type(i.node).__name__ and 'EffectorLocationSpace=BCS_BoneSpace' in ntext(i) and 'IKBone=(BoneName="foot_' in ntext(i)]; assert len(FF)==2,len(FF)
+    last=None
+    for i in FF:
+        s='l' if 'IKBone=(BoneName="foot_l")' in ntext(i) else 'r'
+        for pn_ in ('EffectorLocation','Alpha','JointTargetLocation'):
+            p=pin(i,pn_)
+            for c in list(p.connected_pins):
+                T.disconnect_pins(T.get_node_infos([c.node])[0].output_pins[0].pin_id,p.pin_id); T.delete_node(c.node)
+        T.connect_pins(getter('CtF'+s.upper(),4000,1650 if s=='l' else 1750),pin(T.get_node_infos([i.node])[0],'EffectorLocation').pin_id)
+        nd=i.node.get_editor_property('node'); tx=rep(nd.export_text(),'Alpha','1.000000'); tx=rep(tx,'JointTargetLocation','(X=0.000000,Y=0.000000,Z=0.000000)'); nd.import_text(tx); i.node.set_editor_property('node',nd)
+        cons=[c.node for c in i.output_pins[0].connected_pins]
+        if cons and cons[0] not in [f.node for f in FF]: last=i
+    assert last is not None
+    # 3. hand-frame pair after the foot-frame pair
+    last=T.get_node_infos([last.node])[0]; cons=[c for c in last.output_pins[0].connected_pins]; consumer=T.get_node_infos([cons[0].node])[0]
+    cpin=[p for p in consumer.input_pins if any(c.node==last.node for c in p.connected_pins)][0]
+    T.disconnect_pins(last.output_pins[0].pin_id,cpin.pin_id); prev=last.output_pins[0].pin_id; k=0
+    for s in ('l','r'):
+        n=T.create_node(ag,'Animation|SkeletalControls|İkiKemikIK',u.IntPoint(5000+k*380,1500)); assert n; nd=n.get_editor_property('node'); tx=nd.export_text()
+        tx=rep(tx,'IKBone','(BoneName="hand_%s")'%s); tx=rep(tx,'EffectorLocationSpace','BCS_BoneSpace'); tx=rep(tx,'JointTargetLocationSpace','BCS_BoneSpace')
+        tx=rep(tx,'EffectorTarget','(bUseSocket=False,BoneReference=(BoneName="hand_%s"),SocketReference=(SocketName="None"))'%s)
+        tx=rep(tx,'JointTarget','(bUseSocket=False,BoneReference=(BoneName="lowerarm_%s"),SocketReference=(SocketName="None"))'%s); tx=rep(tx,'bAllowStretching','False')
+        nd.import_text(tx); n.set_editor_property('node',nd); chk=n.get_editor_property('node').export_text()
+        assert 'EffectorLocationSpace=BCS_BoneSpace' in chk and chk.count('BoneName="hand_%s"'%s)>=2, chk[:700]
+        i=T.get_node_infos([n])[0]
+        T.connect_pins(prev,[p for p in i.input_pins if 'Pose' in str(p.name)][0].pin_id)
+        T.connect_pins(getter('CtH'+s.upper(),4800+k*380,1650),pin(i,'EffectorLocation').pin_id)
+        prev=i.output_pins[0].pin_id; k+=1
+    T.connect_pins(prev,cpin.pin_id)
+    L.compile_blueprint(a); out.append('errors '+str(errs(a)))
+open(u.Paths.project_saved_dir()+'UE59Work/found/m_abp10_%s.out'%STEP,'w',encoding='utf8').write('\n'.join(out)); str(out)[:1500]

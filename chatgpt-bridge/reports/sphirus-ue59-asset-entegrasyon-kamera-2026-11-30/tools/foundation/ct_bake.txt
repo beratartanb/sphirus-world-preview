@@ -1,0 +1,22 @@
+# ct_bake.txt (editor, no PIE, no save): write the contact plan of contact_solve.py (Saved/UE59Work/found/plan/<clip>.json) into the DRIVER clips as
+# 13 float curves (CtPelX/Y/Z, CtFLX/Y/Z, CtFRX/Y/Z, CtAL, CtAR, CtOL, CtOR). The pose is not touched. Params: CLIPS (list of package paths) or
+# ALL=True (every clip of anat/zone_clips.json); REMOVE=True only removes the curves.
+import unreal as u, json, os
+AL=u.AnimationLibrary; W=u.Paths.project_saved_dir()+'UE59Work/found/plan/'; out=[]
+clips=globals().get('CLIPS') or sorted(set(x[0] for v in json.load(open(u.Paths.project_saved_dir()+'UE59Work/anat/zone_clips.json')).values() for x in v['seqs']))
+clips=clips[globals().get('I0',0):globals().get('I1',9999)]
+NAMES=[a+b for a in ('CtPel','CtFL','CtFR') for b in 'XYZ']+['CtAL','CtAR','CtOL','CtOR']; OLD=[a+b for a in ('CtHL','CtHR') for b in 'XYZ']
+for p in clips:
+    a=u.load_asset(p); c=p.split('/')[-1]
+    for nm in NAMES+OLD:
+        if AL.does_curve_exist(a,nm,u.RawCurveTrackTypes.RCT_FLOAT): AL.remove_curve(a,nm,False)
+    if globals().get('REMOVE'): out.append((c,'removed')); continue
+    f=W+c+'.json'
+    if not os.path.exists(f): out.append((c,'NO PLAN')); continue
+    P=json.load(open(f)); n=P['n']; L=a.get_play_length(); times=[min(L,k/P['fps']) for k in range(n)]; used=0
+    for nm in NAMES:
+        v=P['curves'][nm]
+        if max(abs(x) for x in v)<0.05: continue          # an all-zero curve is the same as no curve
+        AL.add_curve(a,nm,u.RawCurveTrackTypes.RCT_FLOAT,False); AL.add_float_curve_keys(a,nm,times,[float(x) for x in v]); used+=1
+    out.append((c,n,used))
+str((len(out),[o for o in out if len(o)<3 or o[1]=='NO PLAN'][:10],out[:4]))

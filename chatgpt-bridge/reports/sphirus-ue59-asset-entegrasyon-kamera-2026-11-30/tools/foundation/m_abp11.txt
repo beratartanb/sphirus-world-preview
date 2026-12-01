@@ -1,0 +1,65 @@
+# m_abp11.txt (editor, no PIE, no save): ABP_Sph_Body_GASP - hand contacts CLOSED LOOP.
+# Measured (n2 / n0 BracedHang): the driver pose equals the clip, but the visible arm is moved 1-3 cm by live layers the offline plan cannot know
+# (breathing: chest + clavicles). A pre-computed hand offset therefore missed the hold by 2-4 cm. Now:
+#   CtHL / CtHR = the DRIVER's hand bone in component space, read in the event graph this frame (the driver mesh has evaluated),
+#   CtAL / CtAR = contact weight of the hand from the clip curve (0 = free arm, source joint angles; 1 = on the driver's hold),
+#   hand Two Bone IK: effector in component space, alpha = CtAL / CtAR.
+# Feet and pelvis stay as m_abp10 built them (nothing live moves the legs in a zone clip).
+import unreal as u, re
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+T=u.BlueprintToolset; a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); out=[]
+have=[str(v.name) for v in T.list_variables(a,None)]
+for n in ('CtAL','CtAR'):
+    if n not in have: T.add_variable(a,n,'float')
+L.compile_blueprint(a)
+ag=T.get_graph(a,'AnimGraph'); eg=T.get_graph(a,'EventGraph')
+def pin(i,name,o=False):
+    ps=i.output_pins if o else i.input_pins; m=[p for p in ps if str(p.name)==name]; assert m,(name,[str(p.name) for p in ps]); return m[0]
+def rep(t,key,val):
+    t2,c=re.subn(key+r'=(\([^()]*(\([^()]*\)[^()]*)*\)|[^,()]*)',key+'='+val,t,count=1)
+    if not c: t2=t[:-1]+','+key+'='+val+')'
+    return t2
+def ntext(i):
+    try: return i.node.get_editor_property('node').export_text()
+    except Exception: return ''
+def tl(e): return str(e.node.get_node_title()) if hasattr(e.node,'get_node_title') else ''
+# AnimGraph: the two hand-frame nodes
+I=list(T.get_node_infos(list(T.find_nodes(ag)))); HN=[i for i in I if 'TwoBoneIK' in type(i.node).__name__ and 'IKBone=(BoneName="hand_' in ntext(i) and any(str(c.node.get_node_title() if hasattr(c.node,'get_node_title') else '').find('CtH')>=0 or True for p in i.input_pins if str(p.name)=='EffectorLocation' for c in p.connected_pins) and [1 for p in i.input_pins if str(p.name)=='EffectorLocation' and p.connected_pins and 'CtH' in str(T.get_node_infos([p.connected_pins[0].node])[0].output_pins[0].name)]]
+assert len(HN)==2,len(HN)
+for i in HN:
+    s='l' if 'IKBone=(BoneName="hand_l")' in ntext(i) else 'r'; nd=i.node.get_editor_property('node'); tx=rep(nd.export_text(),'EffectorLocationSpace','BCS_ComponentSpace'); nd.import_text(tx); i.node.set_editor_property('node',nd)
+    i=T.get_node_infos([i.node])[0]
+    if not pin(i,'Alpha').connected_pins:
+        g=T.create_node(ag,[t for t in T.find_node_types(ag,'CtA'+s.upper()+'Al',None) if str(t).startswith('De')][0],u.IntPoint(4800,1900 if s=='l' else 2000)); T.connect_pins(T.get_node_infos([g])[0].output_pins[0].pin_id,pin(i,'Alpha').pin_id)
+    out.append((s,'EffectorLocationSpace=BCS_ComponentSpace' in i.node.get_editor_property('node').export_text()))
+# Event graph: CtHL / CtHR <- driver hand bone (component space); CtAL / CtAR <- curves
+E=list(T.get_node_infos(list(T.find_nodes(eg)))); by={e.node:e for e in E}
+gai=[e for e in E if tl(e)=='GetAnimInstance' and e.input_pins[0].connected_pins and tl(by[e.input_pins[0].connected_pins[0].node])=='Get Mesh'][0]; aio=pin(gai,'ReturnValue',True)
+mesh_out=pin(by[gai.input_pins[0].connected_pins[0].node],'Mesh',True)
+def ty(txt,must):
+    r=[t for t in T.find_node_types(eg,txt,None) if str(t).endswith(must)]; assert r,(txt,must,[str(t).encode('unicode_escape').decode() for t in T.find_node_types(eg,txt,None)][:12]); return r[0]
+def mk(t,x,y,cls=None): return T.get_node_infos([T.create_node(eg,t,u.IntPoint(x,y),cls) if cls else T.create_node(eg,t,u.IntPoint(x,y))])[0]
+gst=ty('GetSocketTransform','|GetSocketTransform'); brk=ty('BreakTransform','|BreakTransform'); gcv=ty('GetCurveValue','Eğriler|GetCurveValue'); lastset=None
+for v,s in (('CtHL','l'),('CtHR','r')):
+    st=[e for e in E if type(e.node).__name__=='K2Node_VariableSet' and any(str(p.name)==v for p in e.input_pins)]; assert len(st)==1; st=st[0]; vp=pin(st,v)
+    for c in list(vp.connected_pins):
+        m=by[c.node]
+        for p in m.input_pins:
+            for c2 in list(p.connected_pins): T.delete_node(c2.node)
+        T.delete_node(m.node)
+    X=int(-1600); Y=int(-1500 if s=='l' else -1300)
+    g=mk(gst,X,Y,u.SceneComponent); T.connect_pins(mesh_out.pin_id,pin(g,'self').pin_id); T.set_pin_value(pin(g,'InSocketName').pin_id,'hand_'+s); T.set_pin_value(pin(g,'TransformSpace').pin_id,'RTS_Component')
+    b=mk(brk,X+300,Y); T.connect_pins(pin(g,'ReturnValue',True).pin_id,b.input_pins[0].pin_id); T.connect_pins(pin(b,'Location',True).pin_id,pin(T.get_node_infos([st.node])[0],v).pin_id)
+    lastset=st if v=='CtHR' else lastset
+E=list(T.get_node_infos(list(T.find_nodes(eg))))
+if not [e for e in E if type(e.node).__name__=='K2Node_VariableSet' and any(str(p.name)=='CtAL' for p in e.input_pins)]:
+    ls=T.get_node_infos([lastset.node])[0]; th=pin(ls,'then',True); old=[c for c in th.connected_pins]
+    for c in old: T.disconnect_pins(th.pin_id,c)
+    prev=th.pin_id; k=0
+    for v in ('CtAL','CtAR'):
+        st=mk(ty(v,'|'+v+'ayarla'),-1000,-1000+k*200); g=mk(gcv,-1300,-1000+k*200); T.connect_pins(aio.pin_id,pin(g,'self').pin_id); T.set_pin_value([p for p in g.input_pins if 'Curve' in str(p.name)][0].pin_id,v)
+        T.connect_pins(pin(g,'ReturnValue',True).pin_id,pin(st,v).pin_id); T.connect_pins(prev,pin(st,'execute').pin_id); prev=pin(st,'then',True).pin_id; k+=1
+    for c in old: T.connect_pins(prev,c)
+L.compile_blueprint(a); out.append('errors '+str(errs(a)))
+open(u.Paths.project_saved_dir()+'UE59Work/found/m_abp11.out','w',encoding='utf8').write(str(out)); str(out)[:1500]

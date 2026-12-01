@@ -1,0 +1,50 @@
+# sheet_zone.txt (PIE): FULL-MOTION visual record of zones for the acceptance review. For every zone in ZONES: trigger it, and every DT seconds of
+# game time (from just before the trigger until the zone is idle again + TAIL s) pause the game and capture the visible body from two cameras that
+# follow the pelvis: side (zone right) and front quarter, plus the DRIVER mannequin from the side camera (drv) to compare the pose. Bone recorder runs alongside (rec/<TAG>_<zone>.json).
+# Output: anat/sheet/<TAG>/<zone>_<view>_<k>.png (k = sample index) + anat/sheet/<TAG>/<zone>.json {times, montages}. Params: ZONES, TAG, DT, MODE, SEQ (dict zone -> input list).
+import unreal as u, asyncio, json, base64, math, os
+exec(open(r'C:\Users\berat\Documents\Unreal Projects\sphirus_UE59\Tools\Anatomy_20261201\anat_rec.py').read())
+w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_game_world(); pawn=u.GameplayStatics.get_player_pawn(w,0)
+zones={str(a.get_editor_property('ZoneName')):a for a in u.GameplayStatics.get_all_actors_of_class(w,u.load_asset('/Game/Sphirus/Player/Traversal/Zones/BP_Sph_TravZone').generated_class())}
+VM=[c for c in pawn.get_components_by_class(u.SkeletalMeshComponent) if c.get_name()=='Manny'][0]; DM=pawn.get_editor_property('mesh')
+SD=u.Paths.project_saved_dir()+'UE59Work/anat/sheet/'+TAG+'/'; os.makedirs(SD,exist_ok=True)
+DT=globals().get('DT',0.3); TAIL=globals().get('TAIL',0.6); MODE=globals().get('MODE','Unlit'); SZ=globals().get('SZ',(400,500))
+def now(): return u.GameplayStatics.get_time_seconds(w)
+async def cap(path, cam, tgt, fov=42.0):
+    d=(tgt[0]-cam[0],tgt[1]-cam[1],tgt[2]-cam[2]); ry=math.degrees(math.atan2(d[1],d[0])); rp=math.degrees(math.atan2(d[2],math.hypot(d[0],d[1])))
+    r=await call_tool('SceneCaptureToolset.SceneCaptureToolset.Capture',world=w,camera={'location':{'x':cam[0],'y':cam[1],'z':cam[2]},'rotation':{'pitch':rp,'yaw':ry,'roll':0.0},'projectionMode':'Perspective','fOV':fov},mode=MODE,options={'width':SZ[0],'height':SZ[1],'screenPercentage':1.0,'visualizationSubMode':''})
+    img=r['image'] if isinstance(r,dict) else getattr(r,'image',None)
+    if isinstance(img,dict): img=img.get('data')
+    if isinstance(img,str): open(path,'wb').write(base64.b64decode(img))
+res={}
+for zn in ZONES:
+    z=zones[zn]; zl=z.get_actor_location(); yaw=math.radians(z.get_actor_rotation().yaw)
+    def zf(off, base): return (base[0]+off[0]*math.cos(yaw)-off[1]*math.sin(yaw), base[1]+off[0]*math.sin(yaw)+off[1]*math.cos(yaw), base[2]+off[2])
+    st=globals().get('START',{}).get(zn,(-60.0,0.0,95.0)); sp=zf(st,(zl.x,zl.y,zl.z))
+    pawn.set_actor_location(u.Vector(*sp),False,True); pawn.set_actor_rotation(u.Rotator(0,0,z.get_actor_rotation().yaw),True)
+    for _ in range(6): await asyncio.sleep(0.1)
+    AR.start(TAG+'_'+zn,(),(),(),()); await asyncio.sleep(0.15)
+    seq=list(globals().get('SEQ',{}).get(zn,[])); meta=[]; k=0; t0=now(); nxt=t0; busy_seen=False; tend=None; trig=False; ttrig=0.0; ntrig=0
+    while True:
+        t=now()
+        if (not trig and t-t0>=0.15) or (trig and not busy_seen and t-ttrig>1.2 and ntrig<4):
+            asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':'LeftMouseButton'},'value':u.Vector(1,0,0)}],durationSeconds=0.1)); trig=True; ttrig=t; ntrig+=1
+        while seq and t-t0>=seq[0][0]:
+            _,key,dur=seq.pop(0); asyncio.ensure_future(call_tool('InputToolset.InputToolset.ApplyInput',entries=[{'key':{'keyName':key},'value':u.Vector(1,0,0)}],durationSeconds=dur))
+        b=bool(z.get_editor_property('Busy')); busy_seen=busy_seen or b
+        if busy_seen and not b and tend is None: tend=t
+        if (tend is not None and t-tend>=TAIL) or t-t0>globals().get('MAXT',18.0): break
+        if t>=nxt:
+            u.GameplayStatics.set_game_paused(w,True); await asyncio.sleep(0.08)
+            pel=VM.get_socket_location('pelvis'); tgt=(pel.x,pel.y,pel.z+8.0); m=DM.get_anim_instance().get_current_active_montage()
+            await cap(SD+'%s_side_%02d.png'%(zn,k), zf((0.0,340.0,25.0),tgt), tgt); await cap(SD+'%s_front_%02d.png'%(zn,k), zf((270.0,-210.0,60.0),tgt), tgt)
+            if globals().get('DRV',True):          # the driver mannequin in the same pose (the visible body hidden), same side camera
+                VM.set_visibility(False,True); DM.set_visibility(True,False); DM.set_hidden_in_game(False,False); await asyncio.sleep(0.06)
+                await cap(SD+'%s_drv_%02d.png'%(zn,k), zf((0.0,340.0,25.0),tgt), tgt)
+                DM.set_visibility(False,False); DM.set_hidden_in_game(True,False); VM.set_visibility(True,True); await asyncio.sleep(0.03)
+            meta.append((round(t-t0,2), m.get_name().replace('AM_Z_','') if m else '')); k+=1; nxt=t+DT
+            u.GameplayStatics.set_game_paused(w,False)
+        await asyncio.sleep(0.01)
+    n=AR.stop(); p=pawn.get_actor_location(); res[zn]={'n':k,'meta':meta,'busy':int(busy_seen),'end':[round(p.x-zl.x),round(p.y-zl.y),round(p.z-zl.z)],'dur':round((tend or now())-t0,2)}
+    open(SD+zn+'.json','w').write(json.dumps(res[zn]))
+str({k:(v['n'],v['dur'],v['end']) for k,v in res.items()})[:1500]

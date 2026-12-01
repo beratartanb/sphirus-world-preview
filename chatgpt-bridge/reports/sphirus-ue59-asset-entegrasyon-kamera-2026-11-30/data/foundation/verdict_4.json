@@ -1,0 +1,53 @@
+{
+  "FrontCartwheel": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "FrontFlip": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "FrontRoll": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "GapJump": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "GateVault": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Gate_Lift": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Gate_Lift_front_03 / front_05 / front_07: both hands grip and pull up at shin-to-waist height on nothing - the gate frame is open, there is no panel to lift, hands close on air (test geometry has no gate leaf, driver too)",
+      "Gate_Lift_front_09 / front_10 / front_12: both hands held at face/head height as if holding a raised gate, but nothing is there - hands hover in the open frame (driver too)",
+      "Gate_Lift_side_02 .. side_09: side view of the visible character is almost fully hidden behind the near gate post, so these instants could only be judged from the front camera"
+    ]
+  },
+  "Gate_Slide": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Gate_Slide_front_08 / front_10: left fist pushes sideways at chest height into the empty gate opening - no sliding leaf exists, hand pushes air (test geometry, driver too)",
+      "Gate_Slide_front_04 / front_06: left hand and left shoulder are pressed right at the inner edge of the right gate post instead of on a gate leaf; contact is on the post corner, no clear penetration seen",
+      "Gate_Slide_side_04 .. side_13: hands, forearms and front knee of the visible character are hidden behind the near gate post in the side view, so hand contact could only be judged from the front camera"
+    ]
+  },
+  "Hole": {
+    "verdict": "FAIL",
+    "issues": [
+      "Hole_front_06: almost the whole body is inside the solid checker block - only a narrow strip (part of face, chest, one forearm, one leg) shows through the block face (driver too)",
+      "Hole_front_07 / Hole_front_08: character is inside the block - only chest / belt fragments and a toe tip stick out of the block face (driver too)",
+      "Hole_front_09 / Hole_side_09: END STATE - character stands embedded in the side face of the block: both lower legs are cut off at the knee by the block with only the toe tips showing, back half of the body is hidden in the block in the side view (driver too)",
+      "Hole_front_05: right lower leg is cut off at the knee by the block face while she crouches against it (driver too)",
+      "Hole_side_05 .. side_08: character disappears into / behind the solid block, only head and a knee (05), a hand (06) or nothing (07, 08) visible (driver too)",
+      "Hole_side_03 / side_04 / front_04: WRONG PLACE - there is no hole in the test geometry; she jumps off the edge of the solid platform and drops down along the outside of the block with arms raised, then moves into the block wall (driver too)"
+    ]
+  },
+  "HoodSlide": {
+    "verdict": "PASS",
+    "issues": []
+  }
+}

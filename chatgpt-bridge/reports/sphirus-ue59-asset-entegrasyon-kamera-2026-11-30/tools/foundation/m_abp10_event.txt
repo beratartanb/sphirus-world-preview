@@ -1,0 +1,36 @@
+# m_abp10_event.txt (editor, no PIE, no save): ABP_Sph_Body_GASP event graph - read the contact plan curves of the DRIVER anim instance
+# (Character.Mesh, already fetched by this graph; it has evaluated this frame when this AnimBP updates) and write CtPel / CtFL / CtFR / CtHL / CtHR.
+# The five setters run right after the existing "Cast To Character" node.
+import unreal as u
+exec(open(u.Paths.project_dir()+'Tools/UE59_20261119/b59.py',encoding='utf8').read())
+exec(open(u.Paths.project_dir()+'Tools/SF52_20261105/g_common.py',encoding='utf8').read())
+T=u.BlueprintToolset; a=u.load_asset('/Game/Sphirus/Player/GASP/ABP_Sph_Body_GASP'); eg=T.get_graph(a,'EventGraph'); out=[]
+def pin(i,name,o=False):
+    ps=i.output_pins if o else i.input_pins; m=[p for p in ps if str(p.name)==name]; assert m,(name,[str(p.name) for p in ps]); return m[0]
+def ty(txt,must):
+    r=[t for t in T.find_node_types(eg,txt,None) if str(t).endswith(must)]; assert r,(txt,must,[str(t).encode('unicode_escape').decode() for t in T.find_node_types(eg,txt,None)][:12]); return r[0]
+def mk(t,x,y,cls=None): return T.get_node_infos([T.create_node(eg,t,u.IntPoint(x,y),cls) if cls else T.create_node(eg,t,u.IntPoint(x,y))])[0]
+def tl(e): return str(e.node.get_node_title()) if hasattr(e.node,'get_node_title') else ''
+E=list(T.get_node_infos(list(T.find_nodes(eg))))
+for e in E:   # leftovers of abandoned attempts: call / cast nodes with no link at all
+    if type(e.node).__name__ in ('K2Node_CallFunction','K2Node_DynamicCast') and not any(p.connected_pins for p in list(e.output_pins)+list(e.input_pins)): out.append('removed stray '+tl(e)); T.delete_node(e.node)
+E=list(T.get_node_infos(list(T.find_nodes(eg)))); by={e.node:e for e in E}
+assert not [e for e in E if type(e.node).__name__=='K2Node_VariableSet' and any(str(p.name)=='CtPel' for p in e.input_pins)],'already built'
+gai=[e for e in E if tl(e)=='GetAnimInstance' and e.input_pins[0].connected_pins and tl(by[e.input_pins[0].connected_pins[0].node])=='Get Mesh']; assert len(gai)==1,len(gai); gai=gai[0]
+cast=by[by[gai.input_pins[0].connected_pins[0].node].input_pins[0].connected_pins[0].node]; assert 'DynamicCast' in type(cast.node).__name__
+aio=pin(gai,'ReturnValue',True); th=pin(cast,'then',True); old=[c for c in th.connected_pins]; assert old
+gcv=ty('GetCurveValue','Eğriler|GetCurveValue'); mv=[t for t in T.find_node_types(eg,'MakeVector',None) if str(t).endswith('|MakeVector')]; assert mv,[str(t).encode('unicode_escape').decode() for t in T.find_node_types(eg,'MakeVector',None)]
+X=-3200; Y=-2600
+for c in old: T.disconnect_pins(th.pin_id,c)
+prev=th.pin_id; k=0
+for v in ('CtPel','CtFL','CtFR','CtHL','CtHR'):
+    st=mk(ty(v,'|'+v+'ayarla'),X+1900,Y+k*330); m=mk(mv[0],X+1600,Y+k*330)
+    for j,ax in enumerate('XYZ'):
+        g=mk(gcv,X+1200,Y+k*330+j*100)
+        if k==0 and j==0: out.append(('gcv pins',[str(p.name) for p in g.input_pins],'mv pins',[str(p.name) for p in m.input_pins],'set pins',[str(p.name) for p in st.input_pins]))
+        T.connect_pins(aio.pin_id,pin(g,'self').pin_id); cp=[p for p in g.input_pins if 'Curve' in str(p.name)][0]; T.set_pin_value(cp.pin_id,v+ax)
+        T.connect_pins(pin(g,'ReturnValue',True).pin_id,pin(m,ax).pin_id)
+    T.connect_pins(pin(m,'ReturnValue',True).pin_id,pin(st,v).pin_id); T.connect_pins(prev,pin(st,'execute').pin_id); prev=pin(st,'then',True).pin_id; k+=1
+for c in old: T.connect_pins(prev,c)
+L.compile_blueprint(a); out.append('errors '+str(errs(a)))
+open(u.Paths.project_saved_dir()+'UE59Work/found/m_abp10_event.out','w',encoding='utf8').write(str(out)); str(out)[:1800]

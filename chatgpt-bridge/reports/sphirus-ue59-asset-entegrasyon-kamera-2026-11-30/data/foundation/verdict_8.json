@@ -1,0 +1,62 @@
+{
+  "WallRun_R": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "WallRun_R_side_08 / WallRun_R_front_08 (last instant, repeated to the end of the sheet): end state is a frozen mid-run stride, one foot off the ground and trunk leaning forward, not a normal stand (driver too)",
+      "NOTE (coverage, not a pose defect): WallRun_R_side_01..05 and WallRun_R_drv_01..05 show only the wall face (side camera blocked by the wall), so the wall-run phase could be judged from WallRun_R_front_01..05 only and could not be compared with the driver; no defect seen in those front frames"
+    ]
+  },
+  "WallSlide": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Window_Bust": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Window_Climb": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Window_Climb_side_06 / Window_Climb_front_06 (last instant, repeated to the end of the sheet): end state is a half-step with both knees bent, rear heel lifted and one hand held at the belly, not a normal stand, although Window_Climb_side_04 already stood upright (driver too)"
+    ]
+  },
+  "Window_Dive": {
+    "verdict": "FAIL",
+    "issues": [
+      "Window_Dive_front_02 / Window_Dive_side_02: WRONG PLACE - the tucked body is at the height of the window frame's top bar, not in the opening: the camera looks down onto the top face of the lintel, the head is above the frame top, hips level with the top bar, feet about at lintel height, and she is already past the frame plane, so the body crossed the top bar / went over the frame instead of through the opening (driver too: same position in Window_Dive_drv_02; no instant shows the crossing itself)",
+      "Window_Dive_side_07 / Window_Dive_front_07 (last instant, repeated): end state is a hunched braking pose, knees bent, trunk leaning forward, rear heel up, not a normal stand (driver too)"
+    ]
+  },
+  "Window_Fail": {
+    "verdict": "FAIL",
+    "issues": [
+      "Window_Fail_front_02 / Window_Fail_side_02: WRONG PLACE - the tucked body sits in the air at the frame's top-left corner, head clearly above the frame top (camera looks down on the top bar), feet about at lintel height, and the body is on the far side of the frame plane; one instant later (Window_Fail_side_03 / front_03) she sits in the opening on the sill, so the body passed through the top bar region on the way out and back (driver too)",
+      "Window_Fail_side_03: seated on the sill straddling the frame plane, one foot behind the frame and one leg in front; pose matches the driver, listed only because the position jumps back about half a metre and down about a metre from instant 02"
+    ]
+  },
+  "Window_JumpFeet": {
+    "verdict": "FAIL",
+    "issues": [
+      "Window_JumpFeet_front_02 / Window_JumpFeet_side_02: WRONG PLACE - she is just past the frame plane in an upright knees-up pose with the head above the frame's top edge and the feet at sill level, i.e. taller than the opening while crossing it, so head and shoulders went through the lintel (driver too)",
+      "Window_JumpFeet_side_03, _side_04 / front_03, front_04: the feet-first lay-back pose that should thread the opening (seated legs-forward, then horizontal with arms overhead) is played about 1.5 m beyond the window, in free air in front of the frame (driver too) - the move is shifted forward relative to the window",
+      "Window_JumpFeet_side_02: trailing foot overlaps the frame at sill height while the body is already through (driver too)",
+      "Window_JumpFeet_side_08 / front_08 (last instant, repeated): end state is a hunched braking pose with bent knees and forward lean, not a normal stand (driver too)"
+    ]
+  },
+  "Window_LowDive": {
+    "verdict": "FAIL",
+    "issues": [
+      "Window_LowDive_front_02 / Window_LowDive_side_02: WRONG PLACE - same picture as Window_Dive: tucked body at the height of the frame's top bar (camera looks down on the lintel's top face, head above the frame top, hips at the top bar, feet about at lintel height) and already past the frame plane, so the body crossed the top bar / went over the frame instead of through the opening (driver too)",
+      "Window_LowDive_side_07 / front_07 (last instant, repeated): end state is a hunched braking pose, knees bent, trunk leaning forward, not a normal stand (driver too)",
+      "NOTE: every instant looks identical to Window_Dive (same poses, same height) - nothing visibly 'low' about this dive"
+    ]
+  },
+  "ZipLine": {
+    "verdict": "FAIL",
+    "issues": [
+      "ZipLine_front_05, _06, _08, _09: WRONG PLACE / FLOATING CONTACT - she hangs in a seated pose with both fists closed on empty air; the cable is the grey bar at the top of the frame and its line does not pass through her hands (it ends well above and to the side of the fists), so the hang is not on the zip line",
+      "ZipLine_side_05, _06, _08, _09: same instants from the side - no cable at the hands at all (only the vertical post behind her), fists roughly 0.4 m or more below where the cable is at the end frames (ZipLine_side_15, _17); driver hangs at the same spot (driver too)",
+      "ZipLine_side_05..09: the post stays directly behind her hands in all hang instants - she hangs in place and then drops (ZipLine_side_11), no travel along the line is visible (driver too)"
+    ]
+  }
+}

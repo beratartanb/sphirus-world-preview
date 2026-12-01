@@ -1,0 +1,29 @@
+# m_rtg01.txt (editor, no PIE, no save): RTG_Sph_UEFN_to_MH - CONTACT-AWARE retarget, driven by the visible body's AnimBP.
+# Variables (exposed as pins on the Retarget Pose From Mesh node of ABP_Sph_Body_GASP):
+#   RtgPel  (Vector, default 0,0,2.4) -> Pelvis Motion . TranslationOffsetGlobal     (body shift of the contact plan + the old constant 2.4)
+#   RtgLegL / RtgLegR (double, default 1) -> Blend to Source . Chains[LeftLeg / RightLeg] -> BlendToSource  (1 = foot on the driver's foot, 0 = FK)
+# Defaults reproduce the asset exactly, so locomotion is unchanged while the AnimBP feeds the defaults.
+import unreal as u
+r=u.load_asset('/Game/Sphirus/Player/GASP/Rig/RTG_Sph_UEFN_to_MH'); c=u.IKRetargeterController.get_controller(r); out=[]
+have=[str(x) for x in c.get_variable_names()]
+for n,t,d in (('RtgPel','v','(X=0.000000,Y=0.000000,Z=2.400000)'),('RtgLegL','d','1.000000'),('RtgLegR','d','1.000000')):
+    if n not in have:
+        nn=c.add_new_variable(n); assert str(nn)==n,nn
+    if t=='v': c.set_variable_value_type(n,u.PropertyBagPropertyType.STRUCT,u.Vector.static_struct())
+    else: c.set_variable_value_type(n,u.PropertyBagPropertyType.DOUBLE,None)
+    c.set_variable_default_value(n,d); out.append((n,str(c.get_variable_value_type(n)),c.get_variable_default_value(n)))
+sets=[str(x) for x in c.get_override_set_names()]
+if 'Sph' not in sets: c.add_new_retarget_override_set('Sph')
+c.set_override_set_active_by_default('Sph',True)
+bs=u.IKRetargetBlendToSourceOpSettings
+chains={}
+for i in range(c.get_num_retarget_ops()):
+    oc=c.get_op_controller(i); s=oc.get_settings()
+    if isinstance(s,bs):
+        bn=c.get_op_name(i); chains={str(x.get_editor_property('target_chain_name')):k for k,x in enumerate(s.get_editor_property('chains'))}
+    if isinstance(s,u.IKRetargetPelvisMotionOpSettings): pn=c.get_op_name(i)
+for path,var,op in (('TranslationOffsetGlobal','RtgPel',pn),('Chains[%d]->BlendToSource'%chains['LeftLeg'],'RtgLegL',bn),('Chains[%d]->BlendToSource'%chains['RightLeg'],'RtgLegR',bn)):
+    if not c.has_property_override('Sph',op,path): assert c.add_property_override_to_op('Sph',op,path),path
+    assert c.bind_property_override_to_variable(var,'Sph',op,path),(var,path); out.append((str(op),path,str(c.get_variable_bound_to_property_override('Sph',op,path)),c.get_property_override_value('Sph',op,path)))
+out.append(('sets',[str(x) for x in c.get_override_set_names()],c.get_override_set_active_by_default('Sph'),chains))
+str(out)

@@ -1,0 +1,59 @@
+{
+  "CliffClimb": {
+    "verdict": "FAIL",
+    "issues": [
+      "CliffClimb_front_15: both arms, both legs and the front of the torso are inside the wall, only the back, head and belt stick out of the wall face (driver too: CliffClimb_drv_15 shows the same thin sliver past the wall edge)",
+      "CliffClimb_front_17: legs and right arm still inside the wall, body cut off at the hips by the wall face, only the left arm hangs free (driver too)",
+      "CliffClimb_front_13: wall-hang pose (right arm reaching up, knees bent, torso leaning back) with no wall at the hand or the feet in the front view, the hand grips empty air (driver too, same spot)",
+      "CliffClimb_side_08: the lower leg nearest the wall disappears into the wall face below the knee, no foot visible, while the driver's foot stays outside the wall",
+      "CliffClimb_front_10: left side of the body is cut by the wall edge and the raised right hand is not on any visible ledge or surface"
+    ]
+  },
+  "Crawl": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "Crawl_front_07 / Crawl_front_11 / Crawl_side_04: both hands are curled into fists resting on the knuckles instead of flat palms on the floor (driver's hands are open and flat)",
+      "Crawl_side_04 / Crawl_side_11: chest and pelvis are carried visibly higher than the driver's, whose chest and forearms rest on the floor; elbows do not reach the ground"
+    ]
+  },
+  "DiveRoll": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Door_Kick": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "Door_Open": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "DoubleTicTac": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "DoubleTicTac_side_03 / DoubleTicTac_drv_03: airborne facing the wall with a clear gap to the wall face, legs trailing away from it; at no sampled instant (01-05) is a foot actually on a wall (driver too)",
+      "DoubleTicTac_side_01 / DoubleTicTac_front_01: kicking leg thrust out horizontally with no wall visible under the foot in either view (driver too; the wall may be just out of frame)",
+      "DoubleTicTac_front_03: right arm and shoulder are cut off at the wall edge, either hidden behind or inside the wall",
+      "DoubleTicTac_side_07 (repeated to the end): the end pose is a held staggered half-step with both knees bent, not the normal idle stance (driver too)"
+    ]
+  },
+  "DuckUnder": {
+    "verdict": "PARTIAL",
+    "issues": [
+      "DuckUnder_side_05 to DuckUnder_side_11 / DuckUnder_front_05 to DuckUnder_front_11: no bar, beam or any obstacle is visible in any frame, the character ducks in open space (driver too), so clearance cannot be judged; the body itself shows no defect"
+    ]
+  },
+  "FallFaceDown": {
+    "verdict": "PASS",
+    "issues": []
+  },
+  "FallingLedgeGrab": {
+    "verdict": "FAIL",
+    "issues": [
+      "FallingLedgeGrab_side_06 / FallingLedgeGrab_front_06 (repeated six times to the end): the character stays frozen in a deep crouch on tiptoe at the block edge with the hands out in front, never returns to standing (driver too)",
+      "No instant 01-06 shows a fall, a hang or a hand on a ledge: the whole move is crouch / stand / crouch on top of the block, the ledge grab never happens at the geometry (driver too)",
+      "FallingLedgeGrab_side_02 / FallingLedgeGrab_front_02: the straight support leg ends at the block top with no foot visible, the foot is sunk into the block (driver too: FallingLedgeGrab_drv_02)",
+      "FallingLedgeGrab_side_03: crouched with both feet off the block surface, hovering above it (driver too)"
+    ]
+  }
+}

@@ -92,3 +92,26 @@ Report TECHNICAL results separately from visual / game-feel acceptance (user).
   inside a prop; a penetration that the driver has too is a PROP / clip mismatch, one that only the visible body has is a proportion problem.
 - Prop fit: `prop_fit.py TAG` -> `prop_apply.txt` on the lab level -> battery (`lab_test2.txt`). A fit that changes where or how a zone ENDS is wrong
   (the carved face was the support): `prop_revert.py`. Run `prop_apply.txt` again after `lab_refit.py`.
+
+## 11. Contact plan (2026-12-01, foundation pass) — REPLACES the pawn contact layer of section 10
+Section 10's knee guard, toe-to-wall push, rung snap, hand / thigh push and the pawn-written world hand pin are RETIRED (`m_p17_mcp.py`). They were
+symptom layers on top of the real defect, proven in isolation (`Tools/Foundation_20261201/iso_make.txt`, `iso_sum.py`: all 124 zone clips retargeted
+with no pawn and no layer of ours): the retargeter pins both feet to the driver's feet in EVERY frame, and the visible body is larger than the driver
+(leg +6.1 cm, trunk +2.9, arm +2.4, shoulders -9.5). Knee error against the source from the retarget alone: p95 33 deg on free feet, max 96.
+- The chain for a zone clip is now: driver clip -> retarget (unchanged asset) -> **contact plan** applied in ABP_Sph_Body_GASP -> visible body.
+- The plan is DATA on the clip: 11 float curves (`CtPelX/Y/Z` body shift in component space, `CtFLX/Y/Z`, `CtFRX/Y/Z` foot correction in foot bone
+  space, `CtAL`, `CtAR` hand contact weight). No curve = zero = locomotion untouched. Author: `contact_solve.py` (offline) -> `ct_bake.txt`.
+- Rule of the solve: a limb that is NOT in contact keeps the source joint angles (FK); a limb in contact goes to the driver's contact point; the body
+  is shifted by the weighted mean of what its SUPPORT contacts ask for (hands 2, feet 0.5), then toward any support the limb cannot reach.
+  A short hand touch only places the hand; one the arm cannot reach is dropped. Feet on a wall / pole are free along the surface (WALLF families).
+- Contacts cannot be told from a resting free limb by kinematics: climbing families are named in `contact_solve.py` (FOUR, HANDS, WALLF) and single
+  clips are corrected in `contact_overrides.json`. A new climbing / hanging clip MUST be checked against these lists.
+- Hands are CLOSED LOOP (target = the driver's hand bone read this frame in the AnimBP event graph). A pre-computed offset misses the hold by 2-4 cm
+  because live layers (breathing) move the arm. Anything new that must hold a point uses the same pattern, never a pawn-written world target.
+- Intake of a new clip: iso sample (src + fk) -> `contact_solve.py <clip>` -> read its line (contacts found, predicted knee / elbow error, body shift
+  speed) -> `ct_bake.txt` -> `sheet_zone.txt` (visible rows against driver rows) -> `a_ct.py` (contact offset, extra slide, joint angles).
+- Measures that mean something: joint angle against the DRIVER (pose fidelity), contact offset and extra slide at full plan weight (contact),
+  signed distance to props for the VISIBLE body (environment). Visible-to-driver distance alone is not a pass criterion.
+- Lab props: still stage blocks from root travel for most chain zones; the plan's contact points (`plan/<clip>.json` plants) are the basis for
+  rebuilding them. A zone whose DRIVER passes through its prop cannot be accepted whatever the body solve does.
+- Bulk curve writes: 5 clips per editor call (one call over 124 clips crashed the DDC HTTP client). Saves: `save_all.py clips|abp|pawn` (gated).

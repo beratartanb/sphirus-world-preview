@@ -1,0 +1,61 @@
+# iso_make.txt (editor, no PIE, creates UNSAVED test assets under /Game/Sphirus/Test/RTGIso): ISOLATED retarget test.
+# For each variant of the UEFN -> MetaHuman retargeter, batch-retarget the given source clips straight onto the visible body's skeleton (no pawn,
+# no AnimBP layer, no IK layer of ours) and sample the bone positions of source and result -> Saved/UE59Work/found/iso/<variant>/<clip>.json
+#   cur = RTG_Sph_UEFN_to_MH as the game uses it (legs IK to the source feet, arms FK)
+#   fk  = same asset, leg IK off (pure FK: joint angles of the source)
+#   sc  = same asset + Scale Source op (factor S) in front (source scaled to the visible body's stature, then legs IK to the scaled feet)
+# Params: CLIPS (list of AnimSequence package paths), VARS (list), S (float)
+import unreal as u, json, os
+exec(open(u.Paths.project_dir()+'Tools/Anatomy_20261201/clip_sample.py').read())
+BONES2=BONES+['spine_01','spine_02','spine_04','index_01_l','index_01_r','pinky_01_l','pinky_01_r','thumb_02_l','thumb_02_r']
+SRC='/Game/Sphirus/Player/GASP/Rig/RTG_Sph_UEFN_to_MH'; DST='/Game/Sphirus/Test/RTGIso'; EAL=u.EditorAssetLibrary
+srcmesh=u.load_asset('/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin'); tgtmesh=u.load_asset('/Game/Sphirus/CharacterLab/B127_20261127/Body/SKM_Sph_B127_BodyMesh')
+def variant(v):
+    if v=='cur': return u.load_asset(SRC)
+    p=DST+'/RTG_Iso_'+v
+    if EAL.does_asset_exist(p): EAL.delete_asset(p)
+    r=EAL.duplicate_asset(SRC,p); c=u.IKRetargeterController.get_controller(r)
+    if v=='fk':
+        for i in range(c.get_num_retarget_ops()):
+            oc=c.get_op_controller(i); s=oc.get_settings()
+            if isinstance(s,u.IKRetargetBlendToSourceOpSettings): c.set_retarget_op_enabled(i,False)
+            if isinstance(s,u.IKRetargetRunIKRigOpSettings): c.set_retarget_op_enabled(i,False)
+            if isinstance(s,(u.IKRetargetSpeedPlantingOpSettings,u.IKRetargetOffsetGoalsOpSettings)): c.set_retarget_op_enabled(i,False)
+    if v=='arm':   # arm IK chains enabled in Run IK Rig (blend to source stays 0): must be a no-op
+        for i in range(c.get_num_retarget_ops()):
+            oc=c.get_op_controller(i); st=oc.get_settings()
+            if isinstance(st,u.IKRetargetRunIKRigOpSettings):
+                ch=list(st.get_editor_property('chains'))
+                for x in ch: x.set_editor_property('enable_ik',True)
+                st.set_editor_property('chains',ch); oc.set_settings(st)
+    if v.startswith('sc'):
+        S=float(v[2:])/1000.0 if len(v)>2 else S
+        i=c.add_retarget_op('/Script/IKRig.IKRetargetScaleSourceOp'); c.move_retarget_op_in_stack(i,0)
+        oc=c.get_op_controller(0); s=oc.get_settings(); s.set_editor_property('source_scale_factor',S); oc.set_settings(s)
+    return r
+def CSM(path, mesh, fps=30.0):
+    a=u.load_asset(path); L=a.get_play_length(); o=u.AnimPoseEvaluationOptions(); o.set_editor_property('extract_root_motion',False); o.set_editor_property('optional_skeletal_mesh',mesh); o.set_editor_property('should_retarget',True)
+    n=int(L*fps)+1; rows=[]
+    for i in range(n):
+        t=min(L,i/fps); P=u.AnimPoseExtensions.get_anim_pose_at_time(a,t,o); r={'t':t}
+        for b in BONES2:
+            try:
+                x=u.AnimPoseExtensions.get_bone_pose(P,b,u.AnimPoseSpaces.WORLD); q=x.rotation; r[b]=[round(x.translation.x,2),round(x.translation.y,2),round(x.translation.z,2),round(q.x,4),round(q.y,4),round(q.z,4),round(q.w,4)]
+            except Exception: pass
+        rows.append(r)
+    return {'path':path,'len':L,'rows':rows}
+W=u.Paths.project_saved_dir()+'UE59Work/found/iso/'; res={}
+ar=u.AssetRegistryHelpers.get_asset_registry()
+for v in VARS:
+    os.makedirs(W+v,exist_ok=True)
+    if v=='src':
+        for p in CLIPS: json.dump(CSM(p,srcmesh),open(W+v+'/'+p.split('/')[-1]+'.json','w'))
+        res[v]=len(CLIPS); continue
+    r=variant(v); i=u.IKRetargetBatchOperationInputs()
+    i.set_editor_property('assets_to_retarget',[ar.get_asset_by_object_path(p+'.'+p.split('/')[-1]) for p in CLIPS]); i.set_editor_property('source_mesh',srcmesh); i.set_editor_property('target_mesh',tgtmesh)
+    i.set_editor_property('ik_retarget_asset',r); i.set_editor_property('target_path',DST+'/'+v); i.set_editor_property('include_referenced_assets',False); i.set_editor_property('overwrite_existing_files',True)
+    out=u.IKRetargetBatchOperation.run_batch_retarget(i); n=0
+    for ad in out:
+        p=str(ad.package_name); json.dump(CSM(p,tgtmesh),open(W+v+'/'+p.split('/')[-1]+'.json','w')); n+=1
+    res[v]=n
+str(res)
