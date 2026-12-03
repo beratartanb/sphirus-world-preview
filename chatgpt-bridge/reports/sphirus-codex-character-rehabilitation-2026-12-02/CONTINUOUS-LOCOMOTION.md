@@ -44,7 +44,32 @@
 
 [Ev ve ormanda yakın el görüntüleri](continuous-evidence/el-temasi.jpg) · [Normal omuz kamerasından kesintisiz orman tekrarı](continuous-evidence/orman-oynanis.mp4)
 
-**Gerçek kare süresi.** Ev dünyasında oyunun 1510×922 editör penceresinde video ve yoğun iskelet izlemesi kapalıyken Unreal CSV Profiler ile 480 ardışık kare ölçüldü. Orman teması da etkin son kayıtta ortalama 29,94 ms (33,4 FPS), 95. yüzdelik 31,93 ms, ortalama GPU 28,25 ms ve oyun iş parçacığı 24,57 ms çıktı. Bu değerler bu ev kesiti içindir. Ayrı Standalone süreçlerinde harita yüklemesi sırasında kullanılabilir Windows commit belleği 3.498 ve 3.490 MiB’ye düştü. Test süreçleri koruma sınırında durdu. İki kullanıcı kayıt dosyasının özeti eşleşti. Bu sürümün Standalone oturumu için başarılı açılış kaydı oluşmadı.
+**Gerçek kare süresi.** Ev dünyasında oyunun 1510×922 editör penceresinde video ve yoğun iskelet izlemesi kapalıyken Unreal CSV Profiler ile 480 ardışık kare ölçüldü. Orman teması da etkin son kayıtta ortalama 29,94 ms (33,4 FPS), 95. yüzdelik 31,93 ms, ortalama GPU 28,25 ms ve oyun iş parçacığı 24,57 ms çıktı. Bu değerler bu ev kesiti içindir. Ayrı Standalone süreçlerinde harita yüklemesi sırasında kullanılabilir Windows commit belleği 3.498, 3.490 ve eşzamanlı derleme azaltılmış üçüncü denemede 3.450 MiB’ye düştü. Test süreçleri koruma sınırında durdu. İki kullanıcı kayıt dosyasının özeti eşleşti. Bu sürümün Standalone oturumu için başarılı açılış kaydı oluşmadı.
+
+## Normal oyuncuyla kesintisiz ev ve merdiven rotası
+
+Evde kendi PlayerStart noktasından başlayan karakter 46,0 saniyede yaklaşık 81,7 m yol aldı. Kısmi analog girdi, W, Shift, Ctrl, fren, yana ve geriye hareket, çömelme ve zıplama sırayla normal girdi sisteminden geçti. Yoldaki engellere yaklaşırken oynanış kontrolcüsüne yatay bakış girdisi verildi. Telemetrideki 571 örneğin tamamında hareket girdisi açıktı. Oyuncu 577 cm/s'ye ulaştı. Dönüşlü orman bölümünde seçici koşu ve depara giriş hareketlerini kullandı. Düz ileri bölümdeki sabit depar döngüsü ayrı laboratuvar kaydında görüldü. Evdeki omuz görüntüsü ayakları sık sık kadraj dışında bırakıyor. Kayıt altında 11,94 kare/sn elde edildi. Hızlı geçişleri ön ve yan laboratuvar kayıtlarıyla birlikte değerlendirmek gerekiyor.
+
+[Ev ve ormanda kesintisiz normal Play](continuous-evidence/ev-orman-rotasi.mp4) · [Laboratuvarda kesintisiz üç tur](continuous-evidence/kesintisiz-lokomasyon.mp4)
+
+Mevcut `Zone_Grid_Ladder` ve normal oyuncu 425 simülasyon örneğinde denendi. İlk yaklaşım testte yerleştirildi, ardından tırmanışı LMB başlattı. W ile yükseliş, W bırakılınca durma, S ile geri iniş, yeniden W ile çıkış ve platformda yaklaşık 2,11 m ileri yürüyüş kaydedildi. 13,47 saniyede merdiven sahipliği bırakılmış, CMC yürüyüşe geçmiş, kapsül çarpışması ve oyuncu hareketi geri gelmişti. Sonraki W ile oyuncu platformun öteki kenarından düştü. Bu merdivenin tırmanış evresinde kapsül çarpışması kapalı. Destek simülasyonu, görünür elin her basamağı kavraması ve serbest çevrede merdiven algılama için kabul bekliyor. Bazı karelerde ayaklar oyun kamerasından görünmüyor.
+
+## Yüksekten düşüş ve kalkışta görünür beden
+
+Düz zeminde 12,5 m düşüşte iki ayrı olay ölçüldü. Fizik sonlandığında mevcut `SphTryPhysicalGetUp` destek doğrulanmış konuma kapsülü yerleştiriyor ve yatış yönüne uyan kalkış montajını başlatıyor. Görünür MetaHuman aynı karede animasyonun başlangıç pozuna geçiyordu. Karşılaştırılabilir sol yatışta mevcut oyuncunun kapsülü 37,8 cm, görünür pelvisi 16,4 cm, başı 37,2 cm ve sol eli 90,5 cm yer değiştirdi.
+
+Görünen 342 kemiğin son fiziksel pozu alınarak yeni kapsül konumuna taşındı. Aynı sol kalkışta pelvis, baş ve iki elin ilk kare yer değiştirmesi yaklaşık 0,1 cm'ye düştü. Sonraki 0,55 saniyede sol elin en büyük kare adımı yine 23,1 cm oldu. Yana tek darbe eklenen tekrarlarda dünya yüzeyine göre gerçek LOD0 deri ölçümü, ilk kare başarısına rağmen geçişi reddetmeyi gerektirdi.
+
+| Aynı yanal darbe, aynı öne kalkış klibi | İlk kalkış karesinde en derin nokta | Geçiş ortasında en derin nokta |
+|---|---:|---:|
+| Normal oyuncu | Zeminin 13,89 cm altında | 3,76 cm altında |
+| Görünür pozdan başlayan deneme | Zeminin 4,54 cm altında | 12,13 cm altında |
+
+Aynı darbenin başka bir tekrarında beden farklı yerleşti ve oyun sol kalkış klibini seçti. Denemenin orta karesinde sol ayak parmakları 24,97 cm zeminin altında kaldı. Darbesiz düşüşte, kalkış başlamadan önce de görünen bedenin en alçak noktası yaklaşık 4,4 cm zeminin altındaydı. Dolayısıyla hem fiziksel sürücü ile görünür bedenin yer teması, hem kalkışın uzuv yolları sorunlu. Yerel eklem rotasyonlarıyla denenen ikinci geçiş de bileği zeminin altına indirdi. Genel bir kalkış filtresi etkinleştirilmedi.
+
+Başarısız yolun normal oyuncu üzerindeki iki çağrısı ve üç deneysel yardımcı fonksiyonu kaldırıldı. Son kayıttan sonra üretim paketinden deneysel animasyon Blueprint'ine bağımlılık kalmadığı, gerçek ev Play oturumunda `ABP_Body_PostProcess` çalıştığı doğrulandı. Karşılaştırma grafiği, tekrar üretim betiği ve işlem öncesi Blueprint yedeği yerelde korundu. Sonraki uygulama için önce görünür beden ve sürücünün aynı destek yüzeyine oturması, ardından diz ve ayakların bu yüzeyi kesmeyen bir yoldan kalkması gerekiyor.
+
+[Kalkış önce/sonra ve normal merdiven oynanışı](continuous-evidence/kalkis-merdiven.mp4)
 
 ## Nasıl oynanır ve nasıl geri dönülür?
 
@@ -52,7 +77,11 @@ Aktif projede ev haritasını veya `L_Sph_TraversalLab_Play` haritasını açıp
 
 Bu lokomosyon seçimini geri almak için `/Game/Sphirus/Playable/Rehabilitation/BP_SphirusRehabCandidate` sınıf varsayılanlarında `SphContinuousLocomotion` özelliğini kapatıp yeni Play başlatın. Yalnız çam entegrasyonunu geri almak için aynı sınıfta `SphWorldTrunkTouch` özelliğini kapatın. Sonra yeni Play oturumu başlatın. Bu özelliğin açılmasından önceki yedek `continuous_trunk_default01.json` içindedir. Tam dosya geri dönüşünde bu çalışmadan hemen önceki oynanabilir Blueprint, `Saved/Codex/SHME_V233_20261027/checkpoint/manifests/continuous_player01.json` içindeki doğrulanmış yedektir. `continuous_play_default.json` yalnız son açma adımından önceki yedeği gösterir. Ayak hattı ve üst gövde düzenlemelerinin ayrı yedekleri `continuous_footprint01.json` ve `continuous_effort01.json` içinde. Daha sonraki kullanıcı kayıtlarını korumak için geri yüklemeden önce mevcut dosyayı karşılaştırın.
 
+**Son durum.** Ev haritası son kayıttan sonra normal Play ile yeniden açıldı. Kamera pitch −8,16°, girdi açık, 14 adet kimlik veritabanı eşlemesi, tek EnviroSense sahibi ve dört yardımcı nesne doğrulandı. PIE kapatıldığında yüklü ev haritası ve kullanıcının başlangıçtaki iki kaydedilmemiş harita paketi korundu. Yeni kaydedilmemiş Content paketi kalmadı. İki oyun kaydı SHA-256 karşılaştırmasını geçti.
+
 **Yerel kanıtlar.** `Saved/LivingLocomotion/` içinde `sources.json`, `authored-pilot.json`, `authored-rest.json`, `effort-receipt.json`, `footprint-receipt.json`, `reverse-decel-tables.json`, `final-rest.json`, `final-shoulder.json`, `final-house.json`, `final-ledge.json` ve `final-fall.json` bulunur. Her son çekimin `-video.json` dosyası orijinal kesintisiz MP4'e gider. Proje animasyonları `/Game/Sphirus/Playable/Rehabilitation/Locomotion/Continuous` altında. GitHub teslimatı oynanış görüntüsü ve belge içerir.
 
 **Kabul durumu.** Hangi kliplerin ve geçişlerin gerçek oyuncuda çalıştığı doğrulandı. Yakın omuz ve görünür tam beden kaydında düz kollar, duruş savrulması, çapraz basış ve depar girişinde kapanma için önce/sonra farkı izlendi. Bütün hız ve yönlerde eksiksiz deri teması, her oyuncu ve kamera bağlamında doğal beden dili ve kullanıcı kabulü açık.
 
+
+Kalkış karşılaştırmaları `Saved/LivingLocomotion/getup-*.json` ve `surface-*.json`; temiz kapanış ve normal ev doğrulaması `closing-editor-integrity.json` ile `closing-house-runtime.json` içinde. Merdiven girdileri, dünya konumları ve çıkış `Saved/CodexRehab_20261201/zone-control-normal-play-ladder.json` dosyasındadır.
