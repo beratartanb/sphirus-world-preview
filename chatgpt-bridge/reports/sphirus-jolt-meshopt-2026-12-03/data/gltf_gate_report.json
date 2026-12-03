@@ -1,0 +1,94 @@
+[
+ {
+  "file": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\mask\\mask_LOD0.glb",
+  "verdict": "PASS",
+  "blocking": [],
+  "warnings": [],
+  "extensions_used": [],
+  "extensions_required": [],
+  "meshes": 1,
+  "primitives": 2
+ },
+ {
+  "file": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\gltfpack\\mask_meshopt_c.glb",
+  "verdict": "BLOCK",
+  "blocking": [
+   "EXT_meshopt_compression (required) not supported by UE 5.9 Interchange - gltfpack -c/-cc: drop -c/-cc for the Unreal path (keep it for web delivery only)"
+  ],
+  "warnings": [
+   "KHR_mesh_quantization: supported, but positions/UVs are quantized - check the close-up render for UV/position steps"
+  ],
+  "extensions_used": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization"
+  ],
+  "extensions_required": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization"
+  ],
+  "meshes": 1,
+  "primitives": 2
+ },
+ {
+  "file": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\gltfpack\\mask_meshopt_cc.glb",
+  "verdict": "BLOCK",
+  "blocking": [
+   "EXT_meshopt_compression (required) not supported by UE 5.9 Interchange - gltfpack -c/-cc: drop -c/-cc for the Unreal path (keep it for web delivery only)"
+  ],
+  "warnings": [
+   "KHR_mesh_quantization: supported, but positions/UVs are quantized - check the close-up render for UV/position steps"
+  ],
+  "extensions_used": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization"
+  ],
+  "extensions_required": [
+   "EXT_meshopt_compression",
+   "KHR_mesh_quantization"
+  ],
+  "meshes": 1,
+  "primitives": 2
+ },
+ {
+  "file": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\gltfpack\\mask_noq.glb",
+  "verdict": "PASS",
+  "blocking": [],
+  "warnings": [],
+  "extensions_used": [],
+  "extensions_required": [],
+  "meshes": 1,
+  "primitives": 2
+ },
+ {
+  "file": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\gltfpack\\mask_quant.glb",
+  "verdict": "PASS",
+  "blocking": [],
+  "warnings": [
+   "KHR_mesh_quantization: supported, but positions/UVs are quantized - check the close-up render for UV/position steps"
+  ],
+  "extensions_used": [
+   "KHR_mesh_quantization"
+  ],
+  "extensions_required": [
+   "KHR_mesh_quantization"
+  ],
+  "meshes": 1,
+  "primitives": 2
+ },
+ {
+  "file": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\gltfpack\\mask_simp50.glb",
+  "verdict": "PASS",
+  "blocking": [],
+  "warnings": [
+   "KHR_mesh_quantization: supported, but positions/UVs are quantized - check the close-up render for UV/position steps"
+  ],
+  "extensions_used": [
+   "KHR_mesh_quantization"
+  ],
+  "extensions_required": [
+   "KHR_mesh_quantization"
+  ],
+  "meshes": 1,
+  "primitives": 2
+ }
+]

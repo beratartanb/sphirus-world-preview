@@ -1,0 +1,181 @@
+{
+ "asset": "window",
+ "meshoptimizer": "1.3 (9e1f07b159d3cb777f1c67ed31fc11fd117986f4)",
+ "blender": "5.3.0",
+ "info": {
+  "role": "house",
+  "nanite": false,
+  "brief": "old lived-in wooden casement window, iron hinges, rippled old glass"
+ },
+ "source_blend": "C:\\Users\\berat\\SphirusBuild\\AssetFactory\\run_20261203b\\window\\window_source.blend",
+ "validation": {
+  "triangles": 1876,
+  "vertices": 968,
+  "materials": 3,
+  "uv_layers": 1,
+  "non_manifold_edges": 0,
+  "boundary_edges": 0,
+  "degenerate_faces": 0,
+  "loose_vertices": 0,
+  "ngons": 4,
+  "uv_outside_0_1": 0,
+  "dimensions_m": [
+   1.24,
+   0.215,
+   1.39
+  ],
+  "scale_applied": true,
+  "errors": [],
+  "warnings": [
+   "ngons"
+  ]
+ },
+ "lods": [
+  {
+   "lod": 0,
+   "object": "SM_Sph_OldCasementWindow_LOD0",
+   "triangles": 1876,
+   "vertices": 1978,
+   "error_relative": 0.0,
+   "error_cm": 0.0,
+   "gpu_buffer_bytes_est": 77896,
+   "meshopt_encoded_bytes": 47360,
+   "order_before": {
+    "acmr": 1.6413,
+    "atvr": 1.5566,
+    "overfetch": 1.0007,
+    "overdraw": 1.1093
+   },
+   "order_after": {
+    "acmr": 1.0565,
+    "atvr": 1.002,
+    "overfetch": 1.0007,
+    "overdraw": 1.0262
+   },
+   "meshlets": {
+    "meshlets": 33,
+    "avg_triangles": 56.85
+   },
+   "image_diff_vs_source": {
+    "rmse": 5e-05,
+    "pixels_changed_pct": 0.0
+   },
+   "image_diff_vs_source_closeup": {
+    "rmse": 1e-05,
+    "pixels_changed_pct": 0.0
+   },
+   "fbx_bytes": 149852
+  },
+  {
+   "lod": 1,
+   "object": "SM_Sph_OldCasementWindow_LOD1",
+   "triangles": 1130,
+   "vertices": 1306,
+   "error_relative": 0.00389,
+   "error_cm": 0.541,
+   "gpu_buffer_bytes_est": 50128,
+   "meshopt_encoded_bytes": 31798,
+   "order_before": {
+    "acmr": 1.9177,
+    "atvr": 1.6593,
+    "overfetch": 1.1481,
+    "overdraw": 1.1078
+   },
+   "order_after": {
+    "acmr": 1.1558,
+    "atvr": 1.0,
+    "overfetch": 1.0011,
+    "overdraw": 1.0248
+   },
+   "meshlets": {
+    "meshlets": 22,
+    "avg_triangles": 51.36
+   },
+   "image_diff_vs_source": {
+    "rmse": 0.00098,
+    "pixels_changed_pct": 0.012
+   },
+   "image_diff_vs_source_closeup": {
+    "rmse": 0.00013,
+    "pixels_changed_pct": 0.0
+   },
+   "fbx_bytes": 102524
+  },
+  {
+   "lod": 2,
+   "object": "SM_Sph_OldCasementWindow_LOD2",
+   "triangles": 874,
+   "vertices": 1100,
+   "error_relative": 0.0118,
+   "error_cm": 1.641,
+   "gpu_buffer_bytes_est": 41288,
+   "meshopt_encoded_bytes": 26897,
+   "order_before": {
+    "acmr": 1.9531,
+    "atvr": 1.5518,
+    "overfetch": 1.2156,
+    "overdraw": 1.1022
+   },
+   "order_after": {
+    "acmr": 1.2586,
+    "atvr": 1.0,
+    "overfetch": 1.0016,
+    "overdraw": 1.022
+   },
+   "meshlets": {
+    "meshlets": 18,
+    "avg_triangles": 48.56
+   },
+   "image_diff_vs_source": {
+    "rmse": 0.00602,
+    "pixels_changed_pct": 0.382
+   },
+   "image_diff_vs_source_closeup": {
+    "rmse": 0.01062,
+    "pixels_changed_pct": 0.832
+   },
+   "fbx_bytes": 87116
+  },
+  {
+   "lod": 3,
+   "object": "SM_Sph_OldCasementWindow_LOD3",
+   "triangles": 734,
+   "vertices": 1009,
+   "error_relative": 0.02923,
+   "error_cm": 4.064,
+   "gpu_buffer_bytes_est": 37060,
+   "meshopt_encoded_bytes": 24489,
+   "order_before": {
+    "acmr": 2.0054,
+    "atvr": 1.4589,
+    "overfetch": 1.2505,
+    "overdraw": 1.0996
+   },
+   "order_after": {
+    "acmr": 1.3747,
+    "atvr": 1.0,
+    "overfetch": 1.0013,
+    "overdraw": 1.0149
+   },
+   "meshlets": {
+    "meshlets": 17,
+    "avg_triangles": 43.18
+   },
+   "image_diff_vs_source": {
+    "rmse": 0.01667,
+    "pixels_changed_pct": 2.944
+   },
+   "image_diff_vs_source_closeup": {
+    "rmse": 0.02666,
+    "pixels_changed_pct": 4.183
+   },
+   "fbx_bytes": 79132
+  }
+ ],
+ "exports": {
+  "source_fbx_bytes": 63068,
+  "lod0_glb_bytes": 77588
+ },
+ "seconds": 7.0,
+ "status": "OK"
+}

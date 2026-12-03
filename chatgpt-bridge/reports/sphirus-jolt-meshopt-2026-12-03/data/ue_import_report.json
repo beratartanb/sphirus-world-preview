@@ -1,0 +1,266 @@
+{
+ "run": "C:/Users/berat/SphirusBuild/AssetFactory/run_20261203b",
+ "engine": "5.9.0-60738873+++UE5+Release-5.9",
+ "assets": [
+  {
+   "asset": "rock",
+   "imported": "/Game/AssetFactory/rock/SM_rock.SM_rock",
+   "convex_ok": true,
+   "stats": {
+    "lods": 1,
+    "per_lod": [
+     {
+      "lod": 0,
+      "triangles": 1746,
+      "vertices": 1655
+     }
+    ],
+    "nanite": true,
+    "note": "LOD0 numbers are the Nanite fallback mesh",
+    "nanite_source_triangles": 83544,
+    "simple_collision_primitives": 0,
+    "material_slots": 2,
+    "bounds_cm": [
+     273.1,
+     103.3,
+     77.5
+    ]
+   },
+   "uasset_bytes": 3248948,
+   "factory_lods": [
+    {
+     "lod": 0,
+     "triangles": 83544
+    }
+   ]
+  },
+  {
+   "asset": "window",
+   "imported": "/Game/AssetFactory/window/SM_window.SM_window",
+   "lod_import": [
+    {
+     "file": "window_LOD1.fbx",
+     "result": 1
+    },
+    {
+     "file": "window_LOD2.fbx",
+     "result": 2
+    },
+    {
+     "file": "window_LOD3.fbx",
+     "result": 3
+    }
+   ],
+   "stats": {
+    "lods": 4,
+    "per_lod": [
+     {
+      "lod": 0,
+      "triangles": 1876,
+      "vertices": 1978
+     },
+     {
+      "lod": 1,
+      "triangles": 1130,
+      "vertices": 1306
+     },
+     {
+      "lod": 2,
+      "triangles": 874,
+      "vertices": 1112
+     },
+     {
+      "lod": 3,
+      "triangles": 734,
+      "vertices": 1009
+     }
+    ],
+    "nanite": false,
+    "simple_collision_primitives": 4,
+    "material_slots": 3,
+    "bounds_cm": [
+     124.0,
+     21.5,
+     139.0
+    ]
+   },
+   "uasset_bytes": 352963,
+   "factory_lods": [
+    {
+     "lod": 0,
+     "triangles": 1876
+    },
+    {
+     "lod": 1,
+     "triangles": 1130
+    },
+    {
+     "lod": 2,
+     "triangles": 874
+    },
+    {
+     "lod": 3,
+     "triangles": 734
+    }
+   ]
+  },
+  {
+   "asset": "mask",
+   "imported": "/Game/AssetFactory/mask/SM_mask.SM_mask",
+   "lod_import": [
+    {
+     "file": "mask_LOD1.fbx",
+     "result": 1
+    },
+    {
+     "file": "mask_LOD2.fbx",
+     "result": 2
+    },
+    {
+     "file": "mask_LOD3.fbx",
+     "result": 3
+    }
+   ],
+   "convex_ok": true,
+   "stats": {
+    "lods": 4,
+    "per_lod": [
+     {
+      "lod": 0,
+      "triangles": 126368,
+      "vertices": 71138
+     },
+     {
+      "lod": 1,
+      "triangles": 63184,
+      "vertices": 38295
+     },
+     {
+      "lod": 2,
+      "triangles": 27800,
+      "vertices": 19194
+     },
+     {
+      "lod": 3,
+      "triangles": 10109,
+      "vertices": 7906
+     }
+    ],
+    "nanite": false,
+    "simple_collision_primitives": 0,
+    "material_slots": 2,
+    "bounds_cm": [
+     23.0,
+     28.5,
+     31.1
+    ]
+   },
+   "uasset_bytes": 9642562,
+   "factory_lods": [
+    {
+     "lod": 0,
+     "triangles": 126368
+    },
+    {
+     "lod": 1,
+     "triangles": 63184
+    },
+    {
+     "lod": 2,
+     "triangles": 27800
+    },
+    {
+     "lod": 3,
+     "triangles": 10109
+    }
+   ]
+  }
+ ],
+ "gltf": [
+  {
+   "file": "mask_meshopt_c.glb",
+   "gate": "BLOCK",
+   "imported_objects": 0,
+   "stats": null
+  },
+  {
+   "file": "mask_meshopt_cc.glb",
+   "gate": "BLOCK",
+   "imported_objects": 0,
+   "stats": null
+  },
+  {
+   "file": "mask_noq.glb",
+   "gate": "PASS",
+   "rebuild_lods": 1,
+   "imported_objects": 2,
+   "stats": {
+    "lods": 1,
+    "per_lod": [
+     {
+      "lod": 0,
+      "triangles": 126368,
+      "vertices": 63218
+     }
+    ],
+    "nanite": false,
+    "simple_collision_primitives": 0,
+    "material_slots": 2,
+    "bounds_cm": [
+     23.0,
+     28.5,
+     31.1
+    ]
+   }
+  },
+  {
+   "file": "mask_quant.glb",
+   "gate": "PASS",
+   "rebuild_lods": 1,
+   "imported_objects": 2,
+   "stats": {
+    "lods": 1,
+    "per_lod": [
+     {
+      "lod": 0,
+      "triangles": 126358,
+      "vertices": 63194
+     }
+    ],
+    "nanite": false,
+    "simple_collision_primitives": 0,
+    "material_slots": 2,
+    "bounds_cm": [
+     23.0,
+     28.5,
+     31.1
+    ]
+   }
+  },
+  {
+   "file": "mask_simp50.glb",
+   "gate": "PASS",
+   "rebuild_lods": 1,
+   "imported_objects": 2,
+   "stats": {
+    "lods": 1,
+    "per_lod": [
+     {
+      "lod": 0,
+      "triangles": 63178,
+      "vertices": 31600
+     }
+    ],
+    "nanite": false,
+    "simple_collision_primitives": 0,
+    "material_slots": 2,
+    "bounds_cm": [
+     23.0,
+     28.5,
+     31.1
+    ]
+   }
+  }
+ ],
+ "errors": []
+}

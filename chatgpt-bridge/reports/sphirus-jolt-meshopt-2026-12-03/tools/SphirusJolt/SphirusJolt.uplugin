@@ -1,0 +1,17 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1-lab",
+	"FriendlyName": "Sphirus Jolt Physics Lab",
+	"Description": "Isolated Jolt Physics 5.7.0 integration (separate Jolt world, never owns Chaos bodies) + Living Human physical-body prototypes (Jolt and Chaos backends of the same controller). Disabled by default.",
+	"Category": "Physics",
+	"CreatedBy": "Sphirus",
+	"CanContainContent": false,
+	"EnabledByDefault": false,
+	"Installed": false,
+	"SupportedTargetPlatforms": [ "Win64" ],
+	"Modules": [
+		{ "Name": "SphJoltCore", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] },
+		{ "Name": "SphirusJolt", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
+	]
+}

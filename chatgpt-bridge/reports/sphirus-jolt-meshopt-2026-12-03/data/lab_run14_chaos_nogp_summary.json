@@ -1,0 +1,42 @@
+{
+	"results": [
+		{
+			"mode": "Chaos",
+			"scenario": "perf_1_characters",
+			"frames": 181,
+			"frame_ms_avg": 2.7973839797038398,
+			"frame_ms_max": 4.789598286151886,
+			"game_ms_avg": 2.212034255101536,
+			"controller_ms_sum_avg": 0.16607086879113761,
+			"jolt_step_ms_avg": 0,
+			"not_in_locomotion": 0,
+			"aborted_slow": false
+		},
+		{
+			"mode": "Chaos",
+			"scenario": "perf_8_characters",
+			"frames": 181,
+			"frame_ms_avg": 4.1246613209748135,
+			"frame_ms_max": 5.4410994052886963,
+			"game_ms_avg": 4.1189768037743333,
+			"controller_ms_sum_avg": 0.94926727740145522,
+			"jolt_step_ms_avg": 0,
+			"not_in_locomotion": 0,
+			"aborted_slow": false
+		},
+		{
+			"mode": "Chaos",
+			"scenario": "perf_24_characters",
+			"frames": 181,
+			"frame_ms_avg": 7.6477895002009459,
+			"frame_ms_max": 11.494200676679611,
+			"game_ms_avg": 7.6513436591427633,
+			"controller_ms_sum_avg": 2.3674609664395367,
+			"jolt_step_ms_avg": 0,
+			"not_in_locomotion": 0,
+			"aborted_slow": false
+		}
+	],
+	"jolt": "5.7.0 cf16769bb0ede9c45d57d06068ff0689e9702f5c",
+	"jolt_threads": 4
+}
