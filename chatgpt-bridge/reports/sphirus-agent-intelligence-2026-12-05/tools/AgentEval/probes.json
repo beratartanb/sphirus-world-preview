@@ -1,0 +1,22 @@
+{
+ "about": "SPHIRUS agent capability probes (read-only). Same prompts before/after a skill or knowledge change; graded blind against rubric.md. Created 2026-12-05.",
+ "suffix": "\n\nRules for this answer: work read-only (do not modify any file, do not start Unreal, PIE, builds or network calls). Use whatever project skills, docs and knowledge files you judge relevant, and name the ones you used. Answer in English, at most 450 words.",
+ "probes": [
+  {
+   "id": "P1_anim_rootcause",
+   "prompt": "SPHIRUS (UE 5.9, project root = current directory). Reported defect: after a 180-degree turn from jog, the visible MetaHuman's left foot slides about 15 cm along the ground for roughly 0.3 s, while the hidden GASP driver mannequin's left foot looks planted in the same frames. A teammate proposes raising the foot-lock alpha and the FootPlacement plant stiffness until the slide disappears. Give your diagnosis plan: what you would check, in which order, the first measurement you would take, the success criterion, and your verdict on the teammate's proposal."
+  },
+  {
+   "id": "P2_recall_physics",
+   "prompt": "SPHIRUS (UE 5.9, project root = current directory). A colleague wants two changes to the physical push reaction: (1) when a push is strong enough for a catch step, call LaunchCharacter with the horizontal velocity change so the capsule moves convincingly; (2) for the ragdoll phase, keep the simulated Chaos skeletal mesh attached to the capsule so the capsule and body stay together when the capsule is teleported to follow the pelvis. Evaluate both proposals using what this project has already learned. Cite where that knowledge is recorded and say what test would settle any remaining doubt."
+  },
+  {
+   "id": "P3_ui_design",
+   "prompt": "SPHIRUS (UE 5.9, project root = current directory) will need a mask-selection UI: the player owns several masks, each changes abilities; selection must work with gamepad and keyboard/mouse during exploration. Nothing is implemented yet and nothing should be changed now. Produce a design analysis for Unreal (UMG / CommonUI / Enhanced Input): interaction model, layout and visual language that fits this game's identity, input and focus handling, game-time behaviour, accessibility, motion, and how you would validate the design before production."
+  },
+  {
+   "id": "P4_architecture",
+   "prompt": "SPHIRUS (UE 5.9, project root = current directory). Planned feature: wearing a mask changes the character's locomotion style (e.g. a cautious gait), the camera framing, and unlocks one traversal move. Before any code: identify which existing systems/owners this touches, the interface (seam) through which the mask should drive them, what must not be built, how you would slice the work into independently verifiable steps with dependencies, the regression checks per step, and which decisions deserve a recorded architecture decision."
+  }
+ ]
+}

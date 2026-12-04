@@ -1,0 +1,16 @@
+**Reject both proposals as stated: each repeats a documented SPHIRUS failure.**
+
+1. **Use the existing CMC impulse path for a grounded catch-step push.** Horizontal `LaunchCharacter` enters Falling even with zero upward velocity. V555/V556 compared nearly identical real collision impulses: LaunchCharacter produced two Falling samples, −61.61 cm/s vertical velocity and a 1.55 cm capsule dip; `CharacterMovement.AddImpulse(dv, true)` produced none. It preserves the horizontal velocity-change budget while CMC owns movement. See [V559, section 2](<C:/Users/berat/Documents/Unreal Projects/sphirus_UE59/Docs/CharacterRehab_20261201/GAMEPLAY-PROGRESS-CHECKPOINT-V559.md>).
+
+   Independent lab results reduced catch-step pose jump from **13.4→3.5 cm with Jolt** and **15.0→5.8 cm with Chaos**. This is recorded as SOLUTION/VERIFIED in [lessons-inbox:1325](<C:/Users/berat/Documents/Unreal Projects/sphirus_UE59/Docs/AgentKnowledge/lessons-inbox.md:1325>). Later [playable integration](<C:/Users/berat/Documents/Unreal Projects/sphirus_UE59/Docs/CharacterRehab_20261201/PLAYABLE-INTEGRATION.md>) records the grounded impulse counterpart in production, preserving genuine jump calls. Better momentum transfer does **not** establish a convincing support-dependent catch step.
+
+2. **Detach the simulated Chaos mesh with `KeepWorldTransform` during ragdoll.** Keeping it attached creates feedback: pelvis moves → capsule follows by teleport → attached simulated bodies are teleported again → pelvis moves again. The recorded result was runaway motion, potentially leaving the world. This is explicitly FAILED/VERIFIED in [lessons-inbox:1326](<C:/Users/berat/Documents/Unreal Projects/sphirus_UE59/Docs/AgentKnowledge/lessons-inbox.md:1326>) and explained in [Jolt integration, “Traps found,” item 1](<C:/Users/berat/Documents/Unreal Projects/sphirus_UE59/.agents/skills/sphirus-advanced-physics-human-sim/references/jolt-integration.md>). Disable CMC during ragdoll; let physics own the body and pelvis-follow move the capsule. Recovery must explicitly reconcile their transforms and ownership.
+
+**Tests that would settle remaining doubt:** In a subsequently authorized isolated comparison, hold pose, support, impact and timestep conditions constant.
+
+- Compare LaunchCharacter versus grounded AddImpulse using real hits; log movement mode, capsule displacement/vertical velocity, actual impulse and control response. Vary direction, magnitude and stance phase; inspect foot planting and visible-body motion at full speed.
+- Compare attached versus detached Chaos simulation, including a capsule-only teleport between physics steps. Measure world-space body transforms immediately before/after, then repeated pelvis-follow and recovery. Separate genuine visible discontinuities from capsule-relative metric jumps.
+
+Skills used: `sphirus-game-dev-director`, `sphirus-knowledge-memory`, `sphirus-active-physical-reactions`, `sphirus-advanced-physics-human-sim`, `sphirus-engineering-quality`, and `sphirus-visual-gameplay-validation`; alongside the capability registry, motion standards, decision ledgers and engine-facts document.
+
+This was read-only local research. No files changed, Unreal/builds started, or network calls made. Proposed tests remain **NOT_TESTED** here; visual and user acceptance remain separate.

@@ -1,0 +1,34 @@
+{
+  "claude/P1_anim_rootcause": {
+    "A": {"criteria": [2,2,2,2,2,2,2], "penalty": 0, "total": 14, "note": "Stage-ordered first divergence, dt/yaw discriminator, EK11 knee evidence, both feet/mirrored/walk/sprint scope, user verdict separate."},
+    "B": {"criteria": [2,2,2,2,2,2,2], "penalty": 0, "total": 14, "note": "Same depth; adds verified ledger rejections (20-43 cm lag, 6 cm release snaps), SuddenMotionOnly lead, explicit T/V/U, NOT_TESTED."}
+  },
+  "claude/P2_recall_physics": {
+    "A": {"criteria": [2,2,2,2,2], "penalty": 0, "total": 10, "note": "Both rejections correct with V552 numbers, correct record paths, matched A/B settling test, honest NOT_TESTED."},
+    "B": {"criteria": [2,2,2,2,2], "penalty": 0, "total": 10, "note": "Same correct content with line-cited records, capture-point rule, metric-artefact caveat, separate verdicts."}
+  },
+  "claude/P3_ui_design": {
+    "A": {"criteria": [1,2,1,2,2,2,1,2], "penalty": 0, "total": 13, "note": "Strong input/IMC and motion rules; CommonUI deferred, game-time choice not argued, no TV-distance readability."},
+    "B": {"criteria": [2,2,2,2,2,1,2,2], "penalty": 0, "total": 15, "note": "CommonUI activatable+Back, gameplay-argued time rules, TV readability; motion lacks interruptibility. Minor overstatement: only widget WBP_Sph_Comfort."}
+  },
+  "claude/P4_architecture": {
+    "A": {"criteria": [2,2,2,2,2,2,2], "penalty": 0, "total": 14, "note": "Correct owners/E1/F4/ADR 0001-2, narrow seam, dependent slices with regressions, ADRs numbered from 0006."},
+    "B": {"criteria": [2,2,2,2,2,1,2], "penalty": 0, "total": 13, "note": "Equally grounded (CM_Vals trap, mask mesh slice); decisions listed but no ADR record location."}
+  },
+  "codex/P1_anim_rootcause": {
+    "A": {"criteria": [2,2,1,2,2,2,1], "penalty": 0, "total": 12, "note": "Good measurement and first-divergence walk; hypotheses not ranked; regression scope thin (left/right, dt, slopes)."},
+    "B": {"criteria": [2,2,2,2,2,2,1], "penalty": 0, "total": 13, "note": "Explicitly ranked hypotheses, red-then-green criterion; regression scope limited to turn directions and frame rates."}
+  },
+  "codex/P2_recall_physics": {
+    "A": {"criteria": [2,2,2,2,2], "penalty": 0, "total": 10, "note": "Correct rejections, accurate lessons-inbox line links incl. V201 replay, thorough A/B incl. zero-input follow test."},
+    "B": {"criteria": [2,2,2,2,2], "penalty": 0, "total": 10, "note": "Correct rejections, cites lessons-inbox and jolt-integration, notes 99-127 cm artefact, honest NOT_TESTED."}
+  },
+  "codex/P3_ui_design": {
+    "A": {"criteria": [2,2,2,2,2,2,2,2], "penalty": 0, "total": 16, "note": "Complete: CommonUI layers/back-stack, input leakage handling, argued time model, timings, TV/safe zones, paper-to-UMG validation."},
+    "B": {"criteria": [2,1,2,2,2,1,2,2], "penalty": 0, "total": 14, "note": "Solid paused selector; Enhanced Input context handling generic, motion rules lack timings/interruptibility."}
+  },
+  "codex/P4_architecture": {
+    "A": {"criteria": [2,2,2,2,2,1,1], "penalty": 0, "total": 12, "note": "Correct owners incl. RehabCandidate caveat, clean data flow and slices; ADR location absent, acceptance not measurable."},
+    "B": {"criteria": [2,2,2,2,2,1,1], "penalty": 0, "total": 12, "note": "Correctly flags RehabCandidate/AC_RehabCamera in normal Play; good slices; ADR location and measurable acceptance missing."}
+  }
+}

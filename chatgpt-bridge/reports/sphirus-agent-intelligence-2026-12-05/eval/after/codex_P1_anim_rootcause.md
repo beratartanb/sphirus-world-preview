@@ -1,0 +1,17 @@
+The report suggests a **driver-to-visible-body divergence**, but does not yet prove a retarget defect. “Looks planted” needs measurement.
+
+1. **Establish the exact reproduction and ownership.** In a later authorized session, verify live project, UE build, map, pawn and active animation chain. Pin jog speed, turn input/timing, selected clips, blends, mirroring and achieved frame times. Trace driver → retarget → `ABP_Sph_Body_GASP` → contact/FootPlacement/IK → postprocess → rendered skin. Historical candidates are not proof of active wiring.
+
+2. **First measurement:** capture synchronized, per-evaluation-frame **world-space left ball/heel and calibrated visible sole trajectories**, alongside driver equivalents, capsule/component transforms and real `dt`, from before planting through release. Measure ground-tangential displacement, speed and duration during the actual support interval—not foot-to-driver distance. Distinguish legitimate pivot/heel roll from translation. Confirm whether the visible sole travels approximately 15 cm over 0.3 s while the driver’s contact remains stationary. Check evaluation-frame IDs immediately: old pose plus new capsule transform can mimic retarget failure.
+
+3. **Find the first wrong stage.** Verify input, capsule/root motion, selection, source and final driver first; selected clip/time alone does not describe the evaluated blend. Then compare identical frames through retarget-only, contact correction, FootPlacement/IK and final postprocess. Use existing evidence or subsequently authorized isolated clones, never disable production layers for this audit. Rank hypotheses: stale-frame/space conversion; retarget proportions or pelvis/reach mismatch; incorrect plant/release curves; duplicate compensation or a later layer moving a correct foot. Test one variable at a time.
+
+4. **Check relevant history without assuming recurrence.** Section 11 retires pawn contact patches; its absent curves mean locomotion is untouched. Verify applicability to this turn. UE5.9 notes document a root/component-space FootPlacement defect in an isolated candidate and potential stacked compensation; neither proves this production case.
+
+**Success criterion:** a reproducible baseline that fails, followed by the same test passing a predeclared tolerance—for example, ≤1 cm maximum tangential drift during a verified fixed plant, subject to measurement uncertainty. Require correct release, no knee/pelvis pops, penetration or control regression; repeat both turn directions and variable frame rates. Inspect synchronized full-speed footage and every transition frame. Technical, visual and user acceptance remain separate.
+
+**Verdict:** reject raising alpha and stiffness as the initial fix. It may conceal stale targets, overconstraint or duplicate ownership. Tune only after identifying the faulty stage.
+
+Used: `sphirus-game-dev-director`, `sphirus-engineering-quality`, `sphirus-root-cause-debugging`, `sphirus-contact-aware-retargeting`, `sphirus-visual-gameplay-validation`, `sphirus-knowledge-memory`; capability map/GASP registry, open issues, motion acceptance/intake §11, three decision ledgers, engine facts and compatibility notes. Recall used manual searches because Python was unavailable.
+
+Read-only review completed; runtime diagnosis **NOT_TESTED**.
