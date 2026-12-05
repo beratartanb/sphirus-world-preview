@@ -1,0 +1,123 @@
+{
+ "samples": {
+  "19": {
+   "t": 19.0,
+   "exertion": 0.0,
+   "effort": 0.0,
+   "fatigue": 0.0,
+   "breath_bpm": 13.0,
+   "heart_bpm": 64.0,
+   "sweat": 0.0,
+   "flush": 0.0,
+   "blink": 0.0,
+   "gaze_yaw": 1.53,
+   "gaze_pitch": 0.17
+  },
+  "28": {
+   "t": 28.0,
+   "exertion": 0.982,
+   "effort": 0.588,
+   "fatigue": 0.029,
+   "breath_bpm": 29.4,
+   "heart_bpm": 114.3,
+   "sweat": 0.0,
+   "flush": 0.207,
+   "blink": 0.0,
+   "gaze_yaw": 2.11,
+   "gaze_pitch": 1.0
+  },
+  "60": {
+   "t": 60.0,
+   "exertion": 1.0,
+   "effort": 0.6,
+   "fatigue": 0.187,
+   "breath_bpm": 36.5,
+   "heart_bpm": 164.3,
+   "sweat": 0.0,
+   "flush": 0.711,
+   "blink": 0.0,
+   "gaze_yaw": -1.86,
+   "gaze_pitch": 2.61
+  },
+  "75": {
+   "t": 75.0,
+   "exertion": 1.0,
+   "effort": 0.6,
+   "fatigue": 0.252,
+   "breath_bpm": 37.1,
+   "heart_bpm": 166.9,
+   "sweat": 0.093,
+   "flush": 0.793,
+   "blink": 0.0,
+   "gaze_yaw": 0.85,
+   "gaze_pitch": 0.08
+  },
+  "80": {
+   "t": 80.0,
+   "exertion": 1.0,
+   "effort": 0.6,
+   "fatigue": 0.272,
+   "breath_bpm": 37.3,
+   "heart_bpm": 167.6,
+   "sweat": 0.142,
+   "flush": 0.812,
+   "blink": 0.0,
+   "gaze_yaw": -0.24,
+   "gaze_pitch": -0.03
+  },
+  "95": {
+   "t": 95.0,
+   "exertion": 0.171,
+   "effort": 0.104,
+   "fatigue": 0.283,
+   "breath_bpm": 21.9,
+   "heart_bpm": 145.2,
+   "sweat": 0.185,
+   "flush": 0.753,
+   "blink": 0.0,
+   "gaze_yaw": 0.16,
+   "gaze_pitch": 2.69
+  },
+  "120": {
+   "t": 120.0,
+   "exertion": 0.02,
+   "effort": 0.012,
+   "fatigue": 0.271,
+   "breath_bpm": 16.7,
+   "heart_bpm": 108.4,
+   "sweat": 0.179,
+   "flush": 0.608,
+   "blink": 0.0,
+   "gaze_yaw": 3.01,
+   "gaze_pitch": 0.92
+  },
+  "260": {
+   "t": 259.99,
+   "exertion": 0.0,
+   "effort": 0.0,
+   "fatigue": 0.194,
+   "breath_bpm": 15.0,
+   "heart_bpm": 70.3,
+   "sweat": 0.121,
+   "flush": 0.181,
+   "blink": 0.0,
+   "gaze_yaw": -1.8,
+   "gaze_pitch": 0.42
+  }
+ },
+ "blinks": 69,
+ "blinks_per_min": 15.9,
+ "saccade_jumps": 177,
+ "checks": {
+  "exertion_up_within_8s": true,
+  "breath_over_30_in_sprint": true,
+  "no_sweat_before_delay": true,
+  "sweat_after_delay": true,
+  "heart_recovers_slowly": true,
+  "idle_breath_near_rest": true,
+  "fatigue_rises_then_decays": true,
+  "blinks_per_min_8_to_40": true,
+  "saccades_present": true
+ },
+ "pass": true
+}
