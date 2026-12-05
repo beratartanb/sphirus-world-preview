@@ -7,7 +7,34 @@ Bütün Unreal işleri ayrı bir deneme projesinde yapıldı: `C:/Users/berat/Sp
 - Lisanslı üçüncü taraf içerikler (Fab paketleri, MetaHuman varlıkları) bu depoya konmadı.
 - Çıplak laboratuvar gövdesi nedeniyle görsellerin çoğu yalnızca yerel kopyada (`sphirus_UE59/Saved/RealismLab/*_sheets`). Burada nötr kırpımlar ve grafikler var.
 
-## Durum (her katman için ayrı karar)
+## 2. tur (aynı gün, "Sırada" listesinin uygulanması)
+
+![ML sürümleri](media/ml_versions_ratio.png)
+
+| Katman | 1. tur | 2. tur |
+|---|---|---|
+| ML Deformer | 12 klip. Yürüme 0.54×; dönüş 1.08× (genelleşmiyor) | 26 yeni klip daha (dönüşler, pivotlar, yan/geri yürüyüş, ağır iniş) → 38 klip. Ayaklar da LBS'ye alındı (tırmanmada ayak simülasyonu kararsızdı). **K4: yürüme holdout 0.247×, dönüş holdout 0.640×**: artık dönüşlere de genelleşiyor. Tırmanmada tek bir 32 cm'lik aykırı değer kaldı |
+| Softbody | RED: dalgalı yumrular, buruşuk materyal | Asıl sebep: SPHIRUS derisi **Material Attributes** kullanıyor; ayrı WPO girişi yok sayılıyordu. Kernel attribute zincirine eklendi, bake parametreleri deri MI'ına kopyalandı, baldır ve önkol `PhysicsDrivenBones` yapıldı. **Bacak altındaki yumrular gitti.** **Aday InertiaAmount 0.5**: kalça ve uylukta ince, sönümlü oturma. 1.0 ve üstünde dizin üstünde uyluk şişkinliği var (RED) |
+| ML + TensionFX | genel graph renk kaydırıyor | MetaHuman graph + ML: 0.3 / 0.45 / 0.6 neredeyse aynı görünüyor. Aday 0.45/0.5: gerilen deri biraz daha pürüzsüz ve parlak |
+| Yaşayan İnsan | durum bileşeni 9/9 | **Nefes morph'u** (göğüs kafesi 0.6 cm, karın 0.9 cm) bileşenle sürülüyor; göğüs pikselleri nefes hızıyla döngüsel değişiyor, artefakt yok. Deriye **ıslaklık, ter ve kızarma** girdileri eklendi; ıslaklık ve ter parlamayı görünür biçimde değiştiriyor |
+| Performans | sonuçsuz | Kamera ve kendi kare ölçümümüzle tek karakterde LBS / ML / ML+TFX / Softbody hepsi **10.2–11.5 ms** (p50, editör PIE). Katman farkları gürültünün (~1 ms) altında. GPU geçiş dökümü için hâlâ Insights gerekiyor |
+
+![Softbody 0.5 / 1.0 / 2.5, diz](media/softbody_knee_strengths.jpg)
+
+Görseldeki sıra: kapalı / 0.5 / 1.0 / 2.5. 0.5 temiz; 2.5 dizi bozuyor.
+
+![ML + TFX, diz (K4)](media/ml_tfx_knee_k4.jpg)
+
+Görseldeki sıra: LBS / ML / ML+TFX 0.45 / ML+TFX+Yaşayan İnsan.
+
+Oyun durumu değişmedi: **ana karaktere hiçbir şey alınmadı**. Artık senin görsel onayın için hazır adaylar var:
+- **ML K4** (MetaHuman graph ile TensionFX 0.45);
+- **Softbody 0.5** (SPHIRUS derisi içinde);
+- **nefes morph'u.**
+
+Terfi için: senin onayın, ardından tek anahtarlı ve geri alınabilir entegrasyon, gated runner ve checkpoint.
+
+## Durum (1. tur, her katman için ayrı karar)
 
 | Katman | Kurulum | Teknik | Çalışma zamanı | Görsel | Kullanıcı onayı |
 |---|---|---|---|---|---|

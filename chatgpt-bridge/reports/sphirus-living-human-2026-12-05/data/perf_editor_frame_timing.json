@@ -1,0 +1,57 @@
+{
+ "job": {
+  "layer_job": "C:/Users/berat/SphirusBuild/RealismLab/Jobs/perf_layers3.json",
+  "out": "C:/Users/berat/Documents/Unreal Projects/sphirus_UE59/Saved/RealismLab/perf3",
+  "frames": 300,
+  "warm": 90,
+  "timeout_s": 2400
+ },
+ "variants": [
+  {
+   "name": "LBS",
+   "frames": 330,
+   "wall_s": 3.814,
+   "frame_ms_p50": 11.249,
+   "frame_ms_p95": 15.103,
+   "frame_ms_mean": 11.521,
+   "stopped": "17:16:42"
+  },
+  {
+   "name": "ML",
+   "frames": 330,
+   "wall_s": 3.693,
+   "frame_ms_p50": 11.041,
+   "frame_ms_p95": 14.079,
+   "frame_ms_mean": 11.163,
+   "stopped": "17:16:47"
+  },
+  {
+   "name": "ML_TFX60",
+   "frames": 330,
+   "wall_s": 3.531,
+   "frame_ms_p50": 10.465,
+   "frame_ms_p95": 13.726,
+   "frame_ms_mean": 10.683,
+   "stopped": "17:16:52"
+  },
+  {
+   "name": "SB_OFF",
+   "frames": 330,
+   "wall_s": 3.497,
+   "frame_ms_p50": 10.245,
+   "frame_ms_p95": 13.207,
+   "frame_ms_mean": 10.583,
+   "stopped": "17:16:57"
+  },
+  {
+   "name": "SB_25",
+   "frames": 330,
+   "wall_s": 3.548,
+   "frame_ms_p50": 10.612,
+   "frame_ms_p95": 13.843,
+   "frame_ms_mean": 10.729,
+   "stopped": "17:17:02"
+  }
+ ],
+ "notes": []
+}
