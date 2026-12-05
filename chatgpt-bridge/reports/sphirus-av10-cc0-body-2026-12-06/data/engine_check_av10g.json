@@ -1,0 +1,125 @@
+{
+ "eval_ref_vs_mesh_ref": {
+  "max_pos_cm": 3.098910424101424e-06,
+  "max_rot_deg": 1.6466989746779883e-05,
+  "n_pos_gt_0.05": 0,
+  "worst5_pos": [
+   [
+    "pinky_01_mcp_l",
+    3e-06
+   ],
+   [
+    "middle_02_bulge_l",
+    3e-06
+   ],
+   [
+    "pinky_02_dip_r",
+    3e-06
+   ],
+   [
+    "pinky_02_bulge_r",
+    3e-06
+   ],
+   [
+    "pinky_02_in_r",
+    3e-06
+   ]
+  ],
+  "worst5_rot": [
+   [
+    "littletoe_01_r",
+    1.6e-05
+   ],
+   [
+    "littletoe_02_r",
+    1.6e-05
+   ],
+   [
+    "ringtoe_01_r",
+    1.6e-05
+   ]
+  ]
+ },
+ "eval_ref_vs_reconstructed": {
+  "max_pos_cm": 2.6013628425842968e-06,
+  "max_rot_deg": 1.7075472925031877e-06,
+  "n_pos_gt_0.05": 0,
+  "worst5_pos": [
+   [
+    "ring_02_r",
+    3e-06
+   ],
+   [
+    "ring_03_r",
+    3e-06
+   ],
+   [
+    "ring_03_bulge_r",
+    3e-06
+   ],
+   [
+    "ring_03_half_r",
+    3e-06
+   ],
+   [
+    "ring_02_dip_r",
+    3e-06
+   ]
+  ],
+  "worst5_rot": [
+   [
+    "upperarm_twistCor_02_r",
+    2e-06
+   ],
+   [
+    "ankle_bck_r",
+    2e-06
+   ],
+   [
+    "index_02_half_l",
+    1e-06
+   ]
+  ]
+ },
+ "pose_vs_reconstructed_bones_pose_fingers": {
+  "max_pos_cm": 9.435807655267151e-07,
+  "max_rot_deg": 1.7075472925031877e-06,
+  "n_pos_gt_0.05": 0,
+  "worst5_pos": [
+   [
+    "lowerarm_l",
+    1e-06
+   ],
+   [
+    "lowerarm_twist_02_l",
+    1e-06
+   ],
+   [
+    "lowerarm_twist_01_l",
+    1e-06
+   ],
+   [
+    "lowerarm_correctiveRoot_l",
+    1e-06
+   ],
+   [
+    "lowerarm_in_l",
+    1e-06
+   ]
+  ],
+  "worst5_rot": [
+   [
+    "lowerarm_bck_l",
+    2e-06
+   ],
+   [
+    "index_02_pip_r",
+    2e-06
+   ],
+   [
+    "upperarm_bck_l",
+    1e-06
+   ]
+  ]
+ }
+}

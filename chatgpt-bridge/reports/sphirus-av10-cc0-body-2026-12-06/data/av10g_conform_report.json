@@ -1,0 +1,81 @@
+{
+ "args": {
+  "band": 4.2,
+  "hfix": 0.97,
+  "hproj": 0.3,
+  "taubin": 2,
+  "fit": "Saved/AnatomyV7/cc0/fitY",
+  "tag": "cc0y"
+ },
+ "union_verts": 42340,
+ "head_skin_verts": 11977,
+ "unknown_verts": 1810,
+ "projected_head_verts": 899,
+ "neck_blend_verts": 374,
+ "neck_blend_z": [
+  141.66549682617188,
+  150.18411254882812
+ ],
+ "proj_0": {
+  "no_compatible_point": 0,
+  "move_p95_cm": 2.5489053651271623
+ },
+ "proj_1": {
+  "no_compatible_point": 0,
+  "move_p95_cm": 9.286109553914657e-15
+ },
+ "proj_2": {
+  "no_compatible_point": 0,
+  "move_p95_cm": 9.772484548869502e-15
+ },
+ "proj_3": {
+  "no_compatible_point": 0,
+  "move_p95_cm": 1.0660452998015727e-14
+ },
+ "proj_final": {
+  "no_compatible_point": 0,
+  "move_p95_cm": 9.454485328279621e-15
+ },
+ "art_direction": {
+  "neck": {
+   "dy_cm_at_jaw": -1.0,
+   "thin": 0.07,
+   "verts": 916
+  },
+  "calf": 0.06,
+  "breast": 0.03,
+  "snap_arms": 3387,
+  "hand_shrink": 0.9139
+ },
+ "ring_smooth": {
+  "iters": 8,
+  "loop": 92,
+  "max_move_cm": 0.4660864334397767
+ },
+ "ring_rest_gap_before_weld_cm": 5.689890293342247e-14,
+ "flipped_tris_rest": 0,
+ "flipped_tris_rest_head_part": 0,
+ "flipped_tris_posed": 0,
+ "head_edge_ratio": {
+  "min": 0.44593511253291307,
+  "p01": 0.7692582967029004,
+  "p99": 1.354798777450771,
+  "max": 4.571804424809253
+ },
+ "bib_dist_to_sculpt_cm": {
+  "mean": 0.22346907464329197,
+  "max": 1.277114772472868
+ },
+ "head_verts_changed": 1365,
+ "head_rest_move_cm": {
+  "mean_changed": 0.9450087965994658,
+  "max": 2.4814129506234335
+ },
+ "head_unchanged_above_z": 150.18411254882812,
+ "body_rest_move_cm": {
+  "mean": 1.061149030557609,
+  "p95": 4.424348344993846,
+  "max": 5.562180191660431
+ },
+ "kept_b127_body_verts": 13659
+}
