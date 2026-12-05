@@ -1,6 +1,6 @@
 # SPHIRUS AV7 — AI Production Studio ve İnsan Anatomisi Yeniden Yapılandırma (2026-12-05)
 
-**Durum: KISMEN.** Studio altyapısı kuruldu ve doğrudan gerçek karakter üzerinde kullanıldı. AV6'nın neden başarısız olduğu aşama aşama ölçülerek bulundu. AV7 için üç üretim geçişi ve üç bağımsız inceleme turu yapıldı. Şu anki en iyi aday **AV7_D2**; bağımsız incelemenin dürüst tanımı: *"gövde dış hattı düzeltilmiş B127"*. Önden ve arkadan görünür bir iyileşme var; yandan görünüm, üst sırt, omuz, köprücük kemikleri ve kollar hâlâ B127. **AV7'nin görsel hedefi karşılanmadı; bu aday onaylanmış bir temel değildir.**
+**Durum: KISMEN (sürüm 2).** Studio altyapısı kuruldu ve doğrudan gerçek karakter üzerinde kullanıldı. AV6'nın neden başarısız olduğu aşama aşama ölçülerek bulundu. AV7 için **beş üretim geçişi ve dört bağımsız inceleme turu** yapıldı; dördüncü ve beşinci geçiş, AV7 görüntülerine verdiğin üç eleştiriye (sert bel yanı geçişi; bozuk ve ayrık göğüs formu; sarkık, sönük, uçsuz göğüs) cevap veriyor. Şu anki aday **AV7_D4**. Bağımsız incelemenin dürüst tanımı değişmedi: *"gövde dış hattı düzeltilmiş B127"*, artık yeni göğüslerle. Yandan görünüm, üst sırt, omuz, köprücük kemikleri ve kollar hâlâ B127. **AV7'nin görsel hedefi tam karşılanmadı; bu aday onaylanmış bir temel değildir.** AV7_D4'ün son hâli bağımsız incelemeden henüz geçmedi (dördüncü tur bir önceki sürümü, D3'ü inceledi).
 
 - Oyun projesine ve ana üretim karakterine **hiçbir şey yazılmadı**. Bütün adaylar laboratuvarda ve `Saved/` altında.
 - Çıplak laboratuvar gövdesinin kil render'ları, referans görselleri ve lisanslı dosyalar bu depoda yok. Buradaki görseller yalnızca çizgi/kontur grafikleri ve ölçümlerdir.
@@ -43,7 +43,7 @@ Studio yeni bir program değil; mevcut Claude + Codex ortak skill mimarisine ekl
 | Blender 5.3 (başsız) + sarma/üretim/render betikleri | Çalışıyor, bu çalışmada kullanıldı |
 | Blender Studio Human Base Meshes 1.4.1 (CC0) | İndirildi, anatomik kaynak olarak kullanıldı |
 | RealismLab (UE 5.9 laboratuvarı) | Çalışıyor; AV7 kurulumu ve çekimleri sürüyor (bkz. 6) |
-| Yerel görü yığını: MediaPipe, SAM 2.1, Depth Anything, MoGe-2 | Kurulum ve referans analizi sürüyor (bkz. 5) |
+| Yerel görü yığını: MediaPipe 1.3 (iskelet noktaları + parça ayrımı), SAM 2.1, Depth Anything 3 Metric-Large, MoGe-2 normal | **Çalışıyor**, 18 görüntüde kullanıldı (6 referans figürü, 12 aday görüntüsü). En yüksek VRAM 3,3 GB; disk 8 GB. Hepsi Apache-2.0 / MIT, erişim kapısı yok |
 | ComfyUI 0.43 + StableGen (RealVisXL, ControlNet, IP-Adapter) | Kurulu, sunucu kapalı; bu çalışmada kullanılmadı |
 | SAM 3 / SAM 3.1, SAM 3D Body | **Erişim gerekli:** Hugging Face'te kapılı, senin hesabınla kabul + token |
 | GPT Image, fal.ai | **Anahtar + bütçe gerekli;** çağrılmadı |
@@ -73,48 +73,70 @@ Kök nedenlerden çıkan kurallar:
 |---|---|---|
 | 1 | AV7_B5 | "B127 silüeti + yeniden oturtulmuş göğüsler + gürültülü ayrıntı katmanı." Karın düzelmiş; ama üst göğüste yatay basamak, maske dikişleri, göğüs oturuşu yanlış, göğüs kafesi–bel–pelvis değişmemiş. **Gösterilmez.** |
 | 2 | AV7_D1 | Basamak gitti, kalça açılımı düzeldi; göğüsler bozuldu (benim hatam: eski çıkıntıyı yanlış yerde temizleyip ikinci bir uç ekledim). **Gösterilmez.** |
-| 3 | **AV7_D2** | "Şimdiye kadarki en iyi aday temel; dürüst tanım: gövde dış hattı düzeltilmiş B127." Göğüs kafesi daralması ve yüksek bel **başarıldı**, aşırıya kaçmadı; karın ve bel **iyi**; göğüsler B127'nin doğal şekline döndü. Yandan görünüm B127 ile aynı. |
+| 3 | AV7_D2 | "Şimdiye kadarki en iyi aday temel; gövde dış hattı düzeltilmiş B127." Göğüs kafesi daralması ve yüksek bel **başarıldı**, aşırıya kaçmadı; karın ve bel **iyi**. Göğüsler B127'nin kendi şekliydi. |
+| 4 | AV7_D3 | **Senin eleştirilerinden sonra.** Bel yanı geçişi: **iyileşti, çözüme yakın** (daha fazla yuvarlatılmamalı). "Sarkık, sönük, uç yok": **şekil olarak çözüldü**; yandan profil şimdiye kadarki en doğal hâl. Ama önden yeni yüzey kusurları (üst göğüste V oluklar, uç çevresinde çizgiler) ve araları hâlâ açık. **Göstermeden önce düzelt.** |
+| 5 | **AV7_D4** | D3'ün düzeltmesi: ayrıntı geçişi genişletildi, yüzey temizlendi, göğüsler birbirine yaklaştırıldı. **Bağımsız incelemeden henüz geçmedi**; üretim tarafındaki kendi kontrolümde V oluklar ve çizgiler görünmüyor. |
+
+Göğüs için iki ara deneme de elendi: kaynak göğsünü zar (membran) tabanı üzerinde "yama" olarak taşımak önce kutu biçimli dikiş, sonra "göğse yapıştırılmış top" görüntüsü verdi. Çalışan yöntem, göğsü ikincil formlarla aynı mekanizmayla, yalnızca bir ölçek büyüğünde taşımak oldu: düzgün bir göğüs duvarı üzerinde "göğüs ölçeğinde ayrıntı".
 
 ![Gövde konturu](media/outline_front_torso.png)
 
 ![Gövde dış hattı ve yan profil](media/torso_contour_overlay.png)
 
-| Ölçüm | B127 | AV5_D | AV6_M2 | AV7_B5 | AV7_D2 |
+| Ölçüm | B127 | AV5_D | AV6_M2 | AV7_D2 | AV7_D4 |
 |---|---|---|---|---|---|
-| Koltuk altında gövde genişliği (cm) | 26,7 | 24,8 | 30,0 | 25,4 | 25,7 |
-| Bel genişliği (cm) | 23,7 | 22,3 | 22,9 | 23,5 | 22,7 |
-| En dar bel seviyesi (cm) | 113,0 | 114,5 | 112,0 | 113,5 | 118,0 |
-| Kalça genişliği (cm) | 36,5 | 36,4 | 34,5 | 36,6 | 36,5 |
-| Koltuk altı / bel oranı | 1,13 | 1,11 | 1,31 | 1,08 | 1,13 |
-| Kasık yüksekliği (cm; boy 174,3) | 86,5 | 85,0 | 81,5 | 86,0 | 86,5 |
-| Göğüs ucu yüksekliği (cm) | 128,8 | 129,4 | 125,2 | 128,8 | 128,2 |
-| Göğüs çıkıntısı (cm) | 2,20 | 4,50 | 2,60 | 2,40 | 2,00 |
-| Arkadan görünen yan göğüs taşması (cm) | 0,04 | -0,04 | -0,16 | 0,48 | 0,47 |
-| Kalçanın bel çukuruna göre çıkıntısı (cm) | 6,10 | 6,50 | 9,00 | 6,40 | 6,50 |
-| Bel seviyesinde karın ön hattı (cm) | 13,0 | 11,7 | 14,9 | 13,4 | 13,6 |
-| Göbek deliği derinliği (cm) | 0,48 | 0,61 | 0,23 | 0,58 | 0,39 |
+| Koltuk altında gövde genişliği (cm) | 26,7 | 24,8 | 30,0 | 25,7 | 25,7 |
+| Bel genişliği (cm) | 23,7 | 22,3 | 22,9 | 22,7 | 22,7 |
+| En dar bel seviyesi (cm) | 113,0 | 114,5 | 112,0 | 118,0 | 117,0 |
+| Kalça genişliği (cm) | 36,5 | 36,4 | 34,5 | 36,5 | 36,5 |
+| Koltuk altı / bel oranı | 1,13 | 1,11 | 1,31 | 1,13 | 1,13 |
+| Kasık yüksekliği (cm; boy 174,3) | 86,5 | 85,0 | 81,5 | 86,5 | 86,5 |
+| Göğüs ucu yüksekliği (cm) | 128,8 | 129,4 | 125,2 | 128,2 | 128,8 |
+| Göğüs ucunun orta hatta uzaklığı (cm) | 6,30 | 6,90 | 7,60 | 6,30 | 5,70 |
+| Göğüs çıkıntısı (cm) | 2,20 | 4,50 | 2,60 | 2,00 | 3,10 |
+| Arkadan görünen yan göğüs taşması (cm) | 0,04 | -0,04 | -0,16 | 0,47 | 0,58 |
+| Kalçanın bel çukuruna göre çıkıntısı (cm) | 6,10 | 6,50 | 9,00 | 6,50 | 6,50 |
+| Göbek deliği derinliği (cm) | 0,48 | 0,61 | 0,23 | 0,39 | 0,39 |
 
 ![Ölçümler](media/key_metrics.png)
 
-### Senin eleştiri listelerinin AV7_D2'deki durumu (bağımsız inceleme)
+### AV7 görüntülerine verdiğin üç eleştiri ve AV7_D4
+| Eleştirin | Yapılan | Durum |
+|---|---|---|
+| Kalça üstünden bel yanına geçiş sert | 99–119 cm bandında büyük form her yönden yumuşatıldı, kaynak heykelin iliak hattı ayrıntısı azaltıldı, dış hat yuvarlatıldı | Bağımsız inceleme (D3): iyileşti, çözüme yakın |
+| Göğüslerin önden ve yandan formu bozuk, birbirinden ayrık | Kaynak heykelin göğsü çarpıtılmadan taşındı; uçlar orta hatta 6,3 → 5,7 cm; dekolte kırışıkları temizlendi | Yandan: iyi. Önden: D3'te kusurluydu, D4'te düzeltildi ama incelenmedi |
+| Sarkık ve sönük, uç çıkıntısı yok | Çıkıntı 2,2 → 3,1 cm; uç çıkıntısı yaklaşık 0,55 cm; uç, cilt dokusundaki areola noktasının (gövde köşeleri 22869 / 26672) tam üstünde | Bağımsız inceleme (D3): şekil olarak çözüldü |
+
+### Önceki eleştiri listelerinin durumu (bağımsız inceleme)
 - **AV6 listesi:** omuz yuvarlaklığı, boyun–omuz eğimi, sırt genişliği, V sırt, kalça dengesi, bacak uzunluğu, göbek deliği: **giderildi** (B127 çerçevesine dönüldüğü için). Koltuk altı kaynaşması, bel ilişkisi, uzamış gövde/pelvis, manken yumuşaklığı: **iyileşti**.
 - **B127 listesi:** karın çıkıntısı **giderildi**; önden kolların yanında görünen sırt, dış kontur, bel–kalça geçişi **iyileşti**; omuz formu, kollar, düz ve uzun üst sırt **değişmedi**.
-- Göğüs ucu–doku uyumu: geometri tarafında tepe noktası areola köşesine oturtuldu; **gerçek cilt materyaliyle Unreal'da henüz doğrulanmadı**. Kaydırma 11 cm yarıçapta kenar uzunluklarını 0,47–1,85 kat değiştiriyor; dokuda gerilme olup olmadığına bakılmalı.
 
-### AV7_D2'de bilinen kusurlar
-- Göğüs altı kıvrımında küçük kırışıklıklar; arkadan bakınca yan göğüs dokusu hafif taşıyor (0,5 cm).
+### AV7_D4'te bilinen kusurlar ve doğrulanmayanlar
+- Göğüs bölgesinde köşe noktaları göğüs duvarı boyunca kaydırıldı; B127'ye göre kenar uzunluğu oranı 0,44–2,02. **Cilt dokusunda gerilme olabilir; gerçek materyalle Unreal'da henüz bakılmadı.**
+- Arkadan bakınca yan göğüs dokusu sırt hattının 0,6 cm dışına taşıyor.
 - Kürek kemikleri okunmuyor, üst sırt düz ve uzun; köprücük kemikleri ve deltoid ayrımı zayıf; kollar B127 ile aynı.
 - Boyun tabanı halkası ve omuz–göğüs gölge dikişleri ortak tabandan (B127) geliyor.
-- Yandan görünüm B127 ile pratikte aynı.
+- Yandan görünümde gövde B127 ile pratikte aynı (göğüs dışında).
+- Kasıkta 4 küçük üçgen B127 normaline göre ters; onarılamadı.
 
 **Bağımsız incelemenin yöntem hükmü:** Dış hat şekillendirme ve ayrıntı aktarma kemik işaretleri ve kas yapısı üretmiyor. Kürek kemikleri, üst sırt, köprücük, deltoid ve kol formu için bir insan heykeltıraş ya da elle oturtulmuş, heykel kalitesinde bir anatomik kaynak gerekiyor. Bu yöntemle daha fazla tur atmak bu bölgeleri çözmeyecek.
 
-## 5. Referans analizi (görü araçları)
+## 5. Referans analizi (görü araçları, gerçek kullanım)
 
-Kurulum ve analiz bu rapor yazılırken sürüyordu; sonuçlar ikinci sürümde. Şimdiden kesin olanlar:
-- Kıyafet altındaki genişlikler üst sınırdır; uzunluk oranları (iskelet noktaları) güvenilirdir.
-- Referans sayfası yapay zekâ üretimi olduğu için görünümler birbiriyle tam tutarlı değildir; her görünüm ayrı ölçülmeli, tek bir 3B şekle birleştirilmemeli.
-- Tek görüntüden gövde şekli çıkaran açık modeller ortalama gövdeye çeker; oran kestirimi için orta, anatomi için zayıf kanıttır.
+Aynı araçlar hem onaylı referans figürlerinde hem aday görüntülerinde çalıştırıldı; karşılaştırma dedektörden dedektöre yapıldı. Uzunluk oranlarında dedektör gürültüsü %2–4; daha küçük farklar anlamlı değil. Referans görselleri bu depoya konmadı.
+
+| Ölçü (iskelet noktalarından, boya oranla) | Referans | B127 | AV6 | AV7 (ilk aday) |
+|---|---|---|---|---|
+| Bacak (kalça–ayak bileği) | 0,463 | 0,463 | 0,457 | 0,464 |
+| Gövde (omuz–kalça) | 0,275 ± 0,01 | 0,287 | 0,285 | 0,278 |
+| Gövde / bacak | 0,593 | 0,620 | 0,624 | 0,599 |
+| Omuz / kalça nokta genişliği (ön) | 1,57 | 1,61 | 1,76 | 1,57 |
+
+- **"AV6'da gövde uzun, bacak kısa" algın ölçümle örtüşüyor:** AV6'da gövde/bacak referanstan %5 fazla; omuz/kalça oranı %10–12 fazla (geniş omuz, dar kalça).
+- Referansın bacak oranı B127 ile aynı; yani B127'nin çerçevesini korumak doğruydu. B127'nin gövdesi referanstan yaklaşık %4 uzun okunuyor; bu, gürültü sınırında.
+- Referans sayfasının dört görünümü birbiriyle tutarlı değil: omuz yüksekliği, bacak oranı ve kalça yüksekliği uyuşuyor; gövde uzunluğu (%7,7), omuz/kalça oranı (%8,9) ve baş sayısı (%16,5) uyuşmuyor. Bu ölçüler nokta değil aralık olarak kullanılmalı.
+- Adayların kolları referansa göre yaklaşık %12 kısa okunuyor (ön kol %20). Bunun bir kısmı kil görüntüde el bileği noktasının yanlış yerleşmesi olabilir; 3B'de doğrulanmadı.
+- Sınırlar: SAM 2.1 arka plana taşıyor ve yüz/boyunda delik bırakıyor (iskelet noktası zarfıyla düzeltildi); kıyafetli yan görünümde derinlik ve normal haritaları kumaşı gösteriyor, bel çukuru gibi anatomiyi vermiyor.
 
 ## 6. Unreal aktarımı ve tam karakter görüntüleri
 
@@ -138,7 +160,7 @@ AV7 adaylarında iskelet ve eklemler B127 ile aynı kaldığı için rig, ağır
 3. Göğüs ucu–doku uyumunun gerçek materyalle doğrulanması; göğüs altı kıvrımındaki kırışıklıklar.
 4. Baş–boyun–omuz bütünleşmesi: yaka başın mesh'ine ait; bu çalışmada dokunulmadı.
 5. Gerçek oyun kamerası, ev/orman görüntüleri; LOD, fizik, morph ve kıyafetlerin yeniden üretimi.
-6. Düzenlenebilir Blender master'ı hazır (`Saved/AnatomyV7/master/AV7_master.blend`, yalnızca yerelde): B127 = Basis, büyük form ve son hâl ayrı shape key; ama içinde elle yapılmış bir heykel çalışması yok.
+6. Düzenlenebilir Blender master'ı hazır (`Saved/AnatomyV7/master/AV7_master.blend`, yalnızca yerelde): B127 = Basis, AV7_D4'ün büyük formu ve son hâli ayrı shape key; ama içinde elle yapılmış bir heykel çalışması yok.
 
 ## 9. Senden gerekenler
 | İhtiyaç | Ne yapman gerekiyor |

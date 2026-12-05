@@ -1,6 +1,6 @@
 {
  "config": {
-  "name": "AV7_D2",
+  "name": "AV7_D4",
   "out": "Saved/AnatomyV7/cand",
   "source_posed": "Saved/AnatomyV6/m2/fitA/wrap/m2a_posed.f32",
   "sigma_cm": 1.4,
@@ -10,12 +10,16 @@
   "width_table": {
    "88": 18.25,
    "92": 17.4,
-   "96": 16.2,
-   "100": 15.05,
-   "104": 14.0,
-   "108": 12.85,
-   "112": 12.0,
-   "116": 11.5,
+   "96": 16.25,
+   "100": 15.2,
+   "102": 14.8,
+   "104": 14.35,
+   "106": 13.85,
+   "108": 13.3,
+   "110": 12.75,
+   "112": 12.2,
+   "114": 11.75,
+   "116": 11.45,
    "118": 11.35,
    "120": 11.4,
    "124": 11.75,
@@ -36,13 +40,32 @@
    "navel_b127": 1.4
   },
   "breast": {
-   "fold_soften_iters": 22,
-   "slide_radius_cm": [
-    2.0,
-    11.0
+   "apex": [
+    6.35,
+    null,
+    129.6
    ],
-   "dome": [],
-   "apex_tol_cm": 0.3
+   "wrinkle_taubin": 8,
+   "sigma_cm": 4.5,
+   "region_r": [
+    10.0,
+    13.0
+   ],
+   "slide_radius_cm": 10.0,
+   "projection_gain": 1.12,
+   "lateral_reduce": 0.18,
+   "nipple_cm": 0.5,
+   "areola_puff_cm": 0.05
+  },
+  "flank": {
+   "sigma_cm": 3.0,
+   "z": [
+    99.0,
+    104.0,
+    115.0,
+    119.0
+   ],
+   "detail_gain": 0.45
   },
   "symmetrize": true
  },
@@ -50,30 +73,39 @@
  "zero_anchor_verts": 23617,
  "exact_b127_verts": 20652,
  "delta_cm": {
-  "mean_trusted": 1.7900490947895045,
-  "max": 4.355385548109963
+  "mean_trusted": 1.781118145316612,
+  "max": 4.233938673573775
  },
  "move_vs_b127_cm": {
-  "mean": 0.33116502979225576,
-  "p95": 2.099901928987033,
-  "max": 4.558092203694487
+  "mean": 0.32264063829042855,
+  "p95": 2.038632101606302,
+  "max": 4.760120061283291
  },
  "breast": {
-  "mound_lateral_restore_cm": 0.16,
-  "apex_to_areola_before_cm": 3.83,
-  "apex_to_areola_after_slide_cm": 0.0,
+  "region_verts": 540,
+  "base_slide_cm": [
+   -1.69,
+   1.16,
+   1.88
+  ],
+  "areola_to_source_nipple_before_slide_cm": 0.97,
+  "after_cm": 0.0,
+  "nipple_height_before_cm": 0.44,
+  "nipple_height_final_cm": 0.55,
   "areola_xyz": [
-   6.25,
-   14.22,
-   128.19
+   5.74,
+   15.05,
+   128.85
   ],
-  "local_protrusion_at_areola_cm": 0.14,
-  "fold_verts": 39,
-  "slide_edge_ratio_p1_p99": [
-   0.47,
-   1.85
+  "most_forward_point": [
+   5.74,
+   15.05,
+   128.85
   ],
-  "surface_change_from_slide_max_cm": 0.0
+  "edge_ratio_vs_b127_p1_p99": [
+   0.44,
+   2.02
+  ]
  },
  "flipped_tris": 4,
  "flipped_centroids": [
@@ -101,19 +133,19 @@
  "flipped_area_b127_vs_new": [
   [
    0.07619358105784185,
-   0.09566826283182464
+   0.09582570705192059
   ],
   [
    0.07583499316090124,
-   0.10144607004420433
+   0.10162253901629135
   ],
   [
    0.07770083242031013,
-   0.0956682628318247
+   0.09582570705192048
   ],
   [
    0.07754697210541243,
-   0.10144607004420439
+   0.10162253901629137
   ]
  ],
  "levels": {
