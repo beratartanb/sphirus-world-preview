@@ -52,6 +52,16 @@ Teknik okuma temizdi, görsel sonuç başarısızdı: ince boyun üstünde geni�
 
 Motor denetimi (yeni iskelet): referans ve poz farkı en çok 3,1e-6 cm (`data/engine_check_av10g.json`).
 
+### Bilek yüzeyi (AV10h)
+
+Sahibin notu: başparmak hizasındaki çıkıntı fazla sert içeri giriyor, serçe parmak tarafındaki bilek kemiği fazla dışarıda. Bilek bandının yüzeyi (eklemin 9 cm üstünden 4,5 cm altına) dinlenme uzayında biçim ölçeğinde yumuşatıldı; çevre ölçüsü korunacak biçimde yer değiştirme yüzey normali boyunca geri eklendi (ağırlık 0,8). Kol başına yaklaşık 1.400 köşe değişti, en büyük hareket 0,77 cm (içe 0,38, dışa 0,29); elin geri kalanı, ön kolun üstü ve gövde aynı (0,0000 cm), ters dönen üçgen yok. İskelet değişmedi.
+
+![AV10g ve AV10h bilek](media/av10h_wrist_relief.jpg)
+
+Sütunlar: AV10g | AV10h, sağ el ve sol el. Satırlar: başparmak tarafı, serçe parmak tarafı, el sırtı, avuç içi, sonra aynı iki yan görünüm sıyırma ışıkla. Karelerde görülen: başparmak kökünün üstündeki girinti ve kanca biçimli basamak (en belirgin sol elde) sığlaştı; serçe parmak tarafındaki yumru alçaldı. Sütunlar arasında el pozu çok az farklı (her aday kendi rahat pozuyla çözüldü). Motor denetimi: en çok 2e-5 cm (motorun kemik dönüşümleri + mesh ağırlıkları; motorun kendi köşe çıktısı değil). Sahibin görsel kararı bekleniyor.
+
+Denenip elenenler: Taubin yumuşatma (en çok 0,2 cm, görünmüyor); tam ağırlık ve 120 yineleme (bilek biçimi siliniyor, yumuşatmanın başladığı yerde sırt kalıyor; rampa 9 cm'e uzatıldı).
+
 ### Oyun kıyafeti
 
 ![AV10g oyun kıyafeti](media/av10g_game_outfit.jpg)

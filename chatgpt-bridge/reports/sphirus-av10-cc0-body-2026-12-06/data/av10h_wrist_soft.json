@@ -1,0 +1,28 @@
+{
+ "candidate": "AV10h",
+ "wrist_soft": {
+  "weight": 0.8,
+  "iters": 60,
+  "verts": 2646,
+  "max_move_cm": 0.7690253293008762,
+  "mean_move_cm": 0.23739271418404767,
+  "largest_inward_cm": -0.3829013908638556,
+  "largest_outward_cm": 0.29311127577747575
+ },
+ "flipped_tris_rest": 0,
+ "changed_vs_AV10g": {
+  "verts_per_arm": [
+   1242,
+   1249
+  ],
+  "max_cm": 0.769,
+  "hand_beyond_4p5cm_cm": 0.0,
+  "forearm_above_9cm_cm": 0.0,
+  "rest_of_body_cm": 0.0
+ },
+ "lab_checks": {
+  "seam_ring_max_cm": 0.0,
+  "engine_bones_x_weights_vs_expected_max_cm": 2e-05,
+  "note": "engine bone transforms applied to the mesh skin weights, not the engine vertex output"
+ }
+}
