@@ -1,0 +1,124 @@
+{
+ "config": {
+  "name": "AV7_D2",
+  "out": "Saved/AnatomyV7/cand",
+  "source_posed": "Saved/AnatomyV6/m2/fitA/wrap/m2a_posed.f32",
+  "sigma_cm": 1.4,
+  "source_denoise_taubin": 2,
+  "ring_repair_cm": 4.5,
+  "crotch_z": 85.8,
+  "width_table": {
+   "88": 18.25,
+   "92": 17.4,
+   "96": 16.2,
+   "100": 15.05,
+   "104": 14.0,
+   "108": 12.85,
+   "112": 12.0,
+   "116": 11.5,
+   "118": 11.35,
+   "120": 11.4,
+   "124": 11.75,
+   "128": 12.35,
+   "131": 12.8
+  },
+  "lumbar_blend": 0.4,
+  "abdomen_blend": 0.6,
+  "glute_blend": 0.2,
+  "upper_back_blend": 0.2,
+  "tps_smoothing": 0.3,
+  "trust_top_z": 129.5,
+  "gain": {
+   "source": 1.0,
+   "abdomen": 0.65,
+   "back": 0.8,
+   "upper_back": 0.6,
+   "navel_b127": 1.4
+  },
+  "breast": {
+   "fold_soften_iters": 22,
+   "slide_radius_cm": [
+    2.0,
+    11.0
+   ],
+   "dome": [],
+   "apex_tol_cm": 0.3
+  },
+  "symmetrize": true
+ },
+ "trusted_verts": 2953,
+ "zero_anchor_verts": 23617,
+ "exact_b127_verts": 20652,
+ "delta_cm": {
+  "mean_trusted": 1.7900490947895045,
+  "max": 4.355385548109963
+ },
+ "move_vs_b127_cm": {
+  "mean": 0.33116502979225576,
+  "p95": 2.099901928987033,
+  "max": 4.558092203694487
+ },
+ "breast": {
+  "mound_lateral_restore_cm": 0.16,
+  "apex_to_areola_before_cm": 3.83,
+  "apex_to_areola_after_slide_cm": 0.0,
+  "areola_xyz": [
+   6.25,
+   14.22,
+   128.19
+  ],
+  "local_protrusion_at_areola_cm": 0.14,
+  "fold_verts": 39,
+  "slide_edge_ratio_p1_p99": [
+   0.47,
+   1.85
+  ],
+  "surface_change_from_slide_max_cm": 0.0
+ },
+ "flipped_tris": 4,
+ "flipped_centroids": [
+  [
+   1.7,
+   5.3,
+   86.0
+  ],
+  [
+   1.7,
+   5.7,
+   86.2
+  ],
+  [
+   -1.7,
+   5.3,
+   86.0
+  ],
+  [
+   -1.7,
+   5.7,
+   86.2
+  ]
+ ],
+ "flipped_area_b127_vs_new": [
+  [
+   0.07619358105784185,
+   0.09566826283182464
+  ],
+  [
+   0.07583499316090124,
+   0.10144607004420433
+  ],
+  [
+   0.07770083242031013,
+   0.0956682628318247
+  ],
+  [
+   0.07754697210541243,
+   0.10144607004420439
+  ]
+ ],
+ "levels": {
+  "waist_b127_low": 113.64295705040765,
+  "hip_b127_low": 87.14295705040765,
+  "crotch_target": 85.8
+ }
+}
