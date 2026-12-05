@@ -1,6 +1,6 @@
 {
  "config": {
-  "name": "AV7_D4",
+  "name": "AV7_D6",
   "out": "Saved/AnatomyV7/cand",
   "source_posed": "Saved/AnatomyV6/m2/fitA/wrap/m2a_posed.f32",
   "sigma_cm": 1.4,
@@ -40,22 +40,29 @@
    "navel_b127": 1.4
   },
   "breast": {
-   "apex": [
-    6.35,
-    null,
-    129.6
+   "fold_soften_iters": 22,
+   "grab": [
+    0.45,
+    0.95
    ],
-   "wrinkle_taubin": 8,
-   "sigma_cm": 4.5,
-   "region_r": [
-    10.0,
-    13.0
+   "grab_r": [
+    2.5,
+    9.0
    ],
-   "slide_radius_cm": 10.0,
-   "projection_gain": 1.12,
-   "lateral_reduce": 0.18,
+   "slide_r": [
+    2.0,
+    13.5
+   ],
+   "inflate_cm": 0.85,
+   "inflate_r": [
+    1.0,
+    7.5
+   ],
+   "upper_bias": 0.4,
+   "lateral_tuck_cm": 0.5,
    "nipple_cm": 0.5,
-   "areola_puff_cm": 0.05
+   "areola_puff_cm": 0.06,
+   "wrinkle_taubin": 0
   },
   "flank": {
    "sigma_cm": 3.0,
@@ -77,35 +84,36 @@
   "max": 4.233938673573775
  },
  "move_vs_b127_cm": {
-  "mean": 0.32264063829042855,
-  "p95": 2.038632101606302,
-  "max": 4.760120061283291
+  "mean": 0.33211872827813044,
+  "p95": 2.1214134022960236,
+  "max": 5.091564067528355
  },
  "breast": {
-  "region_verts": 540,
-  "base_slide_cm": [
-   -1.69,
-   1.16,
-   1.88
+  "apex_b127_surface": [
+   6.1,
+   14.22,
+   128.19
   ],
-  "areola_to_source_nipple_before_slide_cm": 0.97,
+  "grab_cm": [
+   0.45,
+   0.95
+  ],
+  "inflate_cm": 0.85,
+  "areola_to_apex_before_slide_cm": 4.15,
   "after_cm": 0.0,
-  "nipple_height_before_cm": 0.44,
-  "nipple_height_final_cm": 0.55,
+  "surface_change_from_slide_max_cm": 0.0,
+  "nipple_height_before_cm": 0.14,
+  "nipple_height_final_cm": 0.48,
   "areola_xyz": [
-   5.74,
-   15.05,
-   128.85
-  ],
-  "most_forward_point": [
-   5.74,
-   15.05,
-   128.85
+   6.54,
+   15.49,
+   129.24
   ],
   "edge_ratio_vs_b127_p1_p99": [
-   0.44,
-   2.02
-  ]
+   0.38,
+   2.16
+  ],
+  "fold_verts": 40
  },
  "flipped_tris": 4,
  "flipped_centroids": [
