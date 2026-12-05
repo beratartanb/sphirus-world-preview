@@ -1,5 +1,7 @@
 # SPHIRUS AV7 — AI Production Studio ve İnsan Anatomisi Yeniden Yapılandırma (2026-12-05)
 
+> **Güncel durum (2026-12-06):** AV7 çizgisi kapandı. Gövde artık CC0 heykeli, iskelet oranları da ondan; ayrıntılar `sphirus-av10-cc0-body-2026-12-06` raporunda.
+
 **Durum: KISMEN (sürüm 3).** Studio altyapısı kuruldu ve doğrudan gerçek karakter üzerinde kullanıldı. AV6'nın neden başarısız olduğu aşama aşama ölçülerek bulundu. AV7 için **yedi üretim geçişi ve dört bağımsız inceleme turu** yapıldı; son üç geçiş senin AV7 görüntülerine verdiğin eleştirilere cevap veriyor (sert bel yanı geçişi; bozuk, ayrık, sarkık, sönük, uçsuz göğüs; ardından "göğüs üstünde garip yüzeyler, yandan ezik form"). Şu anki aday **AV7_D6**. Bağımsız incelemenin dürüst tanımı değişmedi: *"gövde dış hattı düzeltilmiş B127"*, artık yeniden biçimlendirilmiş göğüslerle. Yandan gövde, üst sırt, omuz, köprücük kemikleri ve kollar hâlâ B127. **AV7'nin görsel hedefi tam karşılanmadı; bu aday onaylanmış bir temel değildir.** AV7_D6 bağımsız incelemeden ve Unreal doğrulamasından henüz geçmedi (inceleme en son D3'ü, Unreal çekimleri D4'ü gördü).
 
 - Oyun projesine ve ana üretim karakterine **hiçbir şey yazılmadı**. Bütün adaylar laboratuvarda ve `Saved/` altında.
