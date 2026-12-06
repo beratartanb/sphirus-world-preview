@@ -1,0 +1,375 @@
+{
+ "clips": {
+  "climb": {
+   "frames": 13,
+   "skin_vs_gt_mean": 0.0324,
+   "ml_vs_gt_mean": 0.022,
+   "ratio": 0.678,
+   "ml_max_error": {
+    "cm": 1.28,
+    "frame": 27,
+    "rest_pos": [
+     17.6,
+     -2.4,
+     87.6
+    ],
+    "bone": "thigh_out_l",
+    "band": "thigh",
+    "skin_error_there": 1.33
+   },
+   "engine_vs_offline_skinning_max": 0.083,
+   "amplitude": {
+    "buttock": {
+     "gt_mean": 0.14,
+     "gt_p95": 0.531,
+     "ml_mean": 0.245,
+     "ml_p95": 0.678
+    },
+    "thigh_front": {
+     "gt_mean": 0.139,
+     "gt_p95": 0.475,
+     "ml_mean": 0.198,
+     "ml_p95": 0.509
+    },
+    "thigh_back": {
+     "gt_mean": 0.088,
+     "gt_p95": 0.336,
+     "ml_mean": 0.124,
+     "ml_p95": 0.343
+    },
+    "breast": {
+     "gt_mean": 0.124,
+     "gt_p95": 0.362,
+     "ml_mean": 0.131,
+     "ml_p95": 0.358
+    },
+    "abdomen": {
+     "gt_mean": 0.093,
+     "gt_p95": 0.327,
+     "ml_mean": 0.162,
+     "ml_p95": 0.336
+    },
+    "upper_arm": {
+     "gt_mean": 0.051,
+     "gt_p95": 0.166,
+     "ml_mean": 0.063,
+     "ml_p95": 0.181
+    },
+    "calf": {
+     "gt_mean": 0.036,
+     "gt_p95": 0.141,
+     "ml_mean": 0.044,
+     "ml_p95": 0.154
+    }
+   }
+  },
+  "crouch_enter": {
+   "frames": 9,
+   "skin_vs_gt_mean": 0.0691,
+   "ml_vs_gt_mean": 0.016,
+   "ratio": 0.231,
+   "ml_max_error": {
+    "cm": 1.78,
+    "frame": 27,
+    "rest_pos": [
+     18.0,
+     5.4,
+     81.7
+    ],
+    "bone": "thigh_fwd_lwr_l",
+    "band": "thigh",
+    "skin_error_there": 1.85
+   },
+   "engine_vs_offline_skinning_max": 0.009,
+   "amplitude": {
+    "buttock": {
+     "gt_mean": 0.488,
+     "gt_p95": 1.142,
+     "ml_mean": 0.457,
+     "ml_p95": 1.12
+    },
+    "thigh_front": {
+     "gt_mean": 0.505,
+     "gt_p95": 1.53,
+     "ml_mean": 0.479,
+     "ml_p95": 1.434
+    },
+    "thigh_back": {
+     "gt_mean": 0.243,
+     "gt_p95": 0.703,
+     "ml_mean": 0.21,
+     "ml_p95": 0.586
+    },
+    "breast": {
+     "gt_mean": 0.12,
+     "gt_p95": 0.277,
+     "ml_mean": 0.119,
+     "ml_p95": 0.27
+    },
+    "abdomen": {
+     "gt_mean": 0.375,
+     "gt_p95": 0.815,
+     "ml_mean": 0.279,
+     "ml_p95": 0.775
+    },
+    "upper_arm": {
+     "gt_mean": 0.044,
+     "gt_p95": 0.119,
+     "ml_mean": 0.044,
+     "ml_p95": 0.117
+    },
+    "calf": {
+     "gt_mean": 0.105,
+     "gt_p95": 0.37,
+     "ml_mean": 0.107,
+     "ml_p95": 0.365
+    }
+   }
+  },
+  "run": {
+   "frames": 12,
+   "skin_vs_gt_mean": 0.0662,
+   "ml_vs_gt_mean": 0.0257,
+   "ratio": 0.388,
+   "ml_max_error": {
+    "cm": 1.64,
+    "frame": 15,
+    "rest_pos": [
+     16.1,
+     1.4,
+     98.1
+    ],
+    "bone": "pelvis",
+    "band": "pelvis",
+    "skin_error_there": 1.8
+   },
+   "engine_vs_offline_skinning_max": 0.011,
+   "amplitude": {
+    "buttock": {
+     "gt_mean": 0.624,
+     "gt_p95": 1.337,
+     "ml_mean": 0.368,
+     "ml_p95": 0.842
+    },
+    "thigh_front": {
+     "gt_mean": 0.278,
+     "gt_p95": 0.766,
+     "ml_mean": 0.236,
+     "ml_p95": 0.669
+    },
+    "thigh_back": {
+     "gt_mean": 0.227,
+     "gt_p95": 0.724,
+     "ml_mean": 0.155,
+     "ml_p95": 0.413
+    },
+    "breast": {
+     "gt_mean": 0.155,
+     "gt_p95": 0.394,
+     "ml_mean": 0.151,
+     "ml_p95": 0.381
+    },
+    "abdomen": {
+     "gt_mean": 0.276,
+     "gt_p95": 0.718,
+     "ml_mean": 0.208,
+     "ml_p95": 0.533
+    },
+    "upper_arm": {
+     "gt_mean": 0.075,
+     "gt_p95": 0.209,
+     "ml_mean": 0.073,
+     "ml_p95": 0.2
+    },
+    "calf": {
+     "gt_mean": 0.052,
+     "gt_p95": 0.197,
+     "ml_mean": 0.053,
+     "ml_p95": 0.198
+    }
+   }
+  },
+  "turn90": {
+   "frames": 9,
+   "skin_vs_gt_mean": 0.0515,
+   "ml_vs_gt_mean": 0.0473,
+   "ratio": 0.918,
+   "ml_max_error": {
+    "cm": 1.43,
+    "frame": 18,
+    "rest_pos": [
+     18.2,
+     0.2,
+     87.3
+    ],
+    "bone": "thigh_out_l",
+    "band": "thigh",
+    "skin_error_there": 0.34
+   },
+   "engine_vs_offline_skinning_max": 0.018,
+   "amplitude": {
+    "buttock": {
+     "gt_mean": 0.227,
+     "gt_p95": 0.48,
+     "ml_mean": 0.414,
+     "ml_p95": 0.779
+    },
+    "thigh_front": {
+     "gt_mean": 0.18,
+     "gt_p95": 0.49,
+     "ml_mean": 0.194,
+     "ml_p95": 0.564
+    },
+    "thigh_back": {
+     "gt_mean": 0.147,
+     "gt_p95": 0.379,
+     "ml_mean": 0.196,
+     "ml_p95": 0.45
+    },
+    "breast": {
+     "gt_mean": 0.091,
+     "gt_p95": 0.233,
+     "ml_mean": 0.099,
+     "ml_p95": 0.224
+    },
+    "abdomen": {
+     "gt_mean": 0.341,
+     "gt_p95": 0.57,
+     "ml_mean": 0.22,
+     "ml_p95": 0.687
+    },
+    "upper_arm": {
+     "gt_mean": 0.071,
+     "gt_p95": 0.253,
+     "ml_mean": 0.059,
+     "ml_p95": 0.187
+    },
+    "calf": {
+     "gt_mean": 0.068,
+     "gt_p95": 0.218,
+     "ml_mean": 0.073,
+     "ml_p95": 0.225
+    }
+   }
+  },
+  "walk": {
+   "frames": 15,
+   "skin_vs_gt_mean": 0.0502,
+   "ml_vs_gt_mean": 0.0202,
+   "ratio": 0.402,
+   "ml_max_error": {
+    "cm": 1.3,
+    "frame": 59,
+    "rest_pos": [
+     2.1,
+     2.0,
+     79.7
+    ],
+    "bone": "pelvis",
+    "band": "pelvis",
+    "skin_error_there": 1.26
+   },
+   "engine_vs_offline_skinning_max": 0.01,
+   "amplitude": {
+    "buttock": {
+     "gt_mean": 0.343,
+     "gt_p95": 0.717,
+     "ml_mean": 0.272,
+     "ml_p95": 0.583
+    },
+    "thigh_front": {
+     "gt_mean": 0.212,
+     "gt_p95": 0.624,
+     "ml_mean": 0.189,
+     "ml_p95": 0.531
+    },
+    "thigh_back": {
+     "gt_mean": 0.172,
+     "gt_p95": 0.516,
+     "ml_mean": 0.135,
+     "ml_p95": 0.371
+    },
+    "breast": {
+     "gt_mean": 0.102,
+     "gt_p95": 0.226,
+     "ml_mean": 0.099,
+     "ml_p95": 0.223
+    },
+    "abdomen": {
+     "gt_mean": 0.337,
+     "gt_p95": 0.57,
+     "ml_mean": 0.325,
+     "ml_p95": 0.554
+    },
+    "upper_arm": {
+     "gt_mean": 0.053,
+     "gt_p95": 0.184,
+     "ml_mean": 0.051,
+     "ml_p95": 0.181
+    },
+    "calf": {
+     "gt_mean": 0.036,
+     "gt_p95": 0.126,
+     "ml_mean": 0.038,
+     "ml_p95": 0.129
+    }
+   }
+  }
+ },
+ "extrapolation": {
+  "AV11c": [
+   {
+    "frame": 4,
+    "ml_minus_skin_mean": 0.024,
+    "p99": 0.25,
+    "max": 0.55,
+    "max_at": [
+     13.8,
+     1.0,
+     105.3
+    ],
+    "bone": "spine_01",
+    "over_3cm": 0
+   },
+   {
+    "frame": 8,
+    "ml_minus_skin_mean": 0.03,
+    "p99": 0.309,
+    "max": 1.16,
+    "max_at": [
+     20.3,
+     -4.7,
+     140.8
+    ],
+    "bone": "upperarm_out_l",
+    "over_3cm": 0
+   },
+   {
+    "frame": 36,
+    "ml_minus_skin_mean": 0.07,
+    "p99": 1.088,
+    "max": 2.58,
+    "max_at": [
+     -14.7,
+     8.8,
+     77.9
+    ],
+    "bone": "thigh_fwd_lwr_r",
+    "over_3cm": 0
+   },
+   {
+    "frame": 38,
+    "ml_minus_skin_mean": 0.025,
+    "p99": 0.247,
+    "max": 0.6,
+    "max_at": [
+     13.8,
+     1.0,
+     105.3
+    ],
+    "bone": "spine_01",
+    "over_3cm": 0
+   }
+  ]
+ }
+}

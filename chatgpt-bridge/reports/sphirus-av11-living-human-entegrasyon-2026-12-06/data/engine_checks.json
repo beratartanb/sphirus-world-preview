@@ -1,0 +1,322 @@
+{
+ "check1_body": {
+  "bones_compared": 342,
+  "max_cm": 9.279149156808909e-06,
+  "worst": "thumb_02_side_inn_l",
+  "n_gt_0.05": 0,
+  "mean_cm": 5.113568488752952e-06,
+  "max_rot_deg": 0.04401229338127207,
+  "worst10": [
+   [
+    "thumb_02_side_inn_l",
+    9.279149156808909e-06
+   ],
+   [
+    "index_03_in_l",
+    8.942452566085439e-06
+   ],
+   [
+    "ring_02_pip_r",
+    8.500690875390156e-06
+   ],
+   [
+    "middle_02_half_r",
+    8.438452593139186e-06
+   ],
+   [
+    "middle_02_r",
+    8.438452590803594e-06
+   ],
+   [
+    "index_02_in_r",
+    8.359281736193898e-06
+   ],
+   [
+    "pinky_02_bulge_r",
+    8.315521872082736e-06
+   ],
+   [
+    "ring_01_palm_l",
+    8.224695809858524e-06
+   ],
+   [
+    "thumb_02_mcp_r",
+    8.155166870056167e-06
+   ],
+   [
+    "ring_02_side_out_r",
+    8.021382193700897e-06
+   ]
+  ]
+ },
+ "check1_face": {
+  "face_bones_total": 875,
+  "face_bones_returned_zero": 287,
+  "neck_bones_listed": 38,
+  "neck_bones_evaluated(non-zero)": 38,
+  "neck_max_cm": 7.3484693040717366e-06,
+  "neck_worst": "FACIAL_L_12IPV_NeckA2",
+  "neck_n_gt_0.05": 0,
+  "zero_neck_bones": []
+ },
+ "check1_face_shared_body_bones": {
+  "n": 27,
+  "max_cm": 6.75614169867077e-06,
+  "worst": "neck_01"
+ },
+ "check1_face_all_evaluated_vs_built_ref": {
+  "n": 588,
+  "max_cm": 4.942290585115503,
+  "worst5": [
+   [
+    "spine_03",
+    4.942290585115503
+   ],
+   [
+    "spine_02",
+    4.179825120809034
+   ],
+   [
+    "pelvis",
+    2.8865023313075895
+   ],
+   [
+    "spine_01",
+    1.499709316807751
+   ],
+   [
+    "FACIAL_L_EyelidUpperA2",
+    0.06772068180992005
+   ]
+  ],
+  "n_gt_0.05": 26
+ },
+ "check2": {
+  "body": {
+   "ref_vs_f32_max_cm": 3.128284352656694e-05,
+   "ref_mean_cm": 5.351984295938117e-06,
+   "pose_vs_posed_max_cm": 0.33685835917349527,
+   "pose_mean_cm": 0.008435446200427393,
+   "pose_n_gt_0.01": 6025,
+   "pose_n_total": 32334,
+   "worst_vertices_xyz_cm": [
+    [
+     23.74,
+     -3.48,
+     129.98,
+     0.337
+    ],
+    [
+     23.59,
+     -4.17,
+     130.08,
+     0.332
+    ],
+    [
+     23.4,
+     -3.41,
+     131.07,
+     0.331
+    ],
+    [
+     23.8,
+     -2.78,
+     129.78,
+     0.328
+    ],
+    [
+     -23.73,
+     -3.59,
+     129.8,
+     0.326
+    ]
+   ],
+   "worst_vertices_dominant_bone": [
+    "upperarm_twistCor_01_l",
+    "upperarm_twistCor_01_l",
+    "upperarm_twistCor_01_l",
+    "upperarm_twistCor_01_l",
+    "upperarm_twistCor_01_r"
+   ],
+   "dominant_bone_of_vertices_gt_0.01": {
+    "pelvis": 495,
+    "upperarm_twistCor_01_l": 390,
+    "upperarm_twistCor_01_r": 384,
+    "spine_04": 343,
+    "lowerarm_twist_01_r": 258,
+    "lowerarm_twist_01_l": 250,
+    "hand_r": 205,
+    "hand_l": 187
+   }
+  },
+  "face": {
+   "ref_vs_f32_max_cm": 0.09387095187098973,
+   "ref_mean_cm": 0.005990454466283449,
+   "pose_vs_posed_max_cm": 0.2089247190053598,
+   "pose_mean_cm": 0.007298513104221711,
+   "pose_n_gt_0.01": 3003,
+   "pose_n_total": 19285,
+   "worst_vertices_xyz_cm": [
+    [
+     14.46,
+     -3.36,
+     144.27,
+     0.209
+    ],
+    [
+     13.88,
+     -4.03,
+     144.27,
+     0.207
+    ],
+    [
+     14.91,
+     -2.69,
+     144.33,
+     0.202
+    ],
+    [
+     -14.45,
+     -3.41,
+     144.32,
+     0.2
+    ],
+    [
+     13.18,
+     -4.68,
+     144.28,
+     0.199
+    ]
+   ]
+  }
+ },
+ "check3_ring": {
+  "0": {
+   "ring_verts_body": 92,
+   "max_dist_to_nearest_head_vertex_cm": 0.0
+  },
+  "1": {
+   "ring_verts_body": 46,
+   "head_ring_verts": 46,
+   "max_dist_to_head_boundary_edges_cm": 9.058569699459855e-05,
+   "max_dist_to_nearest_head_ring_vertex_cm": 0.00010032416624053131
+  },
+  "2": {
+   "ring_verts_body": 22,
+   "head_ring_verts": 22,
+   "max_dist_to_head_boundary_edges_cm": 0.029028041690097005,
+   "max_dist_to_nearest_head_ring_vertex_cm": 0.03171637264875022
+  },
+  "3": {
+   "ring_verts_body": 16,
+   "head_ring_verts": 16,
+   "max_dist_to_head_boundary_edges_cm": 0.0043764011207968415,
+   "max_dist_to_nearest_head_ring_vertex_cm": 0.009318913500174582
+  }
+ },
+ "check4_head_only_vertices": 92,
+ "check4": {
+  "ft_jaw": {
+   "rot_equal_max_deg_all_bones": 3.818191820832845e-06,
+   "rot_worst": "FACIAL_L_ForeheadInA2",
+   "rot_max_deg_FACIAL_non_neck": 3.818191820832845e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767618624303,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_blink": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_Nostril",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_smile": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_ForeheadOutA1",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_brow": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_12IPV_Nostril7",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_pucker": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_ForeheadOutA1",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_lookleft": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_Nostril",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_lookup": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_EyelidLowerA2",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_combined": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_R_EyesackUpper2",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781769271334833,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  },
+  "ft_neutral": {
+   "rot_equal_max_deg_all_bones": 3.4150945850063755e-06,
+   "rot_worst": "FACIAL_L_ForeheadOutA1",
+   "rot_max_deg_FACIAL_non_neck": 3.4150945850063755e-06,
+   "local_trans_max_cm_non_neck_FACIAL": 1.0781767403322813,
+   "head_only_posed_max_cm": 0.0,
+   "head_only_posed_mean_cm": 0.0,
+   "all_verts_posed_max_cm": 0.24871560656551042,
+   "non_head_only_max_cm": 0.24871560656551042
+  }
+ },
+ "check5_stature_relaxed_scale1": {
+  "AV11c": {
+   "scalp_top_z": 174.00042724609375,
+   "lowest_sole_z": -0.4270343482494354,
+   "sole_to_scalp": 174.42746159434319
+  },
+  "AV11": {
+   "scalp_top_z": 174.00042724609375,
+   "lowest_sole_z": -0.3965860903263092,
+   "sole_to_scalp": 174.39701333642006
+  }
+ }
+}

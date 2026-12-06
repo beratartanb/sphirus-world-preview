@@ -1,0 +1,642 @@
+{
+ "K": 1.0610661885770738,
+ "bodies": {
+  "pelvis": {
+   "verts": 1750,
+   "affine_residual_cm_mean": 0.5871838124690518,
+   "affine_residual_cm_p95": 1.1429755313342154,
+   "stretch_singular": [
+    1.0598039513634847,
+    0.9905779710835514,
+    0.8827684295384436
+   ],
+   "shapes": [
+    {
+     "capsule": "r 11.89 -> 11.50, len 12.95 -> 13.42"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": 1.5868111487708934,
+    "p95": 4.682648025146612,
+    "max": 5.607020375918916,
+    "min": -2.1447158558622963
+   },
+   "mass_kg": 8.01
+  },
+  "spine_02": {
+   "verts": 1473,
+   "affine_residual_cm_mean": 0.6752235895709661,
+   "affine_residual_cm_p95": 1.234334725917166,
+   "stretch_singular": [
+    0.9563588729270482,
+    0.9085791143725299,
+    0.8860431701163024
+   ],
+   "shapes": [
+    {
+     "capsule": "r 12.26 -> 11.00, len 6.40 -> 7.56"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": 1.757449758322645,
+    "p95": 5.02894374291873,
+    "max": 5.537787572295549,
+    "min": -1.945587396679441
+   },
+   "mass_kg": 9.41
+  },
+  "spine_04": {
+   "verts": 1876,
+   "affine_residual_cm_mean": 1.0259480460998969,
+   "affine_residual_cm_p95": 2.2535130269164467,
+   "stretch_singular": [
+    1.0857959619237196,
+    0.9951855509714654,
+    0.9161482478021319
+   ],
+   "shapes": [
+    {
+     "capsule": "r 12.65 -> 12.61, len 4.25 -> 4.17"
+    },
+    {
+     "capsule": "r 11.69 -> 11.16, len 21.45 -> 26.35"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.6449800843891396,
+    "p95": 2.4901067171240703,
+    "max": 2.9374165364525506,
+    "min": -5.16801950911916
+   },
+   "mass_kg": 8.63
+  },
+  "upperarm_l": {
+   "verts": 1391,
+   "affine_residual_cm_mean": 1.1079771057712677,
+   "affine_residual_cm_p95": 2.878474425610662,
+   "stretch_singular": [
+    1.0041945688528962,
+    0.961511252101144,
+    0.8775753436062239
+   ],
+   "shapes": [
+    {
+     "capsule": "r 4.74 -> 4.56, len 24.63 -> 22.08"
+    },
+    {
+     "direct_fit": "capsule r 4.10 len 24.32 (radial spread p10 3.21 p90 5.97)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.04396977899189736,
+    "p95": 1.3761034920796964,
+    "max": 2.4912280640416036,
+    "min": -1.1835863182426265
+   },
+   "mass_kg": 1.64
+  },
+  "lowerarm_l": {
+   "verts": 1513,
+   "affine_residual_cm_mean": 0.26170679769077104,
+   "affine_residual_cm_p95": 0.5134130085900602,
+   "stretch_singular": [
+    1.0252772827482632,
+    0.9883700439428859,
+    0.9016699046474543
+   ],
+   "shapes": [
+    {
+     "capsule": "r 4.33 -> 4.26, len 21.83 -> 20.38"
+    },
+    {
+     "direct_fit": "capsule r 3.11 len 19.32 (radial spread p10 2.30 p90 4.08)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": 0.03407673982181536,
+    "p95": 1.070238591574027,
+    "max": 1.3989776353273506,
+    "min": -1.1643710675073207
+   },
+   "mass_kg": 0.89
+  },
+  "hand_l": {
+   "verts": 4905,
+   "affine_residual_cm_mean": 0.10261800198114585,
+   "affine_residual_cm_p95": 0.473615717044792,
+   "stretch_singular": [
+    1.0612598138872829,
+    1.0499515863868867,
+    1.0248734999874038
+   ],
+   "shapes": [
+    {
+     "box": "[15.89, 7.4, 9.03] -> [16.64, 7.66, 9.52]"
+    },
+    {
+     "direct_fit": "box [18.37, 9.32, 11.21]"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -1.7886003086044586,
+    "p95": -0.03627007389369848,
+    "max": 0.5026264196623913,
+    "min": -4.618165614280449
+   },
+   "mass_kg": 0.36
+  },
+  "hand_r": {
+   "verts": 4905,
+   "affine_residual_cm_mean": 0.10713135447119404,
+   "affine_residual_cm_p95": 0.47609201782221866,
+   "stretch_singular": [
+    1.061360756093775,
+    1.0493155194556787,
+    1.023685062964956
+   ],
+   "shapes": [
+    {
+     "box": "[15.89, 7.42, 8.69] -> [16.63, 7.68, 9.16]"
+    },
+    {
+     "direct_fit": "box [18.36, 9.3, 10.64]"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -1.7059911570271522,
+    "p95": -0.029218250797749413,
+    "max": 0.4428103976467943,
+    "min": -4.647894857865984
+   },
+   "mass_kg": 0.36
+  },
+  "thigh_l": {
+   "verts": 1669,
+   "affine_residual_cm_mean": 1.1616743369634728,
+   "affine_residual_cm_p95": 2.510960002405102,
+   "stretch_singular": [
+    0.9856968812700436,
+    0.8878757409015132,
+    0.823011587438572
+   ],
+   "shapes": [
+    {
+     "capsule": "r 10.00 -> 9.12, len 26.32 -> 21.87"
+    },
+    {
+     "direct_fit": "capsule r 8.14 len 31.18 (radial spread p10 6.12 p90 9.83)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.22675228062322583,
+    "p95": 1.6385344410382472,
+    "max": 5.069466266838644,
+    "min": -2.634075836858785
+   },
+   "mass_kg": 9.49
+  },
+  "calf_l": {
+   "verts": 1621,
+   "affine_residual_cm_mean": 0.4262487525608128,
+   "affine_residual_cm_p95": 0.7735849129807248,
+   "stretch_singular": [
+    1.0147128542527375,
+    0.936488709346225,
+    0.9020962280398398
+   ],
+   "shapes": [
+    {
+     "capsule": "r 8.19 -> 7.98, len 16.49 -> 13.73"
+    },
+    {
+     "capsule": "r 5.57 -> 5.43, len 15.15 -> 12.89"
+    },
+    {
+     "direct_fit": "capsule r 5.48 len 17.32 (radial spread p10 4.31 p90 7.09)"
+    },
+    {
+     "direct_fit": "capsule r 3.81 len 15.26 (radial spread p10 2.96 p90 5.14)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.03843555994641523,
+    "p95": 1.7488194836045736,
+    "max": 2.902542524442815,
+    "min": -2.009119583231962
+   },
+   "mass_kg": 3.09
+  },
+  "foot_l": {
+   "verts": 1167,
+   "affine_residual_cm_mean": 0.07956719983746396,
+   "affine_residual_cm_p95": 0.3087502776650849,
+   "stretch_singular": [
+    1.0372969843409257,
+    1.0137916068375372,
+    1.0087018315054892
+   ],
+   "shapes": [
+    {
+     "box": "[7.22, 19.07, 9.01] -> [7.47, 19.34, 9.11]"
+    },
+    {
+     "direct_fit": "box [10.05, 19.62, 8.86]"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.8535630306333726,
+    "p95": -0.014853660687034398,
+    "max": 0.257109282917936,
+    "min": -4.292586238751068
+   },
+   "mass_kg": 0.64
+  },
+  "clavicle_r": {
+   "verts": 268,
+   "affine_residual_cm_mean": 0.5561050765366969,
+   "affine_residual_cm_p95": 0.9706163249279419,
+   "stretch_singular": [
+    1.2859828528344601,
+    1.071734174809801,
+    0.9597432615725499
+   ],
+   "shapes": [
+    {
+     "capsule": "r 5.95 -> 6.11, len 5.95 -> 10.15"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "min": 0.0
+   },
+   "mass_kg": 0.64
+  },
+  "upperarm_r": {
+   "verts": 1391,
+   "affine_residual_cm_mean": 1.121745510016501,
+   "affine_residual_cm_p95": 2.8747502466803425,
+   "stretch_singular": [
+    1.0177007174465995,
+    0.958163919136812,
+    0.8881350969116882
+   ],
+   "shapes": [
+    {
+     "capsule": "r 4.74 -> 4.60, len 24.73 -> 22.22"
+    },
+    {
+     "direct_fit": "capsule r 4.14 len 24.45 (radial spread p10 3.27 p90 6.02)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.032008081051191795,
+    "p95": 1.4074512131222678,
+    "max": 2.5731369051772974,
+    "min": -1.1588770630795286
+   },
+   "mass_kg": 1.64
+  },
+  "lowerarm_r": {
+   "verts": 1513,
+   "affine_residual_cm_mean": 0.26314898327757813,
+   "affine_residual_cm_p95": 0.5160622252045827,
+   "stretch_singular": [
+    1.0206841775120667,
+    0.9874649117044628,
+    0.9097364273369346
+   ],
+   "shapes": [
+    {
+     "capsule": "r 4.32 -> 4.25, len 21.74 -> 20.15"
+    },
+    {
+     "direct_fit": "capsule r 3.12 len 19.19 (radial spread p10 2.29 p90 4.11)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": 0.034362446171341654,
+    "p95": 1.093540795593352,
+    "max": 1.4734322774364252,
+    "min": -1.1557707056371365
+   },
+   "mass_kg": 0.89
+  },
+  "neck_01": {
+   "skipped": "too few vertices (0): head / neck are on the face mesh",
+   "mass_kg": 0.64
+  },
+  "head": {
+   "skipped": "too few vertices (0): head / neck are on the face mesh",
+   "mass_kg": 3.65
+  },
+  "ball_l": {
+   "verts": 2005,
+   "affine_residual_cm_mean": 1.0324490227084474e-06,
+   "affine_residual_cm_p95": 2.0962200737144386e-06,
+   "stretch_singular": [
+    1.0085188782831838,
+    1.0085188281346316,
+    1.0085186636114605
+   ],
+   "shapes": [
+    {
+     "capsule": "r 2.95 -> 2.97, len 1.89 -> 1.91"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -1.163498914153949,
+    "p95": 0.4729455731814216,
+    "max": 1.4714143595275737,
+    "min": -2.9122769970495885
+   },
+   "mass_kg": 0.19
+  },
+  "thigh_r": {
+   "verts": 1669,
+   "affine_residual_cm_mean": 1.1504828130884475,
+   "affine_residual_cm_p95": 2.508384666299963,
+   "stretch_singular": [
+    0.9810262469413635,
+    0.8740680034960265,
+    0.8305714582209628
+   ],
+   "shapes": [
+    {
+     "capsule": "r 10.01 -> 9.10, len 26.32 -> 21.74"
+    },
+    {
+     "direct_fit": "capsule r 8.10 len 31.15 (radial spread p10 6.09 p90 9.81)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.19724296445766631,
+    "p95": 1.644471493418228,
+    "max": 4.773513443309389,
+    "min": -2.6043713495933734
+   },
+   "mass_kg": 9.49
+  },
+  "calf_r": {
+   "verts": 1621,
+   "affine_residual_cm_mean": 0.4365606105991334,
+   "affine_residual_cm_p95": 0.7981843394769672,
+   "stretch_singular": [
+    1.0150071249494237,
+    0.9365079406103837,
+    0.9037575987314768
+   ],
+   "shapes": [
+    {
+     "capsule": "r 8.19 -> 7.98, len 16.50 -> 13.78"
+    },
+    {
+     "capsule": "r 5.58 -> 5.44, len 15.17 -> 12.93"
+    },
+    {
+     "direct_fit": "capsule r 5.51 len 16.20 (radial spread p10 4.33 p90 7.10)"
+    },
+    {
+     "direct_fit": "capsule r 3.83 len 15.07 (radial spread p10 2.99 p90 5.11)"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.02075618672945101,
+    "p95": 1.774362223955368,
+    "max": 2.9370480050054253,
+    "min": -1.9488977027898327
+   },
+   "mass_kg": 3.09
+  },
+  "foot_r": {
+   "verts": 1167,
+   "affine_residual_cm_mean": 0.08601313384928091,
+   "affine_residual_cm_p95": 0.34672390137128845,
+   "stretch_singular": [
+    1.0365125033062463,
+    1.0140692439428494,
+    1.0088339767675758
+   ],
+   "shapes": [
+    {
+     "box": "[7.19, 19.13, 9.01] -> [7.43, 19.4, 9.11]"
+    },
+    {
+     "direct_fit": "box [9.97, 19.64, 8.85]"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -0.8540204100965636,
+    "p95": -0.010249270711297331,
+    "max": 0.24469737943122283,
+    "min": -4.316637437253672
+   },
+   "mass_kg": 0.64
+  },
+  "ball_r": {
+   "verts": 2005,
+   "affine_residual_cm_mean": 8.79188529191113e-07,
+   "affine_residual_cm_p95": 1.8023338843324617e-06,
+   "stretch_singular": [
+    1.0085188541206875,
+    1.0085188287885405,
+    1.0085186881087986
+   ],
+   "shapes": [
+    {
+     "capsule": "r 2.95 -> 2.97, len 1.87 -> 1.89"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": -1.154407764405781,
+    "p95": 0.47335582061389864,
+    "max": 1.420242069053117,
+    "min": -2.8925432654984906
+   },
+   "mass_kg": 0.19
+  },
+  "clavicle_l": {
+   "verts": 268,
+   "affine_residual_cm_mean": 0.5522745787210832,
+   "affine_residual_cm_p95": 0.9370178237712192,
+   "stretch_singular": [
+    1.299686234572059,
+    1.0609536803606887,
+    0.9584245553138326
+   ],
+   "shapes": [
+    {
+     "capsule": "r 5.95 -> 6.09, len 5.95 -> 10.34"
+    }
+   ],
+   "skin_outside_shape_cm": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "min": 0.0
+   },
+   "mass_kg": 0.64
+  }
+ },
+ "constraints": {
+  "spine_02": {
+   "parent": "pelvis",
+   "understanding_check_cm": 5.4128648663891985,
+   "pos2": "[6.6, 0.75, -0.0] -> [12.47, 3.2, 0.0]",
+   "moved_cm": 6.357962603366036,
+   "axis_change_deg": 15.112541339131896
+  },
+  "spine_04": {
+   "parent": "spine_02",
+   "understanding_check_cm": 0.834709744957449,
+   "pos2": "[15.43, -1.38, -0.0] -> [14.5, -0.66, 0.0]",
+   "moved_cm": 1.1814935426220115,
+   "axis_change_deg": 14.667593053170608
+  },
+  "upperarm_l": {
+   "parent": "clavicle_l",
+   "understanding_check_cm": 1.099327422120044,
+   "pos2": "[14.15, 0.0, -0.0] -> [15.08, -0.08, -1.67]",
+   "moved_cm": 1.9107525885538947,
+   "axis_change_deg": 57.49946416038965
+  },
+  "lowerarm_l": {
+   "parent": "upperarm_l",
+   "understanding_check_cm": 3.1298404686312553,
+   "pos2": "[25.29, 0.0, 0.0] -> [27.23, -0.49, 0.55]",
+   "moved_cm": 2.067226459810236,
+   "axis_change_deg": 1.8445471716534592
+  },
+  "hand_l": {
+   "parent": "lowerarm_l",
+   "understanding_check_cm": 1.9683056363068332,
+   "pos2": "[24.37, 0.0, 0.0] -> [24.94, 0.75, 0.53]",
+   "moved_cm": 1.0821196473073167,
+   "axis_change_deg": 18.374898707247684
+  },
+  "hand_r": {
+   "parent": "lowerarm_r",
+   "understanding_check_cm": 1.954236015155336,
+   "pos2": "[-24.37, 0.0, 0.0] -> [-24.92, -0.75, -0.53]",
+   "moved_cm": 1.0752851968332304,
+   "axis_change_deg": 18.374894162787783
+  },
+  "thigh_l": {
+   "parent": "pelvis",
+   "understanding_check_cm": 3.590159512141022,
+   "pos2": "[-3.22, 0.35, -10.16] -> [-0.78, 0.09, -7.75]",
+   "moved_cm": 3.4375469485038437,
+   "axis_change_deg": 43.95954203292102
+  },
+  "calf_l": {
+   "parent": "thigh_l",
+   "understanding_check_cm": 4.380609737472413,
+   "pos2": "[-42.7, 0.0, 0.0] -> [-40.99, 0.22, -2.05]",
+   "moved_cm": 2.6737144601884615,
+   "axis_change_deg": 0.00019412792688863832
+  },
+  "foot_l": {
+   "parent": "calf_l",
+   "understanding_check_cm": 6.877291045977352,
+   "pos2": "[-38.99, 0.0, 0.0] -> [-41.42, 0.33, -0.18]",
+   "moved_cm": 2.466206468822869,
+   "axis_change_deg": 0.9607866244410729
+  },
+  "clavicle_r": {
+   "parent": "spine_04",
+   "understanding_check_cm": 1.3175543054042047,
+   "pos2": "[21.44, -0.79, 0.87] -> [23.76, -0.56, 0.18]",
+   "moved_cm": 2.4304286956980206,
+   "axis_change_deg": 15.561969961928044
+  },
+  "upperarm_r": {
+   "parent": "clavicle_r",
+   "understanding_check_cm": 1.100176102442447,
+   "pos2": "[-14.16, 0.0, -0.0] -> [-15.08, 0.08, 1.67]",
+   "moved_cm": 1.91041560963563,
+   "axis_change_deg": 64.51149339734295
+  },
+  "lowerarm_r": {
+   "parent": "upperarm_r",
+   "understanding_check_cm": 3.2062256255110086,
+   "pos2": "[-25.29, 0.0, 0.0] -> [-27.3, 0.49, -0.54]",
+   "moved_cm": 2.13843135975567,
+   "axis_change_deg": 0.49941893871053716
+  },
+  "neck_01": {
+   "parent": "spine_04",
+   "understanding_check_cm": 0.36387973051399053,
+   "pos2": "[27.23, 0.3, 0.0] -> [29.14, 0.24, 0.0]",
+   "moved_cm": 1.9120236251259048,
+   "axis_change_deg": 3.3322917201957236
+  },
+  "head": {
+   "parent": "neck_01",
+   "understanding_check_cm": 0.24873380345830573,
+   "pos2": "[11.24, -0.09, 0.0] -> [10.69, 1.28, -0.0]",
+   "moved_cm": 1.472631678677794,
+   "axis_change_deg": 0.8385974906339844
+  },
+  "ball_l": {
+   "parent": "foot_l",
+   "understanding_check_cm": 2.178770998890076,
+   "pos2": "[-6.3, 12.69, 0.18] -> [-5.53, 11.35, 1.62]",
+   "moved_cm": 2.1088245877634413,
+   "axis_change_deg": 1.0697753125226707e-05
+  },
+  "thigh_r": {
+   "parent": "pelvis",
+   "understanding_check_cm": 3.590151341270558,
+   "pos2": "[-3.22, 0.35, 10.16] -> [-0.78, 0.09, 7.75]",
+   "moved_cm": 3.4375671834143833,
+   "axis_change_deg": 43.959691980068385
+  },
+  "calf_r": {
+   "parent": "thigh_r",
+   "understanding_check_cm": 4.367365838641827,
+   "pos2": "[42.7, 0.0, 0.0] -> [40.98, -0.22, 2.04]",
+   "moved_cm": 2.677699671829606,
+   "axis_change_deg": 1.7329712313881724e-05
+  },
+  "foot_r": {
+   "parent": "calf_r",
+   "understanding_check_cm": 6.8943073509585675,
+   "pos2": "[38.99, 0.0, 0.0] -> [41.44, -0.33, 0.18]",
+   "moved_cm": 2.4813909506132936,
+   "axis_change_deg": 0.960820831420111
+  },
+  "ball_r": {
+   "parent": "foot_r",
+   "understanding_check_cm": 2.1692622462619298,
+   "pos2": "[6.3, -12.69, -0.18] -> [5.53, -11.36, -1.62]",
+   "moved_cm": 2.0992335824567876,
+   "axis_change_deg": 9.155702348202485e-06
+  },
+  "clavicle_l": {
+   "parent": "spine_04",
+   "understanding_check_cm": 1.317942033664205,
+   "pos2": "[21.44, -0.79, -0.87] -> [23.76, -0.56, -0.18]",
+   "moved_cm": 2.4306123648556563,
+   "axis_change_deg": 10.93202437602952
+  },
+  "UserConstraint:pelvis": {
+   "kind": "offset frame",
+   "old_frame_gap_cm": 4.61581471398301,
+   "pos1": "[-0.38, 32.33, 0.18] -> [4.27, 28.38, 0.19]"
+  },
+  "UserConstraint_0:pelvis": {
+   "kind": "offset frame",
+   "old_frame_gap_cm": 4.618811704754181,
+   "pos1": "[0.38, -32.54, -0.18] -> [-4.25, -28.6, -0.19]"
+  }
+ },
+ "volume_l": {
+  "body_mesh": 57.05366383354949,
+  "head_mesh_all_parts": 22.729294880831414,
+  "note": "signed-volume sums of open meshes; the head mesh has eyes / teeth shells, so its number is rough"
+ },
+ "mass_basis": "closed body mesh volume (capped at the seam ring) + 6.5 l estimated for head, neck and shoulder tops (face mesh part), whole-body density 1.01 kg/l",
+ "mass_kg": 64.2,
+ "bmi": 21.204914783987316
+}

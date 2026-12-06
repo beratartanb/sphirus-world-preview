@@ -1,0 +1,2329 @@
+{
+ "idle": {
+  "B127": {
+   "frames": 60,
+   "sole_z_p5_med_p95": [
+    0.013,
+    0.166,
+    0.34
+   ],
+   "knee_flex_min_deg": 14.463318119842839,
+   "knee_flex_max_deg": 20.298682026012514,
+   "elbow_flex_min_deg": 25.938366668170453,
+   "elbow_flex_max_deg": 29.32681640330128,
+   "pen_frames_gt1cm": 60,
+   "pen_depth_max_cm": 4.164817806039672,
+   "hand_thigh_clearance_min_cm": 0.06563144155451804,
+   "top_z_med": 144.70642852783203
+  },
+  "AV11": {
+   "frames": 60,
+   "sole_z_p5_med_p95": [
+    0.032,
+    0.166,
+    0.387
+   ],
+   "knee_flex_min_deg": 13.403735220978025,
+   "knee_flex_max_deg": 19.252831688629605,
+   "elbow_flex_min_deg": 26.70570061980594,
+   "elbow_flex_max_deg": 30.07780786266336,
+   "pen_frames_gt1cm": 60,
+   "pen_depth_max_cm": 2.8147945336296907,
+   "hand_thigh_clearance_min_cm": 0.06042830963999363,
+   "top_z_med": 144.09014129638672
+  },
+  "AV11c": {
+   "frames": 60,
+   "sole_z_p5_med_p95": [
+    0.103,
+    0.166,
+    0.336
+   ],
+   "knee_flex_min_deg": 14.60205502541144,
+   "knee_flex_max_deg": 20.23554066857193,
+   "elbow_flex_min_deg": 28.70034380714684,
+   "elbow_flex_max_deg": 32.09613260520627,
+   "pen_frames_gt1cm": 43,
+   "pen_depth_max_cm": 2.4824377538448137,
+   "hand_thigh_clearance_min_cm": 0.1713916599685637,
+   "top_z_med": 144.24382781982422
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.0,
+   "knee_min": 0.14,
+   "elbow_min": 2.76,
+   "pen_depth": -1.68,
+   "pen_frames": -17,
+   "hand_thigh": 0.11
+  }
+ },
+ "walk": {
+  "B127": {
+   "frames": 59,
+   "sole_z_p5_med_p95": [
+    0.394,
+    1.009,
+    1.596
+   ],
+   "knee_flex_min_deg": -2.420648724478671,
+   "knee_flex_max_deg": 72.86689501993737,
+   "elbow_flex_min_deg": 16.643024916903272,
+   "elbow_flex_max_deg": 49.79192751753071,
+   "pen_frames_gt1cm": 30,
+   "pen_depth_max_cm": 5.7689130533520885,
+   "hand_thigh_clearance_min_cm": 0.08309640579355275,
+   "top_z_med": 143.51414489746094
+  },
+  "AV11": {
+   "frames": 59,
+   "sole_z_p5_med_p95": [
+    0.164,
+    0.912,
+    1.185
+   ],
+   "knee_flex_min_deg": -2.163766545781836,
+   "knee_flex_max_deg": 71.85100159444784,
+   "elbow_flex_min_deg": 17.557229483538396,
+   "elbow_flex_max_deg": 50.443292696456474,
+   "pen_frames_gt1cm": 24,
+   "pen_depth_max_cm": 4.3234594718314305,
+   "hand_thigh_clearance_min_cm": 0.08980380783153452,
+   "top_z_med": 142.27633666992188
+  },
+  "AV11c": {
+   "frames": 59,
+   "sole_z_p5_med_p95": [
+    -0.111,
+    0.449,
+    0.75
+   ],
+   "knee_flex_min_deg": -4.977330194389268,
+   "knee_flex_max_deg": 72.41960556772473,
+   "elbow_flex_min_deg": 19.408539894765603,
+   "elbow_flex_max_deg": 52.54649421749921,
+   "pen_frames_gt1cm": 23,
+   "pen_depth_max_cm": 3.6308852779817635,
+   "hand_thigh_clearance_min_cm": 0.10978235803037019,
+   "top_z_med": 142.5314483642578
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.56,
+   "knee_min": -2.56,
+   "elbow_min": 2.77,
+   "pen_depth": -2.14,
+   "pen_frames": -7,
+   "hand_thigh": 0.03
+  }
+ },
+ "run": {
+  "B127": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.164,
+    1.742,
+    11.691
+   ],
+   "knee_flex_min_deg": 6.764166185814316,
+   "knee_flex_max_deg": 139.5078810188277,
+   "elbow_flex_min_deg": 76.09138473924145,
+   "elbow_flex_max_deg": 128.21091630861622,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 6.825927966739913,
+   "hand_thigh_clearance_min_cm": 0.12782409358258656,
+   "top_z_med": 142.01718139648438
+  },
+  "AV11": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.387,
+    1.285,
+    10.943
+   ],
+   "knee_flex_min_deg": 5.6728334514986685,
+   "knee_flex_max_deg": 138.490742105538,
+   "elbow_flex_min_deg": 76.89396132635196,
+   "elbow_flex_max_deg": 128.95704603604767,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 4.503592457482343,
+   "hand_thigh_clearance_min_cm": 0.057287054472851096,
+   "top_z_med": 141.5917510986328
+  },
+  "AV11c": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.943,
+    0.587,
+    9.763
+   ],
+   "knee_flex_min_deg": 7.62535384529761,
+   "knee_flex_max_deg": 138.8792131917746,
+   "elbow_flex_min_deg": 78.74538888264222,
+   "elbow_flex_max_deg": 130.84214559156874,
+   "pen_frames_gt1cm": 3,
+   "pen_depth_max_cm": 5.138538577061719,
+   "hand_thigh_clearance_min_cm": 0.1550544890661608,
+   "top_z_med": 140.90115356445312
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.155,
+   "knee_min": 0.86,
+   "elbow_min": 2.65,
+   "pen_depth": -1.69,
+   "pen_frames": -2,
+   "hand_thigh": 0.03
+  }
+ },
+ "sprint": {
+  "B127": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.191,
+    2.516,
+    15.419
+   ],
+   "knee_flex_min_deg": 12.078352679210115,
+   "knee_flex_max_deg": 151.13471687606992,
+   "elbow_flex_min_deg": 30.38833780353893,
+   "elbow_flex_max_deg": 125.22155138658766,
+   "pen_frames_gt1cm": 1,
+   "pen_depth_max_cm": 1.916151732024938,
+   "hand_thigh_clearance_min_cm": 0.07126968350850584,
+   "top_z_med": 134.98951721191406
+  },
+  "AV11": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.354,
+    1.428,
+    13.804
+   ],
+   "knee_flex_min_deg": 11.010527061159376,
+   "knee_flex_max_deg": 150.12647246697412,
+   "elbow_flex_min_deg": 31.361803342467066,
+   "elbow_flex_max_deg": 125.91433676074318,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 1.3825624520258835,
+   "top_z_med": 134.94619750976562
+  },
+  "AV11c": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.938,
+    0.862,
+    12.672
+   ],
+   "knee_flex_min_deg": 12.343400074683366,
+   "knee_flex_max_deg": 150.45095308118357,
+   "elbow_flex_min_deg": 33.07963634579955,
+   "elbow_flex_max_deg": 127.89273300768781,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 0.7835420657193215,
+   "top_z_med": 133.68887329101562
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.654,
+   "knee_min": 0.27,
+   "elbow_min": 2.69,
+   "pen_depth": -1.92,
+   "pen_frames": -1,
+   "hand_thigh": 0.71
+  }
+ },
+ "run_start": {
+  "B127": {
+   "frames": 44,
+   "sole_z_p5_med_p95": [
+    -0.719,
+    0.808,
+    8.466
+   ],
+   "knee_flex_min_deg": 14.11896457750753,
+   "knee_flex_max_deg": 115.07985669275871,
+   "elbow_flex_min_deg": 22.07201786420459,
+   "elbow_flex_max_deg": 130.12871516604596,
+   "pen_frames_gt1cm": 17,
+   "pen_depth_max_cm": 5.16135813980018,
+   "hand_thigh_clearance_min_cm": 0.05488860938323677,
+   "top_z_med": 139.38545989990234
+  },
+  "AV11": {
+   "frames": 44,
+   "sole_z_p5_med_p95": [
+    -0.953,
+    0.382,
+    8.641
+   ],
+   "knee_flex_min_deg": 13.058300294953922,
+   "knee_flex_max_deg": 114.06936810342678,
+   "elbow_flex_min_deg": 22.92202503638491,
+   "elbow_flex_max_deg": 130.82606868079762,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 4.030149864162405,
+   "hand_thigh_clearance_min_cm": 0.07402073401876584,
+   "top_z_med": 138.82884979248047
+  },
+  "AV11c": {
+   "frames": 44,
+   "sole_z_p5_med_p95": [
+    -1.306,
+    -0.263,
+    7.595
+   ],
+   "knee_flex_min_deg": 14.269526367509666,
+   "knee_flex_max_deg": 114.53412154366998,
+   "elbow_flex_min_deg": 24.831732578395318,
+   "elbow_flex_max_deg": 132.63934391886835,
+   "pen_frames_gt1cm": 7,
+   "pen_depth_max_cm": 3.2348612337611073,
+   "hand_thigh_clearance_min_cm": 0.05127666792166715,
+   "top_z_med": 138.49747467041016
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.071,
+   "knee_min": 0.15,
+   "elbow_min": 2.76,
+   "pen_depth": -1.93,
+   "pen_frames": -10,
+   "hand_thigh": -0.0
+  }
+ },
+ "run_stop": {
+  "B127": {
+   "frames": 51,
+   "sole_z_p5_med_p95": [
+    0.027,
+    0.232,
+    3.276
+   ],
+   "knee_flex_min_deg": 15.690672811585474,
+   "knee_flex_max_deg": 109.38808262268124,
+   "elbow_flex_min_deg": 24.732569960593512,
+   "elbow_flex_max_deg": 123.04745407826255,
+   "pen_frames_gt1cm": 19,
+   "pen_depth_max_cm": 6.910480622874455,
+   "hand_thigh_clearance_min_cm": 0.15792457950110944,
+   "top_z_med": 144.76116943359375
+  },
+  "AV11": {
+   "frames": 51,
+   "sole_z_p5_med_p95": [
+    -0.071,
+    0.173,
+    2.757
+   ],
+   "knee_flex_min_deg": 14.634614295974822,
+   "knee_flex_max_deg": 108.37707581013244,
+   "elbow_flex_min_deg": 25.488299781921512,
+   "elbow_flex_max_deg": 123.59349827829112,
+   "pen_frames_gt1cm": 14,
+   "pen_depth_max_cm": 5.551271576179851,
+   "hand_thigh_clearance_min_cm": 0.06660207899802631,
+   "top_z_med": 144.0355224609375
+  },
+  "AV11c": {
+   "frames": 51,
+   "sole_z_p5_med_p95": [
+    -0.257,
+    0.198,
+    2.009
+   ],
+   "knee_flex_min_deg": 15.769972063853457,
+   "knee_flex_max_deg": 108.85574476883967,
+   "elbow_flex_min_deg": 27.49251373148866,
+   "elbow_flex_max_deg": 125.766796642066,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 4.755676532596334,
+   "hand_thigh_clearance_min_cm": 0.2044788426011374,
+   "top_z_med": 144.16233825683594
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.034,
+   "knee_min": 0.08,
+   "elbow_min": 2.76,
+   "pen_depth": -2.15,
+   "pen_frames": -9,
+   "hand_thigh": 0.05
+  }
+ },
+ "turn180": {
+  "B127": {
+   "frames": 32,
+   "sole_z_p5_med_p95": [
+    0.003,
+    0.063,
+    1.036
+   ],
+   "knee_flex_min_deg": -69.76165040045558,
+   "knee_flex_max_deg": 57.99097493130987,
+   "elbow_flex_min_deg": 14.578581462255116,
+   "elbow_flex_max_deg": 55.12155925035821,
+   "pen_frames_gt1cm": 17,
+   "pen_depth_max_cm": 6.845255417106597,
+   "hand_thigh_clearance_min_cm": 0.024416492181070112,
+   "top_z_med": 144.43126678466797
+  },
+  "AV11": {
+   "frames": 32,
+   "sole_z_p5_med_p95": [
+    -0.016,
+    0.062,
+    0.84
+   ],
+   "knee_flex_min_deg": -68.74516321154023,
+   "knee_flex_max_deg": 56.971680414615626,
+   "elbow_flex_min_deg": 15.316761819424896,
+   "elbow_flex_max_deg": 55.87601779889957,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 5.886176552596586,
+   "hand_thigh_clearance_min_cm": 0.0902339378933749,
+   "top_z_med": 143.82459259033203
+  },
+  "AV11c": {
+   "frames": 32,
+   "sole_z_p5_med_p95": [
+    -0.16,
+    0.127,
+    0.56
+   ],
+   "knee_flex_min_deg": -69.32294894756912,
+   "knee_flex_max_deg": 57.58988311604578,
+   "elbow_flex_min_deg": 17.314704937677817,
+   "elbow_flex_max_deg": 57.915506225785464,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 4.559276409870243,
+   "hand_thigh_clearance_min_cm": 0.06802198090150335,
+   "top_z_med": 143.9919204711914
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.064,
+   "knee_min": 0.44,
+   "elbow_min": 2.74,
+   "pen_depth": -2.29,
+   "pen_frames": -4,
+   "hand_thigh": 0.04
+  }
+ },
+ "turn90": {
+  "B127": {
+   "frames": 14,
+   "sole_z_p5_med_p95": [
+    -3.001,
+    -2.956,
+    -2.787
+   ],
+   "knee_flex_min_deg": -21.734964414167056,
+   "knee_flex_max_deg": 42.58907705261123,
+   "elbow_flex_min_deg": 17.049648811939996,
+   "elbow_flex_max_deg": 37.98830174997307,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 7.965230269784,
+   "hand_thigh_clearance_min_cm": 0.12420916007202583,
+   "top_z_med": 142.78941345214844
+  },
+  "AV11": {
+   "frames": 14,
+   "sole_z_p5_med_p95": [
+    -3.051,
+    -2.884,
+    -2.674
+   ],
+   "knee_flex_min_deg": -21.016813469368525,
+   "knee_flex_max_deg": 41.68880645457199,
+   "elbow_flex_min_deg": 18.244357834049136,
+   "elbow_flex_max_deg": 39.00846163434077,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 7.9955756342849575,
+   "hand_thigh_clearance_min_cm": 0.06783688006036481,
+   "top_z_med": 142.2566909790039
+  },
+  "AV11c": {
+   "frames": 14,
+   "sole_z_p5_med_p95": [
+    -2.993,
+    -2.892,
+    -2.659
+   ],
+   "knee_flex_min_deg": -24.028588039454466,
+   "knee_flex_max_deg": 44.39423946917724,
+   "elbow_flex_min_deg": 19.811121401541058,
+   "elbow_flex_max_deg": 40.78307135902116,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 7.971624903642935,
+   "hand_thigh_clearance_min_cm": 0.019281042705161358,
+   "top_z_med": 142.7184829711914
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.064,
+   "knee_min": -2.29,
+   "elbow_min": 2.76,
+   "pen_depth": 0.01,
+   "pen_frames": 0,
+   "hand_thigh": -0.1
+  }
+ },
+ "crouch_enter": {
+  "B127": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.003,
+    3.77,
+    3.911
+   ],
+   "knee_flex_min_deg": 25.369344746073317,
+   "knee_flex_max_deg": 142.52450395159556,
+   "elbow_flex_min_deg": 26.957250417524033,
+   "elbow_flex_max_deg": 75.94434853224202,
+   "pen_frames_gt1cm": 27,
+   "pen_depth_max_cm": 5.78108177096861,
+   "hand_thigh_clearance_min_cm": 0.05041428073020906,
+   "top_z_med": 96.49653625488281
+  },
+  "AV11": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.146,
+    0.669,
+    0.88
+   ],
+   "knee_flex_min_deg": 24.331041480211866,
+   "knee_flex_max_deg": 141.51592153273288,
+   "elbow_flex_min_deg": 27.729906917363728,
+   "elbow_flex_max_deg": 76.6412985141212,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 4.873691821439694,
+   "hand_thigh_clearance_min_cm": 0.10823603767216043,
+   "top_z_med": 95.98725128173828
+  },
+  "AV11c": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    0.009,
+    2.544,
+    2.642
+   ],
+   "knee_flex_min_deg": 25.205960789516308,
+   "knee_flex_max_deg": 141.89095069648457,
+   "elbow_flex_min_deg": 29.7303094620051,
+   "elbow_flex_max_deg": 78.71182796094317,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 7.491299685763943,
+   "hand_thigh_clearance_min_cm": 0.07194243783232282,
+   "top_z_med": 97.87609100341797
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.226,
+   "knee_min": -0.16,
+   "elbow_min": 2.77,
+   "pen_depth": 1.71,
+   "pen_frames": -22,
+   "hand_thigh": 0.02
+  }
+ },
+ "crouch_walk": {
+  "B127": {
+   "frames": 15,
+   "sole_z_p5_med_p95": [
+    -1.558,
+    -0.914,
+    0.418
+   ],
+   "knee_flex_min_deg": 100.23446563773348,
+   "knee_flex_max_deg": 127.3710709779638,
+   "elbow_flex_min_deg": 29.262883264957352,
+   "elbow_flex_max_deg": 87.20710751295871,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 7.970523389595985,
+   "hand_thigh_clearance_min_cm": 0.10254390358451104,
+   "top_z_med": 86.99458312988281
+  },
+  "AV11": {
+   "frames": 15,
+   "sole_z_p5_med_p95": [
+    -3.769,
+    -3.204,
+    -1.351
+   ],
+   "knee_flex_min_deg": 99.5109235731197,
+   "knee_flex_max_deg": 126.56634848655553,
+   "elbow_flex_min_deg": 29.256050243554466,
+   "elbow_flex_max_deg": 88.74862426464989,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 7.959804055812262,
+   "hand_thigh_clearance_min_cm": 0.12338003119221942,
+   "top_z_med": 87.64769744873047
+  },
+  "AV11c": {
+   "frames": 15,
+   "sole_z_p5_med_p95": [
+    -3.989,
+    -2.359,
+    -0.908
+   ],
+   "knee_flex_min_deg": 97.12234710250766,
+   "knee_flex_max_deg": 129.48410071186248,
+   "elbow_flex_min_deg": 31.763010216486848,
+   "elbow_flex_max_deg": 89.77964520571679,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 7.9931908890986545,
+   "hand_thigh_clearance_min_cm": 0.09271074168324124,
+   "top_z_med": 87.61080169677734
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.445,
+   "knee_min": -3.11,
+   "elbow_min": 2.5,
+   "pen_depth": 0.02,
+   "pen_frames": 0,
+   "hand_thigh": -0.01
+  }
+ },
+ "jump_land_stumble": {
+  "B127": {
+   "frames": 48,
+   "sole_z_p5_med_p95": [
+    0.017,
+    2.401,
+    16.716
+   ],
+   "knee_flex_min_deg": 10.623851089703344,
+   "knee_flex_max_deg": 138.86425184331063,
+   "elbow_flex_min_deg": 10.763493497332684,
+   "elbow_flex_max_deg": 128.42030629458418,
+   "pen_frames_gt1cm": 8,
+   "pen_depth_max_cm": 7.835360262483458,
+   "hand_thigh_clearance_min_cm": 0.15186957024157574,
+   "top_z_med": 138.56720733642578
+  },
+  "AV11": {
+   "frames": 48,
+   "sole_z_p5_med_p95": [
+    -0.674,
+    1.561,
+    14.567
+   ],
+   "knee_flex_min_deg": 9.549968811847078,
+   "knee_flex_max_deg": 137.85531966720825,
+   "elbow_flex_min_deg": 12.08798689172355,
+   "elbow_flex_max_deg": 129.15518442390092,
+   "pen_frames_gt1cm": 7,
+   "pen_depth_max_cm": 7.6076368438546496,
+   "hand_thigh_clearance_min_cm": 0.05733707833735989,
+   "top_z_med": 138.68781280517578
+  },
+  "AV11c": {
+   "frames": 48,
+   "sole_z_p5_med_p95": [
+    -0.939,
+    1.477,
+    14.021
+   ],
+   "knee_flex_min_deg": -11.082789570301692,
+   "knee_flex_max_deg": 138.24645168008044,
+   "elbow_flex_min_deg": 13.439058200542116,
+   "elbow_flex_max_deg": 131.0403589222796,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 7.995525756637907,
+   "hand_thigh_clearance_min_cm": 0.07835850230748369,
+   "top_z_med": 137.58155822753906
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.924,
+   "knee_min": -21.71,
+   "elbow_min": 2.68,
+   "pen_depth": 0.16,
+   "pen_frames": -3,
+   "hand_thigh": -0.07
+  }
+ },
+ "vault": {
+  "B127": {
+   "frames": 44,
+   "sole_z_p5_med_p95": [
+    -8.616,
+    6.962,
+    19.518
+   ],
+   "knee_flex_min_deg": -120.84742504907213,
+   "knee_flex_max_deg": 127.01253635372049,
+   "elbow_flex_min_deg": 18.930783793840888,
+   "elbow_flex_max_deg": 123.04552837274868,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 2.6527481152437,
+   "hand_thigh_clearance_min_cm": 0.16244164652347234,
+   "top_z_med": 137.80538177490234
+  },
+  "AV11": {
+   "frames": 44,
+   "sole_z_p5_med_p95": [
+    -11.153,
+    5.776,
+    16.885
+   ],
+   "knee_flex_min_deg": -119.83758310460784,
+   "knee_flex_max_deg": 126.0030029200671,
+   "elbow_flex_min_deg": 19.81749330368085,
+   "elbow_flex_max_deg": 123.58417719952298,
+   "pen_frames_gt1cm": 1,
+   "pen_depth_max_cm": 2.2280769006947443,
+   "hand_thigh_clearance_min_cm": 0.29178479258576984,
+   "top_z_med": 136.370849609375
+  },
+  "AV11c": {
+   "frames": 44,
+   "sole_z_p5_med_p95": [
+    -11.294,
+    5.452,
+    16.735
+   ],
+   "knee_flex_min_deg": -120.2868690508986,
+   "knee_flex_max_deg": 126.43478305178544,
+   "elbow_flex_min_deg": 21.694249290125317,
+   "elbow_flex_max_deg": 125.76487243176439,
+   "pen_frames_gt1cm": 1,
+   "pen_depth_max_cm": 1.4229757372276994,
+   "hand_thigh_clearance_min_cm": 0.7697275918989207,
+   "top_z_med": 136.7898712158203
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.51,
+   "knee_min": 0.56,
+   "elbow_min": 2.76,
+   "pen_depth": -1.23,
+   "pen_frames": -1,
+   "hand_thigh": 0.61
+  }
+ },
+ "climb": {
+  "B127": {
+   "frames": 49,
+   "sole_z_p5_med_p95": [
+    -52.673,
+    0.058,
+    4.879
+   ],
+   "knee_flex_min_deg": 12.306363024304487,
+   "knee_flex_max_deg": 133.54207231667039,
+   "elbow_flex_min_deg": 19.267232012071094,
+   "elbow_flex_max_deg": 109.87320609644168,
+   "pen_frames_gt1cm": 29,
+   "pen_depth_max_cm": 7.857625498644287,
+   "hand_thigh_clearance_min_cm": 0.09633468110196418,
+   "top_z_med": 144.63204956054688
+  },
+  "AV11": {
+   "frames": 49,
+   "sole_z_p5_med_p95": [
+    -53.747,
+    0.061,
+    4.131
+   ],
+   "knee_flex_min_deg": 11.24220570170866,
+   "knee_flex_max_deg": 132.53298035069724,
+   "elbow_flex_min_deg": 20.12939477688126,
+   "elbow_flex_max_deg": 110.43068903712391,
+   "pen_frames_gt1cm": 29,
+   "pen_depth_max_cm": 7.081265682605141,
+   "hand_thigh_clearance_min_cm": 0.0937121686067899,
+   "top_z_med": 144.05039978027344
+  },
+  "AV11c": {
+   "frames": 49,
+   "sole_z_p5_med_p95": [
+    -51.594,
+    0.091,
+    3.728
+   ],
+   "knee_flex_min_deg": 12.561419651888896,
+   "knee_flex_max_deg": 132.94424928751687,
+   "elbow_flex_min_deg": 22.031946212846325,
+   "elbow_flex_max_deg": 112.60054108785012,
+   "pen_frames_gt1cm": 29,
+   "pen_depth_max_cm": 6.727843461115636,
+   "hand_thigh_clearance_min_cm": 0.02900770203731319,
+   "top_z_med": 143.9958038330078
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.033,
+   "knee_min": 0.26,
+   "elbow_min": 2.76,
+   "pen_depth": -1.13,
+   "pen_frames": 0,
+   "hand_thigh": -0.07
+  }
+ },
+ "getup": {
+  "B127": {
+   "frames": 74,
+   "sole_z_p5_med_p95": [
+    -0.096,
+    0.158,
+    4.714
+   ],
+   "knee_flex_min_deg": -144.81665465402747,
+   "knee_flex_max_deg": 144.30971471606944,
+   "elbow_flex_min_deg": 9.26727492045664,
+   "elbow_flex_max_deg": 109.85172676249977,
+   "pen_frames_gt1cm": 44,
+   "pen_depth_max_cm": 6.519587884905062,
+   "hand_thigh_clearance_min_cm": 0.07461828127694044,
+   "top_z_med": 146.05937957763672
+  },
+  "AV11": {
+   "frames": 74,
+   "sole_z_p5_med_p95": [
+    -2.34,
+    -0.059,
+    4.4
+   ],
+   "knee_flex_min_deg": -143.80876072906827,
+   "knee_flex_max_deg": 143.2939589197196,
+   "elbow_flex_min_deg": 10.681704035158543,
+   "elbow_flex_max_deg": 110.60848448230361,
+   "pen_frames_gt1cm": 34,
+   "pen_depth_max_cm": 4.932486583115207,
+   "hand_thigh_clearance_min_cm": 0.05477536006066158,
+   "top_z_med": 145.45922088623047
+  },
+  "AV11c": {
+   "frames": 74,
+   "sole_z_p5_med_p95": [
+    -1.603,
+    -0.154,
+    1.006
+   ],
+   "knee_flex_min_deg": 15.621063627232708,
+   "knee_flex_max_deg": 144.17245952265063,
+   "elbow_flex_min_deg": 11.943349615552865,
+   "elbow_flex_max_deg": 112.48944214918917,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 4.389235933482005,
+   "hand_thigh_clearance_min_cm": 0.06143524912325955,
+   "top_z_med": 145.47562408447266
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.312,
+   "knee_min": 160.44,
+   "elbow_min": 2.68,
+   "pen_depth": -2.13,
+   "pen_frames": -29,
+   "hand_thigh": -0.01
+  }
+ },
+ "iturn045L": {
+  "B127": {
+   "frames": 24,
+   "sole_z_p5_med_p95": [
+    0.017,
+    0.06,
+    0.29
+   ],
+   "knee_flex_min_deg": 14.248822297001903,
+   "knee_flex_max_deg": 40.756108808306635,
+   "elbow_flex_min_deg": 17.347099638001282,
+   "elbow_flex_max_deg": 36.42472645957757,
+   "pen_frames_gt1cm": 19,
+   "pen_depth_max_cm": 4.615874872544977,
+   "hand_thigh_clearance_min_cm": 0.03639250008950807,
+   "top_z_med": 144.69556427001953
+  },
+  "AV11": {
+   "frames": 24,
+   "sole_z_p5_med_p95": [
+    -0.009,
+    0.048,
+    0.178
+   ],
+   "knee_flex_min_deg": 13.188566317585456,
+   "knee_flex_max_deg": 39.73019203298398,
+   "elbow_flex_min_deg": 18.108415381833606,
+   "elbow_flex_max_deg": 37.18103605047493,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 3.2951023595780096,
+   "hand_thigh_clearance_min_cm": 0.1556393989188167,
+   "top_z_med": 144.02603149414062
+  },
+  "AV11c": {
+   "frames": 24,
+   "sole_z_p5_med_p95": [
+    0.004,
+    0.134,
+    0.174
+   ],
+   "knee_flex_min_deg": -23.684355744671507,
+   "knee_flex_max_deg": 40.43060523483296,
+   "elbow_flex_min_deg": 20.095214387548864,
+   "elbow_flex_max_deg": 39.19133644243145,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 3.171195637442632,
+   "hand_thigh_clearance_min_cm": 0.1422807864894818,
+   "top_z_med": 144.1825180053711
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.074,
+   "knee_min": -37.93,
+   "elbow_min": 2.75,
+   "pen_depth": -1.44,
+   "pen_frames": -7,
+   "hand_thigh": 0.11
+  }
+ },
+ "iturn045R": {
+  "B127": {
+   "frames": 24,
+   "sole_z_p5_med_p95": [
+    0.048,
+    0.079,
+    0.27
+   ],
+   "knee_flex_min_deg": 16.441297543705115,
+   "knee_flex_max_deg": 36.99735540969769,
+   "elbow_flex_min_deg": 17.40767397212188,
+   "elbow_flex_max_deg": 41.83354525913028,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 5.045901129671602,
+   "hand_thigh_clearance_min_cm": 0.12570583127214469,
+   "top_z_med": 144.6488494873047
+  },
+  "AV11": {
+   "frames": 24,
+   "sole_z_p5_med_p95": [
+    0.026,
+    0.063,
+    0.112
+   ],
+   "knee_flex_min_deg": 15.387202545536221,
+   "knee_flex_max_deg": 35.96927512081646,
+   "elbow_flex_min_deg": 18.169797906356322,
+   "elbow_flex_max_deg": 42.60452496582903,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 4.289373001147671,
+   "hand_thigh_clearance_min_cm": 0.02518266939184591,
+   "top_z_med": 144.0695571899414
+  },
+  "AV11c": {
+   "frames": 24,
+   "sole_z_p5_med_p95": [
+    -0.019,
+    0.14,
+    0.177
+   ],
+   "knee_flex_min_deg": 16.491923303894524,
+   "knee_flex_max_deg": 36.70631737975295,
+   "elbow_flex_min_deg": 20.155854170499993,
+   "elbow_flex_max_deg": 44.60737093301785,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 3.533137909006026,
+   "hand_thigh_clearance_min_cm": 0.11954411841714807,
+   "top_z_med": 144.22344207763672
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.061,
+   "knee_min": 0.05,
+   "elbow_min": 2.75,
+   "pen_depth": -1.51,
+   "pen_frames": -3,
+   "hand_thigh": -0.01
+  }
+ },
+ "iturn090L": {
+  "B127": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    0.047,
+    0.116,
+    0.499
+   ],
+   "knee_flex_min_deg": -30.441869000884985,
+   "knee_flex_max_deg": 51.37868237374132,
+   "elbow_flex_min_deg": 21.95576139209611,
+   "elbow_flex_max_deg": 55.93454572402676,
+   "pen_frames_gt1cm": 19,
+   "pen_depth_max_cm": 5.978527497912636,
+   "hand_thigh_clearance_min_cm": 0.11992840251445297,
+   "top_z_med": 144.68228149414062
+  },
+  "AV11": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.054,
+    0.114,
+    0.5
+   ],
+   "knee_flex_min_deg": -29.408887433058382,
+   "knee_flex_max_deg": 50.35731720176911,
+   "elbow_flex_min_deg": 22.72161348549718,
+   "elbow_flex_max_deg": 56.70234009969382,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 4.590233287015589,
+   "hand_thigh_clearance_min_cm": 0.13594122478551543,
+   "top_z_med": 144.09359741210938
+  },
+  "AV11c": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.084,
+    0.17,
+    0.346
+   ],
+   "knee_flex_min_deg": -30.21124311839295,
+   "knee_flex_max_deg": 51.00394807275405,
+   "elbow_flex_min_deg": 24.71318567323768,
+   "elbow_flex_max_deg": 58.717924954707044,
+   "pen_frames_gt1cm": 16,
+   "pen_depth_max_cm": 4.5053162000556615,
+   "hand_thigh_clearance_min_cm": 0.1351926269196712,
+   "top_z_med": 144.2522430419922
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.054,
+   "knee_min": 0.23,
+   "elbow_min": 2.76,
+   "pen_depth": -1.47,
+   "pen_frames": -3,
+   "hand_thigh": 0.02
+  }
+ },
+ "iturn090R": {
+  "B127": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.001,
+    0.032,
+    0.309
+   ],
+   "knee_flex_min_deg": 15.408402620181889,
+   "knee_flex_max_deg": 56.485532657746475,
+   "elbow_flex_min_deg": 19.316281590117118,
+   "elbow_flex_max_deg": 53.363943196063005,
+   "pen_frames_gt1cm": 21,
+   "pen_depth_max_cm": 4.086417233343937,
+   "hand_thigh_clearance_min_cm": 0.10177954495277243,
+   "top_z_med": 144.67221069335938
+  },
+  "AV11": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.043,
+    0.045,
+    0.294
+   ],
+   "knee_flex_min_deg": 14.351582593077357,
+   "knee_flex_max_deg": 55.4658089586399,
+   "elbow_flex_min_deg": 20.080631443336674,
+   "elbow_flex_max_deg": 54.12906309147858,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 2.724287688040315,
+   "hand_thigh_clearance_min_cm": 0.16556737396987573,
+   "top_z_med": 144.05430603027344
+  },
+  "AV11c": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.034,
+    0.119,
+    0.254
+   ],
+   "knee_flex_min_deg": 15.49905587121286,
+   "knee_flex_max_deg": 56.09002152108326,
+   "elbow_flex_min_deg": 22.069261567187315,
+   "elbow_flex_max_deg": 56.138619616393484,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 2.3557129880537917,
+   "hand_thigh_clearance_min_cm": 0.16238810210730173,
+   "top_z_med": 144.22573852539062
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.087,
+   "knee_min": 0.09,
+   "elbow_min": 2.75,
+   "pen_depth": -1.73,
+   "pen_frames": -11,
+   "hand_thigh": 0.06
+  }
+ },
+ "iturn135L": {
+  "B127": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    0.018,
+    0.068,
+    0.905
+   ],
+   "knee_flex_min_deg": -28.409447787040207,
+   "knee_flex_max_deg": 66.03627435609957,
+   "elbow_flex_min_deg": 20.068188532495444,
+   "elbow_flex_max_deg": 53.47238677349135,
+   "pen_frames_gt1cm": 18,
+   "pen_depth_max_cm": 4.046437585123254,
+   "hand_thigh_clearance_min_cm": 0.04427077203605865,
+   "top_z_med": 144.12452697753906
+  },
+  "AV11": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.024,
+    0.071,
+    0.695
+   ],
+   "knee_flex_min_deg": -27.37452715205007,
+   "knee_flex_max_deg": 65.0189934676424,
+   "elbow_flex_min_deg": 20.81827611100727,
+   "elbow_flex_max_deg": 54.237853096759004,
+   "pen_frames_gt1cm": 9,
+   "pen_depth_max_cm": 2.75374412948026,
+   "hand_thigh_clearance_min_cm": 0.12173647523065333,
+   "top_z_med": 143.57000732421875
+  },
+  "AV11c": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.114,
+    0.124,
+    0.446
+   ],
+   "knee_flex_min_deg": -28.203079564783497,
+   "knee_flex_max_deg": 65.60847965287243,
+   "elbow_flex_min_deg": 22.832997493550042,
+   "elbow_flex_max_deg": 56.25644021351719,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 2.7374903460840034,
+   "hand_thigh_clearance_min_cm": 0.15643454821775626,
+   "top_z_med": 143.6423797607422
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.056,
+   "knee_min": 0.21,
+   "elbow_min": 2.76,
+   "pen_depth": -1.31,
+   "pen_frames": -8,
+   "hand_thigh": 0.11
+  }
+ },
+ "iturn135R": {
+  "B127": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    0.074,
+    0.091,
+    0.382
+   ],
+   "knee_flex_min_deg": 15.802972838026529,
+   "knee_flex_max_deg": 59.09691875403078,
+   "elbow_flex_min_deg": 19.128184319448277,
+   "elbow_flex_max_deg": 65.32258299454845,
+   "pen_frames_gt1cm": 16,
+   "pen_depth_max_cm": 7.296270818790916,
+   "hand_thigh_clearance_min_cm": 0.08030985191354026,
+   "top_z_med": 144.3401641845703
+  },
+  "AV11": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.025,
+    0.089,
+    0.28
+   ],
+   "knee_flex_min_deg": 14.74721768100936,
+   "knee_flex_max_deg": 58.07792387295727,
+   "elbow_flex_min_deg": 19.894423273638424,
+   "elbow_flex_max_deg": 66.06553655985248,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 6.075987618363332,
+   "hand_thigh_clearance_min_cm": 0.07508719276373108,
+   "top_z_med": 143.6668243408203
+  },
+  "AV11c": {
+   "frames": 29,
+   "sole_z_p5_med_p95": [
+    -0.023,
+    0.142,
+    0.181
+   ],
+   "knee_flex_min_deg": 15.87780864146895,
+   "knee_flex_max_deg": 58.691884710217394,
+   "elbow_flex_min_deg": 21.881806511879734,
+   "elbow_flex_max_deg": 68.10078935130124,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 5.222291340702899,
+   "hand_thigh_clearance_min_cm": 0.09198038289810152,
+   "top_z_med": 143.8590087890625
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.051,
+   "knee_min": 0.07,
+   "elbow_min": 2.75,
+   "pen_depth": -2.07,
+   "pen_frames": -3,
+   "hand_thigh": 0.01
+  }
+ },
+ "iturn180R": {
+  "B127": {
+   "frames": 32,
+   "sole_z_p5_med_p95": [
+    -0.001,
+    0.045,
+    0.338
+   ],
+   "knee_flex_min_deg": 16.46253290166261,
+   "knee_flex_max_deg": 67.47170352380972,
+   "elbow_flex_min_deg": 22.522067926136522,
+   "elbow_flex_max_deg": 67.41376864078482,
+   "pen_frames_gt1cm": 20,
+   "pen_depth_max_cm": 4.717186710947637,
+   "hand_thigh_clearance_min_cm": 0.10477908288719627,
+   "top_z_med": 144.65770721435547
+  },
+  "AV11": {
+   "frames": 32,
+   "sole_z_p5_med_p95": [
+    -0.11,
+    0.084,
+    0.268
+   ],
+   "knee_flex_min_deg": 15.408509117867641,
+   "knee_flex_max_deg": 66.45473862303078,
+   "elbow_flex_min_deg": 23.321233327739677,
+   "elbow_flex_max_deg": 68.1687181124637,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 3.23018802950671,
+   "hand_thigh_clearance_min_cm": 0.13851640106679475,
+   "top_z_med": 144.01001739501953
+  },
+  "AV11c": {
+   "frames": 32,
+   "sole_z_p5_med_p95": [
+    -0.519,
+    0.09,
+    0.177
+   ],
+   "knee_flex_min_deg": 16.51222938642448,
+   "knee_flex_max_deg": 67.03956476376968,
+   "elbow_flex_min_deg": 25.286489570102724,
+   "elbow_flex_max_deg": 70.20332453019425,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 2.260166799569264,
+   "hand_thigh_clearance_min_cm": 0.08201107826599441,
+   "top_z_med": 144.17735290527344
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": 0.045,
+   "knee_min": 0.05,
+   "elbow_min": 2.76,
+   "pen_depth": -2.46,
+   "pen_frames": -10,
+   "hand_thigh": -0.02
+  }
+ },
+ "cturn090L": {
+  "B127": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    2.846,
+    3.809,
+    4.375
+   ],
+   "knee_flex_min_deg": 114.90702984712487,
+   "knee_flex_max_deg": 149.79307146798183,
+   "elbow_flex_min_deg": 40.206398450510605,
+   "elbow_flex_max_deg": 93.16258211064805,
+   "pen_frames_gt1cm": 26,
+   "pen_depth_max_cm": 6.439052893861351,
+   "hand_thigh_clearance_min_cm": 0.11577049019256368,
+   "top_z_med": 95.99458312988281
+  },
+  "AV11": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.048,
+    0.742,
+    1.957
+   ],
+   "knee_flex_min_deg": 113.89652950750835,
+   "knee_flex_max_deg": 148.78479028596564,
+   "elbow_flex_min_deg": 40.8330844238021,
+   "elbow_flex_max_deg": 93.83071622293635,
+   "pen_frames_gt1cm": 6,
+   "pen_depth_max_cm": 7.8305580222139906,
+   "hand_thigh_clearance_min_cm": 0.13262056860828117,
+   "top_z_med": 95.52550506591797
+  },
+  "AV11c": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    0.617,
+    2.568,
+    3.018
+   ],
+   "knee_flex_min_deg": 114.36126320355183,
+   "knee_flex_max_deg": 149.12701019202083,
+   "elbow_flex_min_deg": 42.95485801506536,
+   "elbow_flex_max_deg": 95.92939382986964,
+   "pen_frames_gt1cm": 21,
+   "pen_depth_max_cm": 7.811411094625485,
+   "hand_thigh_clearance_min_cm": 0.06439152938815819,
+   "top_z_med": 97.56327056884766
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.241,
+   "knee_min": -0.55,
+   "elbow_min": 2.75,
+   "pen_depth": 1.37,
+   "pen_frames": -5,
+   "hand_thigh": -0.05
+  }
+ },
+ "cturn090R": {
+  "B127": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    3.063,
+    3.63,
+    4.049
+   ],
+   "knee_flex_min_deg": 106.91078410788242,
+   "knee_flex_max_deg": 140.9248805650159,
+   "elbow_flex_min_deg": 46.38845502473954,
+   "elbow_flex_max_deg": 89.35844331871436,
+   "pen_frames_gt1cm": 17,
+   "pen_depth_max_cm": 5.047953985235791,
+   "hand_thigh_clearance_min_cm": 0.0608065070886121,
+   "top_z_med": 96.44973754882812
+  },
+  "AV11": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    0.382,
+    0.627,
+    2.451
+   ],
+   "knee_flex_min_deg": 105.89953471197268,
+   "knee_flex_max_deg": 139.91621862164925,
+   "elbow_flex_min_deg": 47.036538074312716,
+   "elbow_flex_max_deg": 90.06280284841229,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 7.874581088940149,
+   "hand_thigh_clearance_min_cm": 0.19887091261919243,
+   "top_z_med": 95.97177124023438
+  },
+  "AV11c": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    1.732,
+    2.466,
+    2.588
+   ],
+   "knee_flex_min_deg": 106.38408352653072,
+   "knee_flex_max_deg": 140.29854237970903,
+   "elbow_flex_min_deg": 49.14183512144652,
+   "elbow_flex_max_deg": 92.12463669044865,
+   "pen_frames_gt1cm": 9,
+   "pen_depth_max_cm": 6.8235549982375945,
+   "hand_thigh_clearance_min_cm": 0.18927294523943464,
+   "top_z_med": 97.76554107666016
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.164,
+   "knee_min": -0.53,
+   "elbow_min": 2.75,
+   "pen_depth": 1.78,
+   "pen_frames": -8,
+   "hand_thigh": 0.13
+  }
+ },
+ "walkB": {
+  "B127": {
+   "frames": 59,
+   "sole_z_p5_med_p95": [
+    -0.915,
+    -0.364,
+    0.68
+   ],
+   "knee_flex_min_deg": 11.426198032964395,
+   "knee_flex_max_deg": 64.13911231607395,
+   "elbow_flex_min_deg": 13.987420834876072,
+   "elbow_flex_max_deg": 65.37084549823699,
+   "pen_frames_gt1cm": 16,
+   "pen_depth_max_cm": 4.901344045245271,
+   "hand_thigh_clearance_min_cm": 0.050124534702561105,
+   "top_z_med": 142.80812072753906
+  },
+  "AV11": {
+   "frames": 59,
+   "sole_z_p5_med_p95": [
+    -0.936,
+    -0.49,
+    0.204
+   ],
+   "knee_flex_min_deg": 10.355752033605247,
+   "knee_flex_max_deg": 63.12139588829686,
+   "elbow_flex_min_deg": 14.972480461071369,
+   "elbow_flex_max_deg": 66.00310609146968,
+   "pen_frames_gt1cm": 14,
+   "pen_depth_max_cm": 3.571465185706537,
+   "hand_thigh_clearance_min_cm": 0.04439166354959842,
+   "top_z_med": 142.0088653564453
+  },
+  "AV11c": {
+   "frames": 59,
+   "sole_z_p5_med_p95": [
+    -1.218,
+    -0.646,
+    0.067
+   ],
+   "knee_flex_min_deg": 11.738882683852212,
+   "knee_flex_max_deg": 63.71718671266121,
+   "elbow_flex_min_deg": 16.75380738550057,
+   "elbow_flex_max_deg": 68.15982251425723,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 3.3061941652711933,
+   "hand_thigh_clearance_min_cm": 0.12604374934047727,
+   "top_z_med": 142.35552978515625
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.282,
+   "knee_min": 0.31,
+   "elbow_min": 2.77,
+   "pen_depth": -1.6,
+   "pen_frames": -3,
+   "hand_thigh": 0.08
+  }
+ },
+ "walkLL": {
+  "B127": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    0.391,
+    0.725,
+    1.198
+   ],
+   "knee_flex_min_deg": 11.833829499146777,
+   "knee_flex_max_deg": 59.28463173968062,
+   "elbow_flex_min_deg": 11.725573293753557,
+   "elbow_flex_max_deg": 74.78731081816663,
+   "pen_frames_gt1cm": 3,
+   "pen_depth_max_cm": 1.7169700641742285,
+   "hand_thigh_clearance_min_cm": 0.09286462362003481,
+   "top_z_med": 141.8738250732422
+  },
+  "AV11": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    0.032,
+    0.407,
+    0.75
+   ],
+   "knee_flex_min_deg": 10.765018866831516,
+   "knee_flex_max_deg": 58.26569389703791,
+   "elbow_flex_min_deg": 13.005447575875907,
+   "elbow_flex_max_deg": 75.58493034599884,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.4730206205689258,
+   "hand_thigh_clearance_min_cm": 0.5446230089129951,
+   "top_z_med": 141.1182098388672
+  },
+  "AV11c": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    -0.415,
+    0.186,
+    1.088
+   ],
+   "knee_flex_min_deg": 12.115627938989661,
+   "knee_flex_max_deg": 58.87885336695691,
+   "elbow_flex_min_deg": 14.40083849716991,
+   "elbow_flex_max_deg": 77.44361045992679,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.714622990529131,
+   "hand_thigh_clearance_min_cm": 0.25278220696450854,
+   "top_z_med": 141.4880828857422
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.539,
+   "knee_min": 0.28,
+   "elbow_min": 2.68,
+   "pen_depth": -1.0,
+   "pen_frames": -3,
+   "hand_thigh": 0.16
+  }
+ },
+ "walkRR": {
+  "B127": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    0.368,
+    0.698,
+    1.218
+   ],
+   "knee_flex_min_deg": 11.061548723001192,
+   "knee_flex_max_deg": 59.28575430983479,
+   "elbow_flex_min_deg": 11.71253642602938,
+   "elbow_flex_max_deg": 74.77680405159437,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.42456315763580665,
+   "hand_thigh_clearance_min_cm": 0.059306281469318906,
+   "top_z_med": 142.08106994628906
+  },
+  "AV11": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    0.031,
+    0.412,
+    0.752
+   ],
+   "knee_flex_min_deg": 9.98955914339108,
+   "knee_flex_max_deg": 58.26681651446385,
+   "elbow_flex_min_deg": 12.991076832303598,
+   "elbow_flex_max_deg": 75.56727048748675,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 1.382626983690585,
+   "top_z_med": 141.38742065429688
+  },
+  "AV11c": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    -0.408,
+    0.231,
+    1.026
+   ],
+   "knee_flex_min_deg": 11.402040669134978,
+   "knee_flex_max_deg": 58.88454768143891,
+   "elbow_flex_min_deg": 14.388522422308053,
+   "elbow_flex_max_deg": 77.42995089931763,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 1.2814451947415442,
+   "top_z_med": 141.72085571289062
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.467,
+   "knee_min": 0.34,
+   "elbow_min": 2.68,
+   "pen_depth": -0.42,
+   "pen_frames": 0,
+   "hand_thigh": 1.22
+  }
+ },
+ "walkPivBF": {
+  "B127": {
+   "frames": 83,
+   "sole_z_p5_med_p95": [
+    -0.047,
+    0.66,
+    1.411
+   ],
+   "knee_flex_min_deg": 5.231799033291005,
+   "knee_flex_max_deg": 77.14285185490486,
+   "elbow_flex_min_deg": 15.815146087808102,
+   "elbow_flex_max_deg": 58.87105626337479,
+   "pen_frames_gt1cm": 31,
+   "pen_depth_max_cm": 5.731715990022871,
+   "hand_thigh_clearance_min_cm": 0.08245233423888354,
+   "top_z_med": 142.7889862060547
+  },
+  "AV11": {
+   "frames": 83,
+   "sole_z_p5_med_p95": [
+    -0.551,
+    0.401,
+    1.151
+   ],
+   "knee_flex_min_deg": 4.143557161125699,
+   "knee_flex_max_deg": 76.11891923809785,
+   "elbow_flex_min_deg": 16.748607660355887,
+   "elbow_flex_max_deg": 59.7814783267119,
+   "pen_frames_gt1cm": 17,
+   "pen_depth_max_cm": 4.472274597244557,
+   "hand_thigh_clearance_min_cm": 0.11811175377282511,
+   "top_z_med": 141.76841735839844
+  },
+  "AV11c": {
+   "frames": 83,
+   "sole_z_p5_med_p95": [
+    -0.547,
+    0.134,
+    0.729
+   ],
+   "knee_flex_min_deg": 6.450219297473622,
+   "knee_flex_max_deg": 76.68430351942207,
+   "elbow_flex_min_deg": 18.58088871202418,
+   "elbow_flex_max_deg": 61.57598709135941,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 3.272799311553226,
+   "hand_thigh_clearance_min_cm": 0.0905391359015949,
+   "top_z_med": 142.12115478515625
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.526,
+   "knee_min": 1.22,
+   "elbow_min": 2.77,
+   "pen_depth": -2.46,
+   "pen_frames": -16,
+   "hand_thigh": 0.01
+  }
+ },
+ "walkPivFLBR": {
+  "B127": {
+   "frames": 81,
+   "sole_z_p5_med_p95": [
+    -0.277,
+    0.357,
+    1.028
+   ],
+   "knee_flex_min_deg": 8.010573446865825,
+   "knee_flex_max_deg": 75.6620625359921,
+   "elbow_flex_min_deg": 11.818773326760214,
+   "elbow_flex_max_deg": 62.30054164763632,
+   "pen_frames_gt1cm": 21,
+   "pen_depth_max_cm": 4.102059657051643,
+   "hand_thigh_clearance_min_cm": 0.1192795642205418,
+   "top_z_med": 143.6792755126953
+  },
+  "AV11": {
+   "frames": 81,
+   "sole_z_p5_med_p95": [
+    -0.917,
+    0.126,
+    0.651
+   ],
+   "knee_flex_min_deg": 6.918172259622458,
+   "knee_flex_max_deg": 74.64679343505645,
+   "elbow_flex_min_deg": 12.853362137471539,
+   "elbow_flex_max_deg": 63.120676574002474,
+   "pen_frames_gt1cm": 8,
+   "pen_depth_max_cm": 2.2315786167870355,
+   "hand_thigh_clearance_min_cm": 0.13657911261897726,
+   "top_z_med": 142.26473999023438
+  },
+  "AV11c": {
+   "frames": 81,
+   "sole_z_p5_med_p95": [
+    -0.696,
+    -0.18,
+    0.491
+   ],
+   "knee_flex_min_deg": 8.6668476139695,
+   "knee_flex_max_deg": 75.20737620467575,
+   "elbow_flex_min_deg": 14.582035578667353,
+   "elbow_flex_max_deg": 64.95861511986462,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 2.0924657686898285,
+   "hand_thigh_clearance_min_cm": 0.13640004718733956,
+   "top_z_med": 142.61122131347656
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.537,
+   "knee_min": 0.66,
+   "elbow_min": 2.76,
+   "pen_depth": -2.01,
+   "pen_frames": -16,
+   "hand_thigh": 0.02
+  }
+ },
+ "runB": {
+  "B127": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    0.422,
+    1.321,
+    4.786
+   ],
+   "knee_flex_min_deg": 22.71357010761869,
+   "knee_flex_max_deg": 78.1792197771255,
+   "elbow_flex_min_deg": 85.01376611086191,
+   "elbow_flex_max_deg": 128.92819904888827,
+   "pen_frames_gt1cm": 25,
+   "pen_depth_max_cm": 4.979631252931267,
+   "hand_thigh_clearance_min_cm": 0.09614345497449653,
+   "top_z_med": 144.46336364746094
+  },
+  "AV11": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.119,
+    0.615,
+    4.156
+   ],
+   "knee_flex_min_deg": 21.671722078472698,
+   "knee_flex_max_deg": 77.16428759037899,
+   "elbow_flex_min_deg": 85.60084536396944,
+   "elbow_flex_max_deg": 129.4732310714276,
+   "pen_frames_gt1cm": 18,
+   "pen_depth_max_cm": 4.7811137245407505,
+   "hand_thigh_clearance_min_cm": 0.06993821450756872,
+   "top_z_med": 143.46868896484375
+  },
+  "AV11c": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -0.379,
+    0.184,
+    3.569
+   ],
+   "knee_flex_min_deg": 22.597719181931243,
+   "knee_flex_max_deg": 77.72504405393241,
+   "elbow_flex_min_deg": 87.75640774104049,
+   "elbow_flex_max_deg": 131.6392467222789,
+   "pen_frames_gt1cm": 15,
+   "pen_depth_max_cm": 3.4894029754506257,
+   "hand_thigh_clearance_min_cm": 0.11890276504855579,
+   "top_z_med": 143.6844482421875
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.137,
+   "knee_min": -0.12,
+   "elbow_min": 2.74,
+   "pen_depth": -1.49,
+   "pen_frames": -10,
+   "hand_thigh": 0.02
+  }
+ },
+ "runLL": {
+  "B127": {
+   "frames": 34,
+   "sole_z_p5_med_p95": [
+    0.208,
+    1.836,
+    5.692
+   ],
+   "knee_flex_min_deg": 21.465669184127343,
+   "knee_flex_max_deg": 79.26514249524317,
+   "elbow_flex_min_deg": 84.63592326803214,
+   "elbow_flex_max_deg": 122.79662222812932,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 4.309642093599129,
+   "hand_thigh_clearance_min_cm": 0.12336347306525383,
+   "top_z_med": 144.21442413330078
+  },
+  "AV11": {
+   "frames": 34,
+   "sole_z_p5_med_p95": [
+    -0.223,
+    1.167,
+    4.496
+   ],
+   "knee_flex_min_deg": 20.42182202337801,
+   "knee_flex_max_deg": 78.25038892246023,
+   "elbow_flex_min_deg": 85.21949035817116,
+   "elbow_flex_max_deg": 123.34288676786485,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 4.932240310203089,
+   "hand_thigh_clearance_min_cm": 0.3512859005421218,
+   "top_z_med": 143.50907135009766
+  },
+  "AV11c": {
+   "frames": 34,
+   "sole_z_p5_med_p95": [
+    -0.366,
+    1.102,
+    4.444
+   ],
+   "knee_flex_min_deg": 21.37458121604339,
+   "knee_flex_max_deg": 78.80123131519501,
+   "elbow_flex_min_deg": 87.38031486904522,
+   "elbow_flex_max_deg": 125.51603804087284,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 3.56564900567466,
+   "hand_thigh_clearance_min_cm": 0.0875029688305479,
+   "top_z_med": 143.44173431396484
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.734,
+   "knee_min": -0.09,
+   "elbow_min": 2.74,
+   "pen_depth": -0.74,
+   "pen_frames": 0,
+   "hand_thigh": -0.04
+  }
+ },
+ "runRR": {
+  "B127": {
+   "frames": 34,
+   "sole_z_p5_med_p95": [
+    -1.374,
+    -0.242,
+    2.932
+   ],
+   "knee_flex_min_deg": 22.900343460370046,
+   "knee_flex_max_deg": 81.6240328946283,
+   "elbow_flex_min_deg": 80.7951577171799,
+   "elbow_flex_max_deg": 119.9992064988862,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 0.5217682675985648,
+   "top_z_med": 139.6396942138672
+  },
+  "AV11": {
+   "frames": 34,
+   "sole_z_p5_med_p95": [
+    -2.108,
+    -0.884,
+    2.657
+   ],
+   "knee_flex_min_deg": 21.85872613904543,
+   "knee_flex_max_deg": 80.61375423540363,
+   "elbow_flex_min_deg": 81.39410760268883,
+   "elbow_flex_max_deg": 120.54786758526443,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.07830695273720081,
+   "hand_thigh_clearance_min_cm": 2.6115717871374144,
+   "top_z_med": 138.6794662475586
+  },
+  "AV11c": {
+   "frames": 34,
+   "sole_z_p5_med_p95": [
+    -2.146,
+    -0.736,
+    2.733
+   ],
+   "knee_flex_min_deg": 22.780802232681655,
+   "knee_flex_max_deg": 81.15453165567595,
+   "elbow_flex_min_deg": 83.54609022770224,
+   "elbow_flex_max_deg": 122.72144691703258,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 3.1085181459992044,
+   "top_z_med": 138.91585540771484
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.494,
+   "knee_min": -0.12,
+   "elbow_min": 2.75,
+   "pen_depth": 0.0,
+   "pen_frames": 0,
+   "hand_thigh": 2.59
+  }
+ },
+ "runPivBF": {
+  "B127": {
+   "frames": 65,
+   "sole_z_p5_med_p95": [
+    -1.073,
+    1.342,
+    6.255
+   ],
+   "knee_flex_min_deg": 12.385436346560693,
+   "knee_flex_max_deg": 130.41082163974028,
+   "elbow_flex_min_deg": 35.7623438394494,
+   "elbow_flex_max_deg": 128.58112966127578,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 6.863036786829195,
+   "hand_thigh_clearance_min_cm": 0.05579650502913902,
+   "top_z_med": 139.21728515625
+  },
+  "AV11": {
+   "frames": 65,
+   "sole_z_p5_med_p95": [
+    -1.367,
+    0.591,
+    6.125
+   ],
+   "knee_flex_min_deg": 11.318783980908613,
+   "knee_flex_max_deg": 129.40152564320198,
+   "elbow_flex_min_deg": 36.46969349170683,
+   "elbow_flex_max_deg": 129.12649703015356,
+   "pen_frames_gt1cm": 12,
+   "pen_depth_max_cm": 4.862885300191024,
+   "hand_thigh_clearance_min_cm": 0.10991691789207642,
+   "top_z_med": 138.25144958496094
+  },
+  "AV11c": {
+   "frames": 65,
+   "sole_z_p5_med_p95": [
+    -1.933,
+    0.63,
+    5.136
+   ],
+   "knee_flex_min_deg": 12.630668335861161,
+   "knee_flex_max_deg": 129.82271396229106,
+   "elbow_flex_min_deg": 38.52079474855533,
+   "elbow_flex_max_deg": 131.29264044505038,
+   "pen_frames_gt1cm": 9,
+   "pen_depth_max_cm": 4.826965354040609,
+   "hand_thigh_clearance_min_cm": 0.09232824211435448,
+   "top_z_med": 138.02601623535156
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.712,
+   "knee_min": 0.25,
+   "elbow_min": 2.76,
+   "pen_depth": -2.04,
+   "pen_frames": -3,
+   "hand_thigh": 0.04
+  }
+ },
+ "runPivBLFR": {
+  "B127": {
+   "frames": 40,
+   "sole_z_p5_med_p95": [
+    -1.99,
+    1.502,
+    6.371
+   ],
+   "knee_flex_min_deg": 8.099667846907483,
+   "knee_flex_max_deg": 123.92322541474414,
+   "elbow_flex_min_deg": 57.3695883829923,
+   "elbow_flex_max_deg": 126.91588155204991,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 3.1717084229280106,
+   "hand_thigh_clearance_min_cm": 0.052275268570985564,
+   "top_z_med": 141.2520294189453
+  },
+  "AV11": {
+   "frames": 40,
+   "sole_z_p5_med_p95": [
+    -2.364,
+    0.573,
+    6.308
+   ],
+   "knee_flex_min_deg": 7.013750645297613,
+   "knee_flex_max_deg": 122.90293070252211,
+   "elbow_flex_min_deg": 57.99787027706866,
+   "elbow_flex_max_deg": 127.45151593278234,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 2.161536540738715,
+   "hand_thigh_clearance_min_cm": 0.1787833991363977,
+   "top_z_med": 140.25119018554688
+  },
+  "AV11c": {
+   "frames": 40,
+   "sole_z_p5_med_p95": [
+    -2.661,
+    0.635,
+    5.844
+   ],
+   "knee_flex_min_deg": -64.14530450615356,
+   "knee_flex_max_deg": 123.34374388986116,
+   "elbow_flex_min_deg": 60.123645000604064,
+   "elbow_flex_max_deg": 129.6271750270417,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 1.5608906317875142,
+   "hand_thigh_clearance_min_cm": 0.0831517187013971,
+   "top_z_med": 140.1209259033203
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.867,
+   "knee_min": -72.24,
+   "elbow_min": 2.75,
+   "pen_depth": -1.61,
+   "pen_frames": -3,
+   "hand_thigh": 0.03
+  }
+ },
+ "crouchB": {
+  "B127": {
+   "frames": 56,
+   "sole_z_p5_med_p95": [
+    0.405,
+    1.159,
+    2.751
+   ],
+   "knee_flex_min_deg": 37.73786867419744,
+   "knee_flex_max_deg": 98.63541041660473,
+   "elbow_flex_min_deg": 30.050980596121168,
+   "elbow_flex_max_deg": 84.34554982844514,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 5.266228411239965,
+   "hand_thigh_clearance_min_cm": 0.09803686048357511,
+   "top_z_med": 109.41111373901367
+  },
+  "AV11": {
+   "frames": 56,
+   "sole_z_p5_med_p95": [
+    -1.003,
+    0.133,
+    1.927
+   ],
+   "knee_flex_min_deg": 36.71014784276163,
+   "knee_flex_max_deg": 97.61909325802566,
+   "elbow_flex_min_deg": 30.996585548609755,
+   "elbow_flex_max_deg": 85.1269184203161,
+   "pen_frames_gt1cm": 10,
+   "pen_depth_max_cm": 5.427488045814388,
+   "hand_thigh_clearance_min_cm": 0.17174429440372185,
+   "top_z_med": 109.3519058227539
+  },
+  "AV11c": {
+   "frames": 56,
+   "sole_z_p5_med_p95": [
+    -1.195,
+    0.253,
+    1.93
+   ],
+   "knee_flex_min_deg": 37.44116475019394,
+   "knee_flex_max_deg": 98.1226603611116,
+   "elbow_flex_min_deg": 32.72112409325115,
+   "elbow_flex_max_deg": 86.99793239689625,
+   "pen_frames_gt1cm": 7,
+   "pen_depth_max_cm": 6.83171397105116,
+   "hand_thigh_clearance_min_cm": 0.20727836209203818,
+   "top_z_med": 108.00226211547852
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.906,
+   "knee_min": -0.3,
+   "elbow_min": 2.67,
+   "pen_depth": 1.57,
+   "pen_frames": -3,
+   "hand_thigh": 0.11
+  }
+ },
+ "crouchLL": {
+  "B127": {
+   "frames": 56,
+   "sole_z_p5_med_p95": [
+    0.408,
+    1.477,
+    2.162
+   ],
+   "knee_flex_min_deg": 19.118023178571633,
+   "knee_flex_max_deg": 103.71398501378943,
+   "elbow_flex_min_deg": 74.96298523811618,
+   "elbow_flex_max_deg": 98.73035198321445,
+   "pen_frames_gt1cm": 16,
+   "pen_depth_max_cm": 5.768699495863456,
+   "hand_thigh_clearance_min_cm": 0.030987520888948798,
+   "top_z_med": 109.96617889404297
+  },
+  "AV11": {
+   "frames": 56,
+   "sole_z_p5_med_p95": [
+    -1.304,
+    0.443,
+    1.598
+   ],
+   "knee_flex_min_deg": 18.069942316217443,
+   "knee_flex_max_deg": 102.69443888273847,
+   "elbow_flex_min_deg": 75.75993608334224,
+   "elbow_flex_max_deg": 99.4953452710277,
+   "pen_frames_gt1cm": 11,
+   "pen_depth_max_cm": 5.077242203702065,
+   "hand_thigh_clearance_min_cm": 0.056854561106372256,
+   "top_z_med": 109.71710968017578
+  },
+  "AV11c": {
+   "frames": 56,
+   "sole_z_p5_med_p95": [
+    -1.315,
+    0.332,
+    1.665
+   ],
+   "knee_flex_min_deg": 19.08408438404957,
+   "knee_flex_max_deg": 103.1944845035073,
+   "elbow_flex_min_deg": 77.61943024942867,
+   "elbow_flex_max_deg": 101.37567566318003,
+   "pen_frames_gt1cm": 5,
+   "pen_depth_max_cm": 3.3814826445646307,
+   "hand_thigh_clearance_min_cm": 0.0958246129743002,
+   "top_z_med": 108.45707321166992
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.145,
+   "knee_min": -0.03,
+   "elbow_min": 2.66,
+   "pen_depth": -2.39,
+   "pen_frames": -11,
+   "hand_thigh": 0.06
+  }
+ },
+ "crouchPivBF": {
+  "B127": {
+   "frames": 66,
+   "sole_z_p5_med_p95": [
+    0.364,
+    1.456,
+    2.543
+   ],
+   "knee_flex_min_deg": 32.57867471772106,
+   "knee_flex_max_deg": 109.55260377282212,
+   "elbow_flex_min_deg": 30.41470180346218,
+   "elbow_flex_max_deg": 90.0593386730502,
+   "pen_frames_gt1cm": 13,
+   "pen_depth_max_cm": 5.743929334894697,
+   "hand_thigh_clearance_min_cm": 0.08536087497391077,
+   "top_z_med": 108.93540573120117
+  },
+  "AV11": {
+   "frames": 66,
+   "sole_z_p5_med_p95": [
+    -0.876,
+    0.512,
+    1.446
+   ],
+   "knee_flex_min_deg": 31.547474882965073,
+   "knee_flex_max_deg": 108.54178055195463,
+   "elbow_flex_min_deg": 31.150633760296806,
+   "elbow_flex_max_deg": 90.8474279715705,
+   "pen_frames_gt1cm": 9,
+   "pen_depth_max_cm": 5.588446209472294,
+   "hand_thigh_clearance_min_cm": 0.17323035407225357,
+   "top_z_med": 108.8129653930664
+  },
+  "AV11c": {
+   "frames": 66,
+   "sole_z_p5_med_p95": [
+    -0.898,
+    0.65,
+    1.562
+   ],
+   "knee_flex_min_deg": 32.32631516487815,
+   "knee_flex_max_deg": 109.0196462400164,
+   "elbow_flex_min_deg": 33.1745631212757,
+   "elbow_flex_max_deg": 92.72079023657899,
+   "pen_frames_gt1cm": 7,
+   "pen_depth_max_cm": 6.252824402580505,
+   "hand_thigh_clearance_min_cm": 0.045690877280559865,
+   "top_z_med": 107.13246536254883
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.806,
+   "knee_min": -0.25,
+   "elbow_min": 2.76,
+   "pen_depth": 0.51,
+   "pen_frames": -6,
+   "hand_thigh": -0.04
+  }
+ },
+ "jumpFStand": {
+  "B127": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -29.642,
+    -2.601,
+    4.84
+   ],
+   "knee_flex_min_deg": -2.495709163164546,
+   "knee_flex_max_deg": 135.8145595748523,
+   "elbow_flex_min_deg": 21.639982384539255,
+   "elbow_flex_max_deg": 92.83264339324884,
+   "pen_frames_gt1cm": 3,
+   "pen_depth_max_cm": 4.593326428085145,
+   "hand_thigh_clearance_min_cm": 0.1775455032901204,
+   "top_z_med": 134.43621826171875
+  },
+  "AV11": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -30.57,
+    -3.469,
+    3.686
+   ],
+   "knee_flex_min_deg": -2.571562083327589,
+   "knee_flex_max_deg": 134.8056091094445,
+   "elbow_flex_min_deg": 22.4686137267709,
+   "elbow_flex_max_deg": 93.60158384410481,
+   "pen_frames_gt1cm": 3,
+   "pen_depth_max_cm": 3.6644858926142962,
+   "hand_thigh_clearance_min_cm": 0.08452884039576497,
+   "top_z_med": 134.1246337890625
+  },
+  "AV11c": {
+   "frames": 37,
+   "sole_z_p5_med_p95": [
+    -29.34,
+    -3.529,
+    3.125
+   ],
+   "knee_flex_min_deg": -5.1005279297929444,
+   "knee_flex_max_deg": 135.2086689668739,
+   "elbow_flex_min_deg": 24.401870499856628,
+   "elbow_flex_max_deg": 95.47111961468107,
+   "pen_frames_gt1cm": 2,
+   "pen_depth_max_cm": 2.0507764583164834,
+   "hand_thigh_clearance_min_cm": 0.13854964533032063,
+   "top_z_med": 133.37892150878906
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.928,
+   "knee_min": -2.6,
+   "elbow_min": 2.76,
+   "pen_depth": -2.54,
+   "pen_frames": -1,
+   "hand_thigh": -0.04
+  }
+ },
+ "landStandHeavy": {
+  "B127": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    0.057,
+    0.621,
+    16.539
+   ],
+   "knee_flex_min_deg": 16.555728657968512,
+   "knee_flex_max_deg": 135.4189196854965,
+   "elbow_flex_min_deg": 14.649757673093887,
+   "elbow_flex_max_deg": 108.10106496332811,
+   "pen_frames_gt1cm": 16,
+   "pen_depth_max_cm": 5.5322185149700775,
+   "hand_thigh_clearance_min_cm": 0.08801805977630195,
+   "top_z_med": 142.27963256835938
+  },
+  "AV11": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    -0.245,
+    0.157,
+    14.426
+   ],
+   "knee_flex_min_deg": 15.501943296402352,
+   "knee_flex_max_deg": 134.4099486868544,
+   "elbow_flex_min_deg": 15.615600825009668,
+   "elbow_flex_max_deg": 108.52538565772556,
+   "pen_frames_gt1cm": 9,
+   "pen_depth_max_cm": 3.880778354522702,
+   "hand_thigh_clearance_min_cm": 0.153798098066492,
+   "top_z_med": 142.10182189941406
+  },
+  "AV11c": {
+   "frames": 55,
+   "sole_z_p5_med_p95": [
+    0.077,
+    0.28,
+    13.999
+   ],
+   "knee_flex_min_deg": 16.602009276828653,
+   "knee_flex_max_deg": 134.81381238598095,
+   "elbow_flex_min_deg": 17.415954438465096,
+   "elbow_flex_max_deg": 111.01190508949979,
+   "pen_frames_gt1cm": 4,
+   "pen_depth_max_cm": 2.787736815807703,
+   "hand_thigh_clearance_min_cm": 0.19038728132597119,
+   "top_z_med": 141.44769287109375
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.341,
+   "knee_min": 0.05,
+   "elbow_min": 2.77,
+   "pen_depth": -2.74,
+   "pen_frames": -12,
+   "hand_thigh": 0.1
+  }
+ },
+ "landRunHeavy": {
+  "B127": {
+   "frames": 45,
+   "sole_z_p5_med_p95": [
+    0.097,
+    2.935,
+    16.795
+   ],
+   "knee_flex_min_deg": 22.989391939761056,
+   "knee_flex_max_deg": 138.35484469293834,
+   "elbow_flex_min_deg": 19.42594689437038,
+   "elbow_flex_max_deg": 126.97839510093841,
+   "pen_frames_gt1cm": 4,
+   "pen_depth_max_cm": 3.27885120671274,
+   "hand_thigh_clearance_min_cm": 0.2911826975023101,
+   "top_z_med": 134.80474853515625
+  },
+  "AV11": {
+   "frames": 45,
+   "sole_z_p5_med_p95": [
+    -0.338,
+    1.647,
+    14.626
+   ],
+   "knee_flex_min_deg": 21.94760687013791,
+   "knee_flex_max_deg": 137.34604182132506,
+   "elbow_flex_min_deg": 20.678720293359152,
+   "elbow_flex_max_deg": 127.52114829162618,
+   "pen_frames_gt1cm": 1,
+   "pen_depth_max_cm": 2.9673108310053666,
+   "hand_thigh_clearance_min_cm": 0.0970327382453904,
+   "top_z_med": 134.81712341308594
+  },
+  "AV11c": {
+   "frames": 45,
+   "sole_z_p5_med_p95": [
+    -0.58,
+    1.518,
+    14.031
+   ],
+   "knee_flex_min_deg": 22.86791303664384,
+   "knee_flex_max_deg": 137.73924576760908,
+   "elbow_flex_min_deg": 22.096384358132283,
+   "elbow_flex_max_deg": 129.6931520200002,
+   "pen_frames_gt1cm": 1,
+   "pen_depth_max_cm": 1.1181360586133364,
+   "hand_thigh_clearance_min_cm": 0.3674387698876944,
+   "top_z_med": 133.91610717773438
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -1.417,
+   "knee_min": -0.12,
+   "elbow_min": 2.67,
+   "pen_depth": -2.16,
+   "pen_frames": -3,
+   "hand_thigh": 0.08
+  }
+ },
+ "jumpBStart": {
+  "B127": {
+   "frames": 27,
+   "sole_z_p5_med_p95": [
+    -17.385,
+    -4.247,
+    10.968
+   ],
+   "knee_flex_min_deg": 16.13860995884779,
+   "knee_flex_max_deg": 130.69131329331128,
+   "elbow_flex_min_deg": 20.267806040079197,
+   "elbow_flex_max_deg": 108.43249137525369,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 5.67574530316694,
+   "top_z_med": 135.05203247070312
+  },
+  "AV11": {
+   "frames": 27,
+   "sole_z_p5_med_p95": [
+    -18.593,
+    -5.111,
+    10.343
+   ],
+   "knee_flex_min_deg": 15.083733040600183,
+   "knee_flex_max_deg": 129.6820351634029,
+   "elbow_flex_min_deg": 21.11336237059915,
+   "elbow_flex_max_deg": 108.99514573405392,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 6.989795384921988,
+   "top_z_med": 134.45826721191406
+  },
+  "AV11c": {
+   "frames": 27,
+   "sole_z_p5_med_p95": [
+    -17.707,
+    -5.087,
+    9.899
+   ],
+   "knee_flex_min_deg": 16.201989732862657,
+   "knee_flex_max_deg": 130.10282228272317,
+   "elbow_flex_min_deg": 23.032221862449447,
+   "elbow_flex_max_deg": 111.16250760056488,
+   "pen_frames_gt1cm": 0,
+   "pen_depth_max_cm": 0.0,
+   "hand_thigh_clearance_min_cm": 8.591961048772147,
+   "top_z_med": 134.81124877929688
+  },
+  "delta_AV11c_minus_B127": {
+   "sole_med": -0.84,
+   "knee_min": 0.06,
+   "elbow_min": 2.76,
+   "pen_depth": 0.0,
+   "pen_frames": 0,
+   "hand_thigh": 2.92
+  }
+ },
+ "_notes": {
+  "foot_slide": "NOT measured (no root-motion world foot tool in the lab; clips played with force_root_lock)",
+  "penetration": "arm = vertices with >0.5 weight on lowerarm/wrist/hand/finger bones (every 6th); target = torso+pelvis+thigh vertices (every 3rd); depth = distance below the nearest target vertex tangent plane (posed vertex normals), counted when nearest vertex < 8 cm; frames every 2nd frame",
+  "knee_flex": "0 = straight, negative = hyper-extension (signed in the sagittal plane)",
+  "sole": "lowest posed vertex z over vertices weighted >0.5 to foot/ball/toe bones; floor = z 0",
+  "columns": "B127 and AV11 values copied from cc0/av11/retarget_metrics.json (same method, earlier run); AV11c measured now"
+ }
+}
