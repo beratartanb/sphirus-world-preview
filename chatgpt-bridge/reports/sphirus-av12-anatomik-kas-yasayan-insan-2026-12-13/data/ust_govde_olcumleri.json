@@ -1,0 +1,146 @@
+{
+  "aciklama": "AV12 ust govde (boyun birlesimi, ense, omuz) olcumleri, oyun adayi BP_AV12_Candidate. Kaynak: Saved/AV12/STATUS.md (2026-12-12..13 lider ozeti), Saved/AV12/game/PASS_RESULTS_20261210.md, p38..p46 tur raporlari. Birimler alanlarin adinda.",
+  "durum_tarihi": "2026-12-13",
+  "aday_aktif_ayarlar_tur46": {
+    "AV12_U7b_UpperForm": 1.0,
+    "AV12_U7c_Residual": 1.0,
+    "AV12_SeamNWeight": 1.0,
+    "AV12_NeckColumnWeight": 1.7,
+    "U3_U4_U5_U6_Furrow": 0.0,
+    "bas_LOD0_deri_bolumu_RecomputeTangent": "kapali",
+    "ClavRetractDeg": 4,
+    "govde_materyali": "MI_AV12_P45_Body (aday kopyasi)",
+    "bas_materyali": "MI_AV12_P45_Head (aday kopyasi)",
+    "sahip_onayi": "'Getir' (2026-12-13)"
+  },
+  "yan_silüet_ense_tumsegi_mm": {
+    "once": 9.2,
+    "aday_tur46": [
+      5.1,
+      5.2
+    ],
+    "uretim": [
+      5.3,
+      5.8
+    ]
+  },
+  "bas_govde_birlesiminde_normal_basamagi_derece": {
+    "once": [
+      9,
+      12
+    ],
+    "aday_tur46": [
+      0.5,
+      1.7
+    ]
+  },
+  "isikli_birlesim_cizgisi_rake_yuzde": {
+    "ense": {
+      "once": [
+        7.3,
+        7.8
+      ],
+      "aday": [
+        4.4,
+        4.8
+      ],
+      "uretim": [
+        4.6,
+        4.8
+      ]
+    },
+    "gogus_U": {
+      "aday_minus_uretim_puan": [
+        0.3,
+        0.5
+      ]
+    }
+  },
+  "base_color_mavi_basamak_yuzde": {
+    "ense": {
+      "once": 11.7,
+      "aday": 5.4,
+      "uretim": 4.9
+    },
+    "gogus_U": {
+      "once": 9.7,
+      "aday": 3.0,
+      "uretim": 2.8
+    },
+    "on": {
+      "once": 13.7,
+      "aday": 9.0,
+      "uretim": 7.0
+    },
+    "yan_sol": {
+      "once": 7.9,
+      "aday": 2.1,
+      "uretim": -0.1
+    }
+  },
+  "omuz_kaldiraci_ClavRetractDeg_4": {
+    "omuz_eklemleri_spine05e_gore_mm": "yaklasik 9-15 geriye (tek kosu, gurultulu)",
+    "omuz_genisligi_degisimi_mm": "+0.5..+2"
+  },
+  "poz_regresyon_seridi_kiyafetsiz_yerel": {
+    "yurume": "gecti",
+    "depar": "gecti",
+    "comelme": "gecti",
+    "kol_90_on": "gecti",
+    "kol_90_yan": "gecti",
+    "kol_basustu": "gecti",
+    "kenarda_asili": "gecti",
+    "boyun_donusu": "denenmedi"
+  },
+  "giyinik_regresyon_tur46_RetroTop": {
+    "bekleme_on": "kaldi (U7b gogus yuzeyini 8.9 mm disari itti, ust giysiden deri gorundu)",
+    "comelme_on": "kaldi (ayni neden)",
+    "bekleme_arka": "gecti",
+    "kosu_arka": "gecti",
+    "depar_yan": "gecti",
+    "asili_arka": "gecti"
+  },
+  "tur47_AV12_U7b_ChestGuard": {
+    "durum": "gövde ve baş ağına alındı, U7b ağırlığıyla sürülüyor, adayda açık ve kayıtlı",
+    "on_gogus_disari_tasma_mm": {
+      "once": [
+        8.7,
+        8.9
+      ],
+      "sonra": [
+        0.26,
+        0.28
+      ],
+      "pili_bolgesi": 0.0,
+      "pozlar": "bekleme, yürüme, jog, çömelme, kol 90 öne"
+    },
+    "motor_geri_okuma_vs_tasarim_cm": 9.6e-06,
+    "yan_siluet_ense_tumsegi_mm": [
+      5.34,
+      5.38
+    ],
+    "normal_basamagi_derece": {
+      "ense": 0.8,
+      "on_U": 1.19,
+      "boyun_yan_sol": 1.9,
+      "arka_3_4_sol": 1.06
+    },
+    "isikli_cizgi_rake_yuzde": {
+      "ense": 3.97,
+      "gogus_U": 2.88,
+      "on": 1.81,
+      "yan_sol": 5.0
+    },
+    "isikli_cizgi_yumusak_gogus_U_yuzde": {
+      "tur47": 1.95,
+      "tur45": "yaklasik 1.0",
+      "uretim": 0.82
+    },
+    "karmalar_tur47_sonu": {
+      "SKM_AV11d_Body": "f48fef59",
+      "SKM_AV11d_Head": "2b3be192",
+      "ABP_AV12_Body": "dc5175ad"
+    },
+    "giyinik_gorunum": "denenmedi (sahip talimatı: giyinik test yapılmadı)"
+  }
+}
