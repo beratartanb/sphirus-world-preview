@@ -1,0 +1,26 @@
+Single precision x86 64-bit with instructions: SSE2 SSE4.1 SSE4.2 AVX AVX2 F16C LZCNT TZCNT FMADD (FP Exceptions) (Debug Renderer) (Profile) (16-bit ObjectLayer) (ObjectStream) 
+[doctest] doctest version is "2.5.2"
+[doctest] run with "--help" for options
+===============================================================================
+SphirusBuild\ThirdParty\JoltPhysics-5.7.0\UnitTests\Physics\EstimateCollisionResponseTest.cpp(14):
+TEST SUITE: EstimateCollisionResponseTests
+TEST CASE:  TestEstimateCollisionResponse
+
+SphirusBuild\ThirdParty\JoltPhysics-5.7.0\UnitTests\UnitTestFramework.h(51): ERROR: CHECK( diff <= inTolerance ) is NOT correct!
+  values: CHECK( 1.06624e-06 <= 1e-06 )
+  logged: inLHS := -1.5, 2.43551, 2.04678
+          inRHS := -1.5, 2.43551, 2.04677
+          diff := 1.06624e-06
+          inTolerance := 1e-06
+
+SphirusBuild\ThirdParty\JoltPhysics-5.7.0\UnitTests\UnitTestFramework.h(51): ERROR: CHECK( diff <= inTolerance ) is NOT correct!
+  values: CHECK( 1.06624e-06 <= 1e-06 )
+  logged: inLHS := -1.5, 2.43551, 2.04678
+          inRHS := -1.5, 2.43551, 2.04677
+          diff := 1.06624e-06
+          inTolerance := 1e-06
+
+===============================================================================
+[doctest] test cases:     3 |     2 passed | 1 failed | 646 skipped
+[doctest] assertions: 57595 | 57593 passed | 2 failed |
+[doctest] Status: FAILURE!
