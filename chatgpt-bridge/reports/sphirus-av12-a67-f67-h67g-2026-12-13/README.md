@@ -3,6 +3,10 @@
 ![UE 5.9 ev sahnesi, F67 ve H67g](quarter.png)
 ![H67g R3 sol profil](left.png)
 
+[Yürüyüş başlangıcı · 2,37 sn](baslangic.mp4) · [Yürüyüş · duraklama dahil](yuruyus.mp4) · [Yakın dönüş](donus.mp4)
+
+İlk klip yürüyüşün kesintisiz ilk 98 karesini içeriyor. Yürüyüşte ekranın üst %65’i, dönüşte tam kare gösteriliyor. Oyun içi bellek uyarısı kayıtlarda korunuyor.
+
 **Beden, yüz ve saç ayrı ayrı REVIEW_REQUIRED.** Ev sahnesinde yeniden başlatılan test piyonudur. Üretim karakteri değişmedi. [Önceki A53b / H66 incelemesi](../sphirus-av12-a53b-h66-2026-12-13/README.md)
 
 | Bölge | Teşhis | Kaynak değişikliği | Görüntüde fark | Oyunda kontrol | Kalan |
