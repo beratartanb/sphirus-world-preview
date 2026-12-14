@@ -1,4 +1,8 @@
-# SPHIRUS · F146 / T146 · Yüz karşılaştırması
+# SPHIRUS · F146 / T146 · Son yüz modeli
+
+**14 Aralık 2026 · FINAL_SELECTED** — Kullanıcı F146’yı son yüz modeli olarak seçti. F146 başı ve T146 yüz malzemesi, A104 beden ve H104 saçla kaydedildi. Geri dönüş noktası F119.
+
+Editör boşken proje kökünden `Tools/Play-Final-Face.cmd` çalıştırıldığında ev sahnesi `BP_F146_Test_H104` ile açılır. Seçim kaydı `Saved/AgentHandoff/Anatomy/AV12_A70/FINAL_FACE.json` ve `face_handoff.json` içinde. Üretim GameMode’u, ortak hareket paketleri ve kıyafet çalışması değişmedi.
 
 ![İşaretli açıya göre Blender yakın planı, solda F144 ve sağda F146](Inspect146.png)
 
@@ -12,7 +16,7 @@
 
 ![Ön görünüş, Blender F144 ve F146](Contour146_front.png)
 
-**REVIEW_REQUIRED** · F146, A104 üzerinde ayrı kaydedilmiş bir test adayı. Üretim değişmedi. Estetik onay açık. Blender’da F144 ile F146, Unreal’da son kayıtlı F142 ile F146 karşılaştırıldı. F144 ve F145 için oyun paketi üretilmedi.
+**Teknik doğrulama · REVIEW_REQUIRED** — Yüz seçimi kesinleşti. Varsayılan proje açılışı ve birleşik karakterin hareket kontrolleri için aşağıdaki sınırlamalar sürüyor. Blender’da F144 ile F146, Unreal’da son kayıtlı F142 ile F146 karşılaştırıldı. F144 ve F145 için oyun paketi üretilmedi.
 
 | Bölge | Kaynakta ne değişti? | Karşılaştırma |
 |---|---|---|
@@ -57,7 +61,7 @@ Mesafeyle gözlenen LOD değerleri — Body 0/1, Head 0/1, HairMain2LOD 0/1/2/3,
 
 Elle seçilen LOD değerleri — Body 1/2/3, Head 1/2/3, HairMain2LOD 0, HairLoose2LOD 0, Eyebrows2LOD 0, Eyelashes2LOD 0.
 
-30 kare/sn altında kalan bölümler ve uzun aralıklar kısa süreli titreme ya da temas sorunlarını dışlamak için yetersiz. Yapay ara kare veya hızlandırma uygulanmadı.
+Yürüme kaydında 5,19 saniyelik bir boşluk var. 30 kare/sn altında kalan bölümler ve uzun aralıklar kısa süreli titreme ya da temas sorunlarını dışlamak için yetersiz. Yapay ara kare veya hızlandırma uygulanmadı.
 
 ## Yeniden açılış
 
@@ -70,4 +74,3 @@ L_GR_SphirusHouse içinde iki ayrı oturumda inceleme kameraları kullanıldı. 
 ## Önceki sürüm arşivi
 
 F142’nin [mimik](F142_face.mp4), [dönüş](F142_turn.mp4), [yürüme](F142_walk.mp4) ve [mesafe](F142_lod.mp4) kayıtları ile [örnek kareleri](filmreview142.png) karşılaştırma içindir. Önceki mesafe kaydında 1,52 saniye boşluk bulunuyor.
-
