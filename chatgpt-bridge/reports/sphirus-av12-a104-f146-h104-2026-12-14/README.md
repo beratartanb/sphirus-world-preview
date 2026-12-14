@@ -2,11 +2,17 @@
 
 ![İşaretli açıya göre Blender yakın planı, solda F144 ve sağda F146](Inspect146.png)
 
+![F146, ev sahnesi, Unreal yakın inceleme açısı](F146_quarter.png)
+
+[Önden oyun görüntüsü](F146_front.png) · Üst dudak tepeleri oyun ışığında daha keskin. Alt dudak altında koyu bir gölge var. Gözler ana portreye göre daha açık, saç çizgisi ve şakaklarda parlaklık değişiyor.
+
+![Unreal nötr yüz, solda F142 ve sağda F146](Delta146_expression00.png)
+
 ![Orijinal ana portre, Blender F144 ve F146](CompareStep146_master.png)
 
 ![Ön görünüş, Blender F144 ve F146](Contour146_front.png)
 
-**REVIEW_REQUIRED** · F146, A104 üzerinde kaydedilmiş Blender adayı. Üretim değişmedi. Oyun görüntüleri aşağıda sürümü ayrı belirtilen F142’ye ait. F146 için oyun onayı ve estetik onay açık.
+**REVIEW_REQUIRED** · F146, A104 üzerinde ayrı kaydedilmiş bir test adayı. Üretim değişmedi. Estetik onay açık. Blender’da F144 ile F146, Unreal’da son kayıtlı F142 ile F146 karşılaştırıldı. F144 ve F145 için oyun paketi üretilmedi.
 
 | Bölge | Kaynakta ne değişti? | Karşılaştırma |
 |---|---|---|
@@ -28,19 +34,40 @@
 
 Blender 5.3’te `Saved/AgentHandoff/Anatomy/AV12_A70/Inspect146.blend` dosyasını açıp F12 ile yakın plan alınabilir. F146 görünür, F144 gizli. İki nesnenin görünüm ve render durumları birlikte değiştirilir. Dokular paketlendi. Düzenlenebilir şekiller aynı klasörde `A104_F146_layers.blend` içinde. İki dosya da yeniden açıldı. Yeni katmanlar Tip dome, Chin taper ve Upper lip blend. Kaynak doku ve üretim dosyaları T146_BaseColor.png, Pigment146.npz, Lip146.npz, planes146.py ve bake146.py.
 
-Dört geometri seviyesinde F142'den okunan üçgen eşlemesiyle F144 → F146 karşılaştırmasında ters dönen üçgen, eş konumlu köşelerde ayrışma veya boyun sınırında kayma saptanmadı. Oyun içindeki otomatik LOD, saç ve kaş bağları, mimik, göz ve dudak teması bu kaynak ölçümünün dışında.
+Dört geometri seviyesinde F142'den okunan üçgen eşlemesiyle F144 → F146 karşılaştırmasında ters dönen üçgen, eş konumlu köşelerde ayrışma veya boyun sınırında kayma saptanmadı. Gerçek oyun kontrolleri aşağıda.
 
-## Önceki oyun kontrolü · F142 / T142
+## Gerçek oyun kontrolleri · F146
 
-![F142, Unreal oyunundan kayıt kareleri](filmreview142.png)
+![Üç çeyrek görünümü, Unreal F142 ve F146](Delta146_quarter.png)
 
-UE 5.9 CL61469031 · L_GR_SphirusHouse · BP_F142_Test_H104 · A104 · SKM_F142_Head · T142 · H104. 1152 × 720, özgün kare zamanları. Kontrollü yüz eğrileri ve klavye otomasyonu kullanıldı. Motorun görüntüdeki bütçe uyarısı korundu.
+[Sol](Delta146_left.png) · [Sağ](Delta146_right.png) · [Cephe](ComparePair146_front.png) · [Cephe işaretleri](OverlayPair146_front.png)
 
-| F142 videosu | Kare | Süre | Ortalama kare/sn | En uzun aralık |
-|---|---:|---:|---:|---:|
-| [Mimik](F142_face.mp4) | 163 | 5,18 sn | 31,3 | 35,6 ms |
-| [Dönüş](F142_turn.mp4) | 157 | 5,01 sn | 31,2 | 47,6 ms |
-| [Yürüme](F142_walk.mp4) | 212 | 5,25 sn | 40,2 | 60,1 ms |
-| [Mesafe](F142_lod.mp4) | 200 | 8,55 sn | 23,3 | 1518,5 ms |
+[Nötr](Delta146_expression00.png) · [Kapanış](Delta146_expression01.png) · [Bakışlar](Gaze146.png) · [Çene açık](Delta146_expression06.png) · [Karşı açı](reverse.png) · [Ev](idle.png) · [Tam boy](whole.png) · [Yakın](auto120.png) · [Uzak](auto990.png) · [Kayıtlardan kareler](filmreview146.png)
 
-Mesafe kaydında uzun boşluk var. Özel test başlangıcında BpGeneratorUltimate kapalıydı. F146 hazırlanırken ortak editör başka bir işin kilidinde kaldı. F146 Unreal aktarımı, bağların yenilenmesi, oyun kaydı ve normal proje açılışı henüz doğrulanmadı.
+1152 × 720 piksel, normal oynatma hızı, kaydedilmiş kare zamanları. Kontrollü yüz dizisi ARKit klibine uygulanan test eğrileriyle kırpma, bakış, hafif gülümseme, dudak ve çene hareketini sınar. Doğal konuşma ve diş temasının tüm ifadelerde doğrulanması açık.
+
+| Kayıt | Kare | Süre (sn) | Ort. kare/sn | En uzun aralık (ms) | Aynı içerikli kare sayısı |
+|---|---:|---:|---:|---:|---:|
+| [Yürüme](walk.mp4) | 163 | 9.92 | 16.3 | 5192.6 | 0 |
+| [Dönüş](turn.mp4) | 149 | 4.98 | 29.7 | 67.0 | 0 |
+| [Mesafe](lod.mp4) | 198 | 6.99 | 28.2 | 331.6 | 0 |
+| [Mimik](face.mp4) | 171 | 5.44 | 31.3 | 36.2 | 0 |
+
+Mesafeyle gözlenen LOD değerleri — Body 0/1, Head 0/1, HairMain2LOD 0/1/2/3, HairLoose2LOD 0/1/2/3, Eyebrows2LOD 0, Eyelashes2LOD 0/2.
+
+Elle seçilen LOD değerleri — Body 1/2/3, Head 1/2/3, HairMain2LOD 0, HairLoose2LOD 0, Eyebrows2LOD 0, Eyelashes2LOD 0.
+
+30 kare/sn altında kalan bölümler ve uzun aralıklar kısa süreli titreme ya da temas sorunlarını dışlamak için yetersiz. Yapay ara kare veya hızlandırma uygulanmadı.
+
+## Yeniden açılış
+
+UE 5.9 CL61469031 · sphirus_UE59/sphirus.uproject. Editör boşken `Saved/AgentHandoff/Anatomy/AV12_A70/Play-A104-F146-H104-T146.cmd` çalıştırılır. Aynı klasörde A104_F146_layers.blend, planes146.py, bake146.py, Hair/Brow146.blend ve devir kayıtları bulunur. MetaHumanMaker kamera kodu ve kayıtlı Google GNM çözümü kamera çalışmasında kullanıldı. Kaynak Blender 5.3'te yeniden açıldı.
+
+`/Game/Sphirus/Anatomy/AV12_A70/` altında BP_GM_F146_Test_H104, BP_F146_Test_H104, SKM_F146_Head ve MI_T146_Head. A70Read ile baş dört seviyeye aktarıldı. F142 ile doğrudan karşılaştırmada dört LOD'un üçgen eşlemeleri, kemik yapısı ve ağırlık imzaları aynı kaldı. Kaynak ile motor yüzeyinin eşlenen köşeleri arasındaki en büyük aktarım farkı 0,00003 mm'nin altında. Bu değer fotoğraf eşleşmesini ölçmüyor. H104 saç köklerinin yakınında örneklenen yüzeyler ayrıca karşılaştırıldı. Hareketli tutam teması ayrı bir kontrol. SKM_AV11d_Head_DNA ve ABP_AV12_Face korundu. İki saç, kaş ve kirpik bağı F146 için kaydedildi. Yeniden açılıştan sonra kontrol edilen 458 paketin özeti değişmedi.
+
+L_GR_SphirusHouse içinde iki ayrı oturumda inceleme kameraları kullanıldı. Küçük poz farkları var. Hareket girişi klavye otomasyonu. BpGeneratorUltimate testte kapalı. Kayıt aracı oyuncu başlatıcısında yok. Varsayılan açılış doğrulanmadı. FromSlide ve ToSlide içinde Break Simulation Tick Params düğümünün artık bulunmayan Moving Comps pinine bağlı olduğu yönünde derleyici hatası sürüyor. Ortak hareket paketlerini değiştirmedim. Omuz ve koltukaltı yüksek açıları, alt LOD U4_Clav ve hareketli saç teması hâlâ açık. Kıyafet, locomotion ve genel fizik paketleri değiştirilmedi.
+
+## Önceki sürüm arşivi
+
+F142’nin [mimik](F142_face.mp4), [dönüş](F142_turn.mp4), [yürüme](F142_walk.mp4) ve [mesafe](F142_lod.mp4) kayıtları ile [örnek kareleri](filmreview142.png) karşılaştırma içindir. Önceki mesafe kaydında 1,52 saniye boşluk bulunuyor.
+
