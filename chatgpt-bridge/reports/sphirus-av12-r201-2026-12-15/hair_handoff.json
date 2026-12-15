@@ -1,0 +1,68 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "user_accepted": false,
+  "production_replaced": false,
+  "project": "<PROJECT>\\sphirus.uproject",
+  "engine": "UE 5.9 CL61469031",
+  "root": "/Game/Sphirus/Anatomy/AV12_A70/",
+  "reference": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R194\\Report195\\01_original_character.webp",
+  "before": "R195",
+  "baseline_check": {
+    "count": 439,
+    "mismatch": []
+  },
+  "content_manifest": ".\\assets.json",
+  "evidence": ".\\index.html",
+  "source": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Source_A196_R196_F196.blend",
+  "reopen": {
+    "head_cm": 4.866735528707977e-05,
+    "pc_cm": 7.62939453125e-06,
+    "mean_cm": 7.611233741044998e-06,
+    "reopened": true,
+    "pc_count": 52,
+    "body": "A196",
+    "version": "R196"
+  },
+  "working_scripts": "<WORK>\\R196",
+  "saved_scripts": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Repro196",
+  "head": "F196",
+  "body": "A196",
+  "outfit": "Henley / Shorts from inherited candidate. No shared garment edits",
+  "animation": "ML160/ML_R196",
+  "launcher": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Play-R196.ps1",
+  "bindings": {
+    "HairMain2": [
+      "/Game/Sphirus/Anatomy/AV12_A70/GR_H182_Main.GR_H182_Main",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F196_H182_Main.GB_F196_H182_Main"
+    ],
+    "HairLoose2": [
+      "/Game/Sphirus/Anatomy/AV12_A70/GR_H182_Loose.GR_H182_Loose",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F196_H182_Loose.GB_F196_H182_Loose"
+    ],
+    "Eyebrows2": [
+      "/Game/Sphirus/Anatomy/AV12_A70/GR_F196_Brow.GR_F196_Brow",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F196_Brow.GB_F196_Brow"
+    ],
+    "Eyelashes2": [
+      "/Game/Sphirus/CharacterLab/GD31_IdentityMaster_20261011/Grooms/GR_GD31_Eyelashes_S_Thin.GR_GD31_Eyelashes_S_Thin",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F196_Lash.GB_F196_Lash"
+    ]
+  },
+  "match": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Match_F196_H181.blend",
+  "material": "MI_H196_Auburn",
+  "params": {
+    "Roughness": [
+      0.8180000185966492,
+      0.849
+    ],
+    "Scatter": [
+      0.3100000023841858,
+      0.329
+    ]
+  },
+  "rebind_on": "Head, rest pose, scalp, topology, UV, LOD, groom order or shape changes. Retest both bindings, brow, lashes and contact.",
+  "open": [
+    "Dark roots and nape, temple coverage, overbroad crown lighting",
+    "Motion and automatic lower LOD contact with neck, ears and clothing"
+  ]
+}

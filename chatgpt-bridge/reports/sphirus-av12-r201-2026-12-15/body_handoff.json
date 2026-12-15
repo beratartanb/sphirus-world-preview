@@ -1,0 +1,178 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "user_accepted": false,
+  "production_replaced": false,
+  "project": "<PROJECT>\\sphirus.uproject",
+  "engine": "UE 5.9 CL61469031",
+  "root": "/Game/Sphirus/Anatomy/AV12_A70/",
+  "reference": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R194\\Report195\\01_original_character.webp",
+  "before": "R195",
+  "baseline_check": {
+    "count": 439,
+    "mismatch": []
+  },
+  "content_manifest": ".\\assets.json",
+  "evidence": ".\\index.html",
+  "source": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Source_A196_R196_F196.blend",
+  "reopen": {
+    "head_cm": 4.866735528707977e-05,
+    "pc_cm": 7.62939453125e-06,
+    "mean_cm": 7.611233741044998e-06,
+    "reopened": true,
+    "pc_count": 52,
+    "body": "A196",
+    "version": "R196"
+  },
+  "working_scripts": "<WORK>\\R196",
+  "saved_scripts": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Repro196",
+  "head": "F196",
+  "body": "A196",
+  "outfit": "Henley / Shorts from inherited candidate. No shared garment edits",
+  "animation": "ML160/ML_R196",
+  "launcher": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Play-R196.ps1",
+  "body_slot": [
+    "/Game/Sphirus/Anatomy/AV12_A70/SKM_A196_Body.SKM_A196_Body",
+    "/Game/Sphirus/Anatomy/AV12_A70/MI_A196_Body.MI_A196_Body"
+  ],
+  "material": {
+    "Micro Skin Normal Strength": [
+      1.2000000476837158,
+      1.07
+    ],
+    "Specular Global Multiply Post-Bake": [
+      1.0,
+      0.955
+    ]
+  },
+  "anatomy": [
+    "ML160/AS_R196",
+    "ML160/GC_R196",
+    "ML160/ML_R196"
+  ],
+  "model": {
+    "samples": 744,
+    "base": "A195",
+    "baseline": "ML_R195",
+    "order": [
+      "clavicle_l",
+      "upperarm_l",
+      "lowerarm_l",
+      "calf_l",
+      "thigh_l",
+      "clavicle_r",
+      "upperarm_r",
+      "lowerarm_r",
+      "calf_r",
+      "thigh_r",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "spine_04",
+      "spine_05"
+    ],
+    "net": "spine and limb interaction",
+    "ranks": 8,
+    "variance": 0.6889109771909393,
+    "control": [
+      {
+        "joints": [
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "calf_l",
+          "thigh_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "calf_r",
+          "thigh_r"
+        ],
+        "mm": [
+          0.027866763164317705,
+          0.1440728452775151,
+          2.566015947334408
+        ],
+        "challenge": [
+          1.414011511500948,
+          1.1047823266578616,
+          1.1654383579653191,
+          1.9817026527414658,
+          1.6637074800804768,
+          1.2768024158842093
+        ]
+      },
+      {
+        "joints": [
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "calf_l",
+          "thigh_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "calf_r",
+          "thigh_r",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "spine_04",
+          "spine_05",
+          "neck_01",
+          "pelvis"
+        ],
+        "mm": [
+          0.027660687017518424,
+          0.14512891240997094,
+          2.199194083940407
+        ],
+        "challenge": [
+          0.5634352390873834,
+          0.5582037725272397,
+          0.8231966307984555,
+          1.9817069549056563,
+          1.1099314722473723,
+          1.0085049766991607
+        ]
+      },
+      {
+        "joints": [
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "calf_l",
+          "thigh_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "calf_r",
+          "thigh_r",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "spine_04",
+          "spine_05"
+        ],
+        "mm": [
+          0.027660686166129392,
+          0.14513015544922167,
+          2.199194385575076
+        ],
+        "challenge": [
+          0.5634372580881721,
+          0.5582052416111306,
+          0.8231966621861655,
+          1.9817069326017778,
+          1.1099352326033476,
+          1.0085051164364762
+        ]
+      }
+    ]
+  },
+  "knee_test": "motion200/twofoot_helpers.npy, offline playback diagnostic; do not stack over active driver",
+  "problems": [
+    "Posterior shoulder, axilla, high flexion, abdomen and natural posture",
+    "Held-out regression in bilateral 150 degrees and 38972/188",
+    "No blanket vertical offset"
+  ]
+}

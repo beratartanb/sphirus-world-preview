@@ -1,0 +1,66 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "user_accepted": false,
+  "production_replaced": false,
+  "project": "<PROJECT>\\sphirus.uproject",
+  "engine": "UE 5.9 CL61469031",
+  "root": "/Game/Sphirus/Anatomy/AV12_A70/",
+  "reference": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R194\\Report195\\01_original_character.webp",
+  "before": "R195",
+  "baseline_check": {
+    "count": 439,
+    "mismatch": []
+  },
+  "content_manifest": ".\\assets.json",
+  "evidence": ".\\index.html",
+  "source": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Source_A196_R196_F196.blend",
+  "reopen": {
+    "head_cm": 4.866735528707977e-05,
+    "pc_cm": 7.62939453125e-06,
+    "mean_cm": 7.611233741044998e-06,
+    "reopened": true,
+    "pc_count": 52,
+    "body": "A196",
+    "version": "R196"
+  },
+  "working_scripts": "<WORK>\\R196",
+  "saved_scripts": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Repro196",
+  "head": "F196",
+  "body": "A196",
+  "outfit": "Henley / Shorts from inherited candidate. No shared garment edits",
+  "animation": "ML160/ML_R196",
+  "launcher": "<PROJECT>\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R196\\Play-R196.ps1",
+  "face_slot": [
+    "/Game/Sphirus/Anatomy/AV12_A70/SKM_F196_Head.SKM_F196_Head",
+    "/Game/Sphirus/Anatomy/AV12_A70/MI_T196_Head.MI_T196_Head"
+  ],
+  "material": {
+    "Micro Skin Normal Strength": [
+      1.2000000476837158,
+      1.07
+    ],
+    "Specular Global Multiply Post-Bake": [
+      1.0,
+      0.955
+    ]
+  },
+  "dna": "Inherited MetaHuman setup. No DNA regeneration.",
+  "levels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "changes": [
+    "Orbital support",
+    "Infraorbital transition",
+    "Malar and lateral cheek",
+    "Ala and oral transition",
+    "Lower face"
+  ],
+  "reject": "F197",
+  "open": [
+    "Neutral gaze, mouth interior, lower eyelid contact",
+    "Live face graph and speech"
+  ]
+}

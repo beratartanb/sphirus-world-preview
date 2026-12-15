@@ -1,0 +1,120 @@
+{
+  "samples": 744,
+  "base": "A195",
+  "baseline": "ML_R195",
+  "order": [
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "calf_l",
+    "thigh_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "calf_r",
+    "thigh_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "spine_05"
+  ],
+  "net": "spine and limb interaction",
+  "ranks": 8,
+  "variance": 0.6889109771909393,
+  "control": [
+    {
+      "joints": [
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "calf_l",
+        "thigh_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "calf_r",
+        "thigh_r"
+      ],
+      "mm": [
+        0.027866763164317705,
+        0.1440728452775151,
+        2.566015947334408
+      ],
+      "challenge": [
+        1.414011511500948,
+        1.1047823266578616,
+        1.1654383579653191,
+        1.9817026527414658,
+        1.6637074800804768,
+        1.2768024158842093
+      ]
+    },
+    {
+      "joints": [
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "calf_l",
+        "thigh_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "calf_r",
+        "thigh_r",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05",
+        "neck_01",
+        "pelvis"
+      ],
+      "mm": [
+        0.027660687017518424,
+        0.14512891240997094,
+        2.199194083940407
+      ],
+      "challenge": [
+        0.5634352390873834,
+        0.5582037725272397,
+        0.8231966307984555,
+        1.9817069549056563,
+        1.1099314722473723,
+        1.0085049766991607
+      ]
+    },
+    {
+      "joints": [
+        "clavicle_l",
+        "upperarm_l",
+        "lowerarm_l",
+        "calf_l",
+        "thigh_l",
+        "clavicle_r",
+        "upperarm_r",
+        "lowerarm_r",
+        "calf_r",
+        "thigh_r",
+        "spine_01",
+        "spine_02",
+        "spine_03",
+        "spine_04",
+        "spine_05"
+      ],
+      "mm": [
+        0.027660686166129392,
+        0.14513015544922167,
+        2.199194385575076
+      ],
+      "challenge": [
+        0.5634372580881721,
+        0.5582052416111306,
+        0.8231966621861655,
+        1.9817069326017778,
+        1.1099352326033476,
+        1.0085051164364762
+      ]
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "R196Run1": {
+    "ml": "ML_R196",
+    "gpu_ms_p50_p95": [
+      9.507,
+      10.098
+    ],
+    "gt_ms_p50_p95": [
+      13.036,
+      14.753
+    ],
+    "body_lod": [
+      "0",
+      "1"
+    ],
+    "head_lod": [
+      "0",
+      "1"
+    ],
+    "first_release": {
+      "release": 4.25,
+      "delay": 0.05769999999999986,
+      "stop": 1.0128999999999984,
+      "distance": 201.38629999999995,
+      "step": -75.0,
+      "expected": -75.0,
+      "pre": {
+        "time": 4.8879,
+        "pts": 4.732648301869631,
+        "vid": 188,
+        "cm_s": 191.91,
+        "dt_ms": 25.0,
+        "brake": "432.25",
+        "limit": "193.61",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.1250/0.0072,M_Neutral_Transition_Run_to_Walk_Lfoot/0.6081/1.0000,",
+        "body_toe_y": 2.234,
+        "source_toe_y": 8.914,
+        "pos": "592.8318,0.0000,88.1501"
+      },
+      "post": {
+        "time": 4.9129000000000005,
+        "pts": 4.758881501853466,
+        "vid": 189,
+        "cm_s": 116.91,
+        "dt_ms": 25.0,
+        "brake": "3000.00",
+        "limit": "191.91",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.1500/0.0280,M_Neutral_Transition_Run_to_Walk_Lfoot/0.6294/1.0000,",
+        "body_toe_y": 3.933,
+        "source_toe_y": 8.796,
+        "pos": "595.7545,0.0000,88.1501"
+      }
+    },
+    "mm": [],
+    "toe_window_frames": 6
+  },
+  "R196Run2": {
+    "ml": "ML_R196",
+    "gpu_ms_p50_p95": [
+      9.755,
+      10.495
+    ],
+    "gt_ms_p50_p95": [
+      14.426,
+      16.729
+    ],
+    "body_lod": [
+      "0",
+      "1"
+    ],
+    "head_lod": [
+      "0",
+      "1"
+    ],
+    "first_release": {
+      "release": 4.25,
+      "delay": 0.03479999999999994,
+      "stop": 1.1765000000000008,
+      "distance": 251.30579999999998,
+      "step": -27.879999999999995,
+      "expected": -27.886334199999997,
+      "pre": {
+        "time": 5.2597999999999985,
+        "pts": 5.105662297457457,
+        "vid": 180,
+        "cm_s": 97.22,
+        "dt_ms": 27.778,
+        "brake": "890.51",
+        "limit": "180.00",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.4889/0.8738,M_Neutral_Walk_Loop_F/2.0570/1.0000,M_Neutral_Transition_Run_to_Walk_Lfoot/0.9269/1.0000,",
+        "body_toe_y": 15.277999999999999,
+        "source_toe_y": 17.151,
+        "pos": "644.7194,0.0000,88.1501"
+      },
+      "post": {
+        "time": 5.287600000000001,
+        "pts": 5.1363750994205475,
+        "vid": 181,
+        "cm_s": 69.34,
+        "dt_ms": 27.778,
+        "brake": "1003.90",
+        "limit": "180.00",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.5167/0.9259,M_Neutral_Walk_Loop_F/2.0854/1.0000,",
+        "body_toe_y": 15.396,
+        "source_toe_y": 17.293,
+        "pos": "646.6455,0.0000,88.1501"
+      }
+    },
+    "mm": [],
+    "toe_window_frames": 4
+  },
+  "R198Brake": {
+    "ml": "ML_R196",
+    "gpu_ms_p50_p95": [
+      9.515,
+      10.425
+    ],
+    "gt_ms_p50_p95": [
+      13.96,
+      16.521
+    ],
+    "body_lod": [
+      "0",
+      "1"
+    ],
+    "head_lod": [
+      "0",
+      "1"
+    ],
+    "first_release": {
+      "release": 4.25,
+      "delay": 0.05089999999999972,
+      "stop": 1.1405999999999992,
+      "distance": 238.30209999999994,
+      "step": -21.75,
+      "expected": -21.75,
+      "pre": {
+        "time": 4.890599999999999,
+        "pts": 4.7406469993293285,
+        "vid": 189,
+        "cm_s": 192.2,
+        "dt_ms": 25.0,
+        "brake": "432.76",
+        "limit": "193.92",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.1250/0.0072,M_Neutral_Transition_Run_to_Walk_Rfoot/1.0571/1.0000,",
+        "body_toe_y": 7.417,
+        "source_toe_y": 13.736999999999998,
+        "pos": "597.9890,0.0000,88.1501"
+      },
+      "post": {
+        "time": 4.9155999999999995,
+        "pts": 4.763892099261284,
+        "vid": 190,
+        "cm_s": 170.45,
+        "dt_ms": 25.0,
+        "brake": "870.00",
+        "limit": "192.20",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.1500/0.0280,M_Neutral_Transition_Run_to_Walk_Rfoot/1.0783/1.0000,",
+        "body_toe_y": 9.280999999999999,
+        "source_toe_y": 13.541,
+        "pos": "602.2504,0.0000,88.1501"
+      }
+    },
+    "mm": [],
+    "toe_window_frames": 0
+  },
+  "R198Repeat": {
+    "ml": "ML_R196",
+    "gpu_ms_p50_p95": [
+      10.39,
+      11.338
+    ],
+    "gt_ms_p50_p95": [
+      12.779,
+      14.748
+    ],
+    "body_lod": [
+      "0",
+      "1"
+    ],
+    "head_lod": [
+      "0",
+      "1"
+    ],
+    "first_release": {
+      "release": 4.25,
+      "delay": 0.08270000000000022,
+      "stop": 1.1672000000000011,
+      "distance": 240.70850000000007,
+      "step": -26.94999999999999,
+      "expected": -26.94912,
+      "pre": {
+        "time": 4.918900000000001,
+        "pts": 4.750803399831057,
+        "vid": 153,
+        "cm_s": 183.69,
+        "dt_ms": 31.064,
+        "brake": "422.20",
+        "limit": "185.47",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.1311/0.0111,M_Neutral_Transition_Run_to_Walk_Lfoot/0.6328/1.0000,",
+        "body_toe_y": 3.9400000000000004,
+        "source_toe_y": 8.647,
+        "pos": "599.7437,0.0000,88.1501"
+      },
+      "post": {
+        "time": 4.9498999999999995,
+        "pts": 4.780635200440884,
+        "vid": 154,
+        "cm_s": 156.74,
+        "dt_ms": 30.976,
+        "brake": "870.00",
+        "limit": "183.69",
+        "stack": "ABP_Sph_GASP_C,AnimNode_MotionMatching:A_AV12_Walk_Stop_F_Lfoot_Mom2/1.1620/0.0424,M_Neutral_Transition_Run_to_Walk_Lfoot/0.6591/1.0000,",
+        "body_toe_y": 7.199999999999999,
+        "source_toe_y": 8.906,
+        "pos": "604.5991,0.0000,88.1501"
+      }
+    },
+    "mm": [],
+    "toe_window_frames": 4
+  },
+  "R200Search": {
+    "ml": "ML_R196",
+    "gpu_ms_p50_p95": [
+      10.454,
+      11.156
+    ],
+    "gt_ms_p50_p95": [
+      13.044,
+      14.535
+    ],
+    "body_lod": [
+      "0",
+      "1"
+    ],
+    "head_lod": [
+      "0",
+      "1"
+    ],
+    "first_release": {
+      "release": 4.25,
+      "delay": 0.05660000000000065,
+      "stop": 0.9314,
+      "distance": 241.81870000000004,
+      "step": -63.22,
+      "expected": -63.218,
+      "pre": {
+        "time": 5.1189,
+        "pts": 4.955779600888491,
+        "vid": 159,
+        "cm_s": 74.05,
+        "dt_ms": 30.956,
+        "brake": "2000.00",
+        "limit": "180.00",
+        "stack": "ABP_B_GASP_C,AnimNode_MotionMatching:M_Relaxed_Walk_Stop_F_Lfoot/1.3947/0.0414,M_Relaxed_Transition_Run_to_Walk_Lfoot/1.9525/1.0000,",
+        "body_toe_y": 11.596,
+        "source_toe_y": 13.076,
+        "pos": "710.6520,0.0000,88.1501"
+      },
+      "post": {
+        "time": 5.150500000000001,
+        "pts": 4.988329701125622,
+        "vid": 160,
+        "cm_s": 10.83,
+        "dt_ms": 31.609,
+        "brake": "2000.00",
+        "limit": "180.00",
+        "stack": "ABP_B_GASP_C,AnimNode_MotionMatching:M_Relaxed_Walk_Stop_F_Lfoot/1.4263/0.0908,M_Relaxed_Transition_Run_to_Walk_Lfoot/1.9889/1.0000,",
+        "body_toe_y": 11.225,
+        "source_toe_y": 12.6,
+        "pos": "710.9944,0.0000,88.1501"
+      }
+    },
+    "mm": [],
+    "toe_window_frames": 0
+  },
+  "R201Search": {
+    "ml": "ML_R196",
+    "gpu_ms_p50_p95": [
+      9.457,
+      10.312
+    ],
+    "gt_ms_p50_p95": [
+      13.494,
+      15.416
+    ],
+    "body_lod": [
+      "0",
+      "1"
+    ],
+    "head_lod": [
+      "0",
+      "1"
+    ],
+    "first_release": {
+      "release": 4.25,
+      "delay": 0.02600000000000091,
+      "stop": 0.8697000000000017,
+      "distance": 237.77319999999997,
+      "step": -54.96,
+      "expected": -50.0,
+      "pre": {
+        "time": 5.0947,
+        "pts": 4.94043730199337,
+        "vid": 196,
+        "cm_s": 54.96,
+        "dt_ms": 25.0,
+        "brake": "2000.00",
+        "limit": "180.00",
+        "stack": "ABP_B_GASP_C,AnimNode_MotionMatching:M_Relaxed_Walk_Stop_F_Lfoot/1.4083/0.0608,M_Relaxed_Transition_Run_to_Walk_Lfoot/1.9356/1.0000,",
+        "body_toe_y": 11.943999999999999,
+        "source_toe_y": 13.482000000000001,
+        "pos": "708.7316,0.0000,88.1501"
+      },
+      "post": {
+        "time": 5.119700000000002,
+        "pts": 4.9677949026227,
+        "vid": 197,
+        "cm_s": 0.0,
+        "dt_ms": 25.0,
+        "brake": "2000.00",
+        "limit": "180.00",
+        "stack": "ABP_B_GASP_C,AnimNode_MotionMatching:M_Relaxed_Walk_Stop_F_Lfoot/1.4333/0.1040,M_Relaxed_Transition_Run_to_Walk_Lfoot/1.9644/1.0000,",
+        "body_toe_y": 11.636,
+        "source_toe_y": 13.102,
+        "pos": "708.7316,0.0000,88.1501"
+      }
+    },
+    "mm": [],
+    "toe_window_frames": 0
+  }
+}
