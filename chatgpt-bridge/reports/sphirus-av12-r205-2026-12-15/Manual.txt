@@ -1,0 +1,3 @@
+Şablon. sphirus_UE59 ve SphirusBuild yerel köklerini kendi kurulumunuzla değiştirin.
+
+"sphirus_UE59/sphirus.uproject" /Game/Sphirus/Test/L_Sph_MoveTest?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F204_Test_R205.BP_GM_F204_Test_R205_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 40" -NoLiveCoding -log=R205Manual.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph202Host/Plugins/SphLab202/SphLab202.uplugin -EnablePlugins=SphAnatomyML,SphLab202 -DisablePlugins=BpGeneratorUltimate

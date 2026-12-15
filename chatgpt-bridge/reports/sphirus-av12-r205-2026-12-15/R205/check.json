@@ -1,0 +1,26 @@
+{
+  "samples": 744,
+  "base": "A196",
+  "baseline": "ML_R196",
+  "order": [
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "calf_l",
+    "thigh_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "calf_r",
+    "thigh_r",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "spine_04",
+    "spine_05"
+  ],
+  "net": "single Neural Morph with additional bilateral anatomical fields",
+  "activation_mae": 0.002841270172918073,
+  "activation_max": 0.3552930179007316,
+  "outputs": 64
+}
