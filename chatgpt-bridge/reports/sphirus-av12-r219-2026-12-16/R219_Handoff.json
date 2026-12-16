@@ -1,0 +1,480 @@
+{
+  "date_local": "2026-12-16",
+  "candidate": "R219",
+  "status": "REVIEW_REQUIRED",
+  "production_replaced": false,
+  "user_accepted": false,
+  "engine": "5.9.0-61469031",
+  "project": "sphirus_UE59",
+  "root": "/Game/Sphirus/Anatomy/AV12_A70/",
+  "game_mode": "/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219",
+  "pawn": "/Game/Sphirus/Anatomy/AV12_A70/BP_F219_Test_R219",
+  "fallback": [
+    "/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F204_Test_R205",
+    "R196"
+  ],
+  "face": "F219 / T215",
+  "body": "A215 / MI_A202_Body",
+  "groom": "H215 / MI_H202_Auburn / F219 brow",
+  "game_slots": {
+    "Face": [
+      "/Game/Sphirus/Anatomy/AV12_A70/SKM_F219_Head.SKM_F219_Head",
+      "/Game/Sphirus/Anatomy/AV12_A70/MI_T215_Head.MI_T215_Head"
+    ],
+    "Manny": [
+      "/Game/Sphirus/Anatomy/AV12_A70/SKM_A215_Body.SKM_A215_Body",
+      "/Game/Sphirus/Anatomy/AV12_A70/MI_A202_Body.MI_A202_Body"
+    ],
+    "HairMain2": [
+      "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Main.GR_H215_Main",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main.GB_F219_R219_H215_Main"
+    ],
+    "HairLoose2": [
+      "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Loose.GR_H215_Loose",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose.GB_F219_R219_H215_Loose"
+    ],
+    "Eyebrows2": [
+      "/Game/Sphirus/Anatomy/AV12_A70/GR_F219_Brow.GR_F219_Brow",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_Brow.GB_F219_R219_Brow"
+    ],
+    "Eyelashes2": [
+      "/Game/Sphirus/CharacterLab/GD31_IdentityMaster_20261011/Grooms/GR_GD31_Eyelashes_S_Thin.GR_GD31_Eyelashes_S_Thin",
+      "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_Lash.GB_F219_R219_Lash"
+    ]
+  },
+  "ML": {
+    "Epic": "Neural Morph Model",
+    "network": "ML_R216",
+    "target": "Manny",
+    "weight": 1,
+    "input_bones": 15,
+    "input_columns": 90,
+    "channels": 81,
+    "train_rows": 744,
+    "test_family": "D",
+    "load_input": false,
+    "requires_revalidation_on": [
+      "rest shape",
+      "skin weights",
+      "upstream corrective",
+      "bone transforms",
+      "LODs"
+    ]
+  },
+  "binding_recheck": [
+    "topology",
+    "UV",
+    "scalp",
+    "LOD",
+    "groom order",
+    "bind pose",
+    "identity mesh"
+  ],
+  "source_workspace": "R210",
+  "project_workspace": "sphirus_UE59\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R210",
+  "scripts": "sphirus_UE59\\Saved\\AgentHandoff\\Anatomy\\AV12_A70\\ML160\\Review186\\R210\\Teslim219\\Scripts",
+  "status_by_area": {
+    "reopen": "VERIFIED",
+    "face": "PARTIAL",
+    "deformation": "PARTIAL",
+    "anatomy": "PARTIAL",
+    "hair": "PARTIAL",
+    "skin": "PARTIAL",
+    "live_support": "NOT_VERIFIED",
+    "isolated_game": "VERIFIED",
+    "normal": "BLOCKED BpGeneratorUltimate / UECPSteamRuntime",
+    "packaged": "NOT_TESTED"
+  },
+  "content": {
+    "/Game/Sphirus/Anatomy/AV12_A70/BP_F219_Test_R219": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/BP_F219_Test_R219.uasset",
+      "bytes": 71697,
+      "sha256": "662f1baa5835a8b8d97252b8fee5ec44f117600ddbd645e18415db0da551ee19"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.uasset",
+      "bytes": 27212,
+      "sha256": "c6cd54cb566476442712bb2f8f4c88b625defcaa312a5001ca13a35894b588bb"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_Brow": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GB_F219_R219_Brow.uasset",
+      "bytes": 6814,
+      "sha256": "f54ea1395635506a5a54630a322bac650ab776df5ef87363ac161407d3cf6fec"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose.uasset",
+      "bytes": 6844,
+      "sha256": "155adc400cfa4191f76b076681f9b78bb4bd0a00f1b3c1af0014a7cf4a8ecd29"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main.uasset",
+      "bytes": 6831,
+      "sha256": "59223770feeed9264edf34ed74443a7d19e258c4281774cacc705c995ae29642"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_Lash": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GB_F219_R219_Lash.uasset",
+      "bytes": 6914,
+      "sha256": "a4c1e1c61dab761161695b9a47566fa7a081d22c95223ac4461b89832265d467"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GR_F219_Brow": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GR_F219_Brow.uasset",
+      "bytes": 103895,
+      "sha256": "022a4db0762d9ca065d6a446ced52fa6fdb4a70d27345a8d2d57d865e48fc59d"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Loose": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GR_H215_Loose.uasset",
+      "bytes": 527958,
+      "sha256": "98c67d334b38490382f6106e73574bcf53cdd1f385523aec4ce33d966547a8d5"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Main": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/GR_H215_Main.uasset",
+      "bytes": 25714474,
+      "sha256": "d8139be31bf865bfacb87cf451c8dab92273919b2c49bfbfa1d90cf0552fcd00"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/MI_A202_Body": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/MI_A202_Body.uasset",
+      "bytes": 16494,
+      "sha256": "1318f6b98ddb4c777375c25acdb7ae38bc88e5246ad90266a62c0f88dd90a3a7"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/MI_H202_Auburn": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/MI_H202_Auburn.uasset",
+      "bytes": 9295,
+      "sha256": "008eabd6af6f1ba660a2ab4150a0db3b27d30543b28e93eccfcaed7d766b9931"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/MI_T215_Head": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/MI_T215_Head.uasset",
+      "bytes": 12165,
+      "sha256": "9c3bc0037bb6b52eb9f235a33fb3587bb2b88096d7c657bc503416abb80b369b"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/ML160/AS_Pair215": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/ML160/AS_Pair215.uasset",
+      "bytes": 419202,
+      "sha256": "010374950fd4873148ae13fa7de2333fafde0fb981cb1bbc4c61ed63ba8e09da"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/ML160/AS_R216": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/ML160/AS_R216.uasset",
+      "bytes": 36522577,
+      "sha256": "a281c45b6617445bc83f9d22bde66432f74bb2265d34272eae6f62949b592af6"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/ML160/GC_Pair215": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/ML160/GC_Pair215.uasset",
+      "bytes": 4601712,
+      "sha256": "ab7cc8f4f82847525502749fd8b1a25d7e701ca709e7b344e4c0d05d198cec87"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/ML160/GC_R216": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/ML160/GC_R216.uasset",
+      "bytes": 427295403,
+      "sha256": "69e751df28ad4cf458ed83c26e41d4201a070bb81f0c3593e5967b1579c9fd62"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/ML160/ML_R216": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/ML160/ML_R216.uasset",
+      "bytes": 4504069,
+      "sha256": "eb33510f9c477ed9c070c7230df3f88dc73976111a0abdb9141c54f7bd99420c"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/SKM_A215_Body": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/SKM_A215_Body.uasset",
+      "bytes": 22964828,
+      "sha256": "b7510ea914bcdea6cdb38a5ab326c801e23120087d6ca22a4d586e0403c26ce5"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/SKM_F219_Head": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/SKM_F219_Head.uasset",
+      "bytes": 8563089,
+      "sha256": "cfc4c9ac17ae353ddbc31f3f426257916154905c3ce6da1ca3a3a5f26872cc47"
+    },
+    "/Game/Sphirus/Anatomy/AV12_A70/T215_BaseColor": {
+      "file": "sphirus_UE59/Content/Sphirus/Anatomy/AV12_A70/T215_BaseColor.uasset",
+      "bytes": 14671776,
+      "sha256": "e34d6b73f878be033353bf1728547d0f7a9fb7ef556f64bc4e4e6d8fed0014bd"
+    },
+    "/Game/Sphirus/CharacterLab/GD31_IdentityMaster_20261011/Grooms/GR_GD31_Eyelashes_S_Thin": {
+      "file": "sphirus_UE59/Content/Sphirus/CharacterLab/GD31_IdentityMaster_20261011/Grooms/GR_GD31_Eyelashes_S_Thin.uasset",
+      "bytes": 177009,
+      "sha256": "e9a1219fdc71f11007e0cc88b76783043c86c8b2bd87a1f61080745a700d6a0a"
+    }
+  },
+  "sources": [
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/F219_layers.blend",
+      "bytes": 67267951,
+      "sha256": "e3ecd57103bc789d427b130086df3861ad243e438764f947773eb4f93e85caae"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/A215_R216_anatomy.blend",
+      "bytes": 18135040,
+      "sha256": "c8a9de53d352e2b186ca03ddc0f175c6e318f430a95d9c259feed8cf4b46ab52"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/brow219.abc",
+      "bytes": 193673,
+      "sha256": "2e1b1d6b63823253826f7dced15f198b3cb542f27c23b55e966cc221edf3d31f"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/hair215_main.abc",
+      "bytes": 50639863,
+      "sha256": "f82f332f298189dd8f394ec6b1fc8978a1abe4fc99d4881672d6fb93cfd94bde"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/hair215_loose.abc",
+      "bytes": 1020185,
+      "sha256": "168acaeb5c3cc828ff4b8e6581949d5af9feebb58b6a622e0aa6a1988f19fcf8"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/T215_BaseColor.png",
+      "bytes": 15955100,
+      "sha256": "ca392f0b45539758b78b7b507d2bca5c60ead19d711612f5e837e0f727771424"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/weights202.json",
+      "bytes": 10498,
+      "sha256": "f74c5e4b92eb1f4d439d8aab8ccf6908c7259317de18e9472210d40ca77539d7"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/R202_NM.nmn",
+      "bytes": 2342024,
+      "sha256": "fba52493b7f767009da00e69eb16af43b37d9a5c4cd6352c30345e67c1b8e4a2"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/R202_NM.npz",
+      "bytes": 33922952,
+      "sha256": "9be5757661fb2385fff089f5df409747a14bf80593e660b7a341b1349f176917"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/train.f32",
+      "bytes": 10177920,
+      "sha256": "cecff682decb492a57df33adb9193d2540f4a345ffd9f6d8f816e1eda29d6161"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/cache.f32",
+      "bytes": 271902240,
+      "sha256": "9d8587a96c67d39b7f29c796835518fe1f1d1c1bfec6f034191c77d3e18c1026"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/morphs.f32",
+      "bytes": 29602260,
+      "sha256": "d80ac1cb7e7834d89458d12b59c20d474deaf1c0733500e00016edc60224c4e9"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/data.json",
+      "bytes": 20992,
+      "sha256": "7b2f6207bf92041808337739daffa52818167f23e0cde238b68fc41501886d57"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/probeX.f32",
+      "bytes": 2880,
+      "sha256": "9f5ccf3a0aac1d3923dc4bbb98d48a89c70d5d8d8fc9a0f7792c328ddae0420f"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/probeY.f32",
+      "bytes": 2560,
+      "sha256": "acd69c93f9d98a9d3c776d639a47085b2c006b48962d7bbdb525a08540f106b0"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/R216/clipKeys.json",
+      "bytes": 12593,
+      "sha256": "2a4d0915468652c1e8fbcf27681a9c583a55adf72ba9520f4f3eb8411e7a6217"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/F219_0.bin",
+      "bytes": 1118940,
+      "sha256": "f5ba5bf46654e8f911fdb692a1093f35b6da364e43a691b46c6cf56ff01bb499"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/F219_1.bin",
+      "bytes": 230100,
+      "sha256": "21576934836e13154c2bb9f0616efc7bae3c5808ad2b5cc985d8f50cae67231b"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/F219_2.bin",
+      "bytes": 51480,
+      "sha256": "ae44b08602957882ed3482f9a6944ac6686b54aa8fb7e3e47865b26197da146d"
+    },
+    {
+      "file": "sphirus_UE59/Saved/AgentHandoff/Anatomy/AV12_A70/ML160/Review186/R210/F219_3.bin",
+      "bytes": 17220,
+      "sha256": "53ceaec4187aab26926ec597796fa9643a2e021c92d120ad9450345916a76a5a"
+    },
+    {
+      "file": "R210/design216.npz",
+      "bytes": 9502468,
+      "sha256": "5b3b63a4e91f6370faba89237596ee3313243546f12f5b315a2428bd810b8826"
+    },
+    {
+      "file": "R210/F219.npz",
+      "bytes": 1282880,
+      "sha256": "8bba742d02ea5d19e009d553bc35cae5a3453b1788dcecc4dd014fa36b167d24"
+    },
+    {
+      "file": "R210/L219.npz",
+      "bytes": 12091688,
+      "sha256": "63de1916a59c6871fe1928a6628572f6c59f2414beed562a03bb0cd0a4a14be9"
+    }
+  ],
+  "recordings": {
+    "R219Study": {
+      "sha256": "7898c372cff63fd3ea1fd1a84345cd96816f5ec4f226768f0f45b2c368b90305",
+      "timeline": {
+        "file": "UE_A215_F219_R219Study_motion.mov",
+        "frames": 702,
+        "repeats": 0,
+        "frame_ms_p50p95max": [
+          25.05059912800789,
+          27.65199914574623,
+          33.114101737737656
+        ],
+        "sim_seconds": 17.5270911,
+        "real_seconds": 17.52914709970355,
+        "fps": 39.99053667658794,
+        "source_resolution": [
+          1152,
+          720
+        ],
+        "resolution": [
+          1152,
+          720
+        ],
+        "region": "full",
+        "frame_delta_gt_33": 0
+      },
+      "raw_status": "702 702 702 0",
+      "gap_frames_0based": [
+        378,
+        379
+      ]
+    },
+    "R219Rig": {
+      "sha256": "7db49b4f22ea0242625a302992f47816d80cd8c4fcc6c4c56bae33e9e9baa601",
+      "timeline": {
+        "file": "UE_A215_F219_R219Rig_motion.mov",
+        "frames": 373,
+        "repeats": 0,
+        "frame_ms_p50p95max": [
+          24.832401424646378,
+          28.61764132976532,
+          33.640097826719284
+        ],
+        "sim_seconds": 8.827268599999998,
+        "real_seconds": 9.305117201060057,
+        "fps": 39.97800263683095,
+        "source_resolution": [
+          1152,
+          720
+        ],
+        "resolution": [
+          1152,
+          720
+        ],
+        "region": "full",
+        "frame_delta_gt_33": 1
+      },
+      "raw_status": "373 373 374 0",
+      "gap_frames_0based": [
+        5,
+        6
+      ]
+    },
+    "R219Play": {
+      "sha256": "5e25ae75019915fb31c855de95bcca3af24829a05d1b00c3f8d6a23bfcd10c11",
+      "timeline": {
+        "file": "UE_A215_F219_R219Play_motion.mov",
+        "frames": 702,
+        "repeats": 0,
+        "frame_ms_p50p95max": [
+          24.94719997048378,
+          28.61049771308899,
+          38.02240267395973
+        ],
+        "sim_seconds": 17.5346069,
+        "real_seconds": 17.53548949956894,
+        "fps": 39.976072525219905,
+        "source_resolution": [
+          1152,
+          720
+        ],
+        "resolution": [
+          1152,
+          720
+        ],
+        "region": "full",
+        "frame_delta_gt_33": 2
+      },
+      "raw_status": "702 702 702 0",
+      "gap_frames_0based": [
+        63,
+        64
+      ]
+    },
+    "R219House": {
+      "sha256": "353d085d7381cfa20a85d3875bc8aa30b9662526bbb85ca4dc6f25a6ed02197f",
+      "timeline": {
+        "file": "UE_A215_F219_R219House_motion.mov",
+        "frames": 697,
+        "repeats": 0,
+        "frame_ms_p50p95max": [
+          25.069350376725197,
+          27.592726051807404,
+          134.3740001320839
+        ],
+        "sim_seconds": 17.4915285,
+        "real_seconds": 17.52252160012722,
+        "fps": 39.72031057418966,
+        "source_resolution": [
+          1152,
+          720
+        ],
+        "resolution": [
+          1152,
+          720
+        ],
+        "region": "full",
+        "frame_delta_gt_33": 2
+      },
+      "raw_status": "697 697 697 0",
+      "gap_frames_0based": [
+        187,
+        188
+      ]
+    },
+    "R219Shade": {
+      "sha256": "3c82602cf259fed7616077c7b6548c543833224e70ca6ddd1793e2fcb8976429",
+      "timeline": {
+        "file": "UE_A215_F219_R219Shade_motion.mov",
+        "frames": 704,
+        "repeats": 0,
+        "frame_ms_p50p95max": [
+          24.906102567911148,
+          27.579907700419426,
+          45.47229781746864
+        ],
+        "sim_seconds": 17.5441379,
+        "real_seconds": 17.54749310016632,
+        "fps": 40.0627027454615,
+        "source_resolution": [
+          1152,
+          720
+        ],
+        "resolution": [
+          1152,
+          720
+        ],
+        "region": "full",
+        "frame_delta_gt_33": 1
+      },
+      "raw_status": "704 704 704 0",
+      "gap_frames_0based": [
+        189,
+        190
+      ]
+    }
+  },
+  "test_plugins": [
+    "SphAnatomyML",
+    "SphLab219"
+  ],
+  "editor_helpers": [
+    "A164Read"
+  ],
+  "command": "Open-R219.txt",
+  "actual_commands": "KayitKomutlari.txt",
+  "claude_note": "README.md",
+  "sharing_note": "Yalnız rapor ve kanıtlar. Kökler göreli, kaynak ve betikler yerel."
+}

@@ -1,0 +1,19 @@
+Yerel komut şablonu. UE_5.9, sphirus_UE59 ve SphirusBuild köklerini kendi kurulumunuzdaki tam yollarla değiştirin.
+
+R219Study
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" /Game/Sphirus/Test/L_Sph_MoveTest?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.BP_GM_F219_Test_R219_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 40" -unattended -nosound -NoLiveCoding -log=R219Study.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph219Host/Plugins/SphLab219/SphLab219.uplugin -EnablePlugins=SphAnatomyML,SphLab219 -DisablePlugins=BpGeneratorUltimate -R202Capture -R202Study -NoSaveConfig
+
+R219Rig
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" /Game/Sphirus/Test/L_Sph_MoveTest?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.BP_GM_F219_Test_R219_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 40" -unattended -nosound -NoLiveCoding -log=R219Rig.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph219Host/Plugins/SphLab219/SphLab219.uplugin -EnablePlugins=SphAnatomyML,SphLab219 -DisablePlugins=BpGeneratorUltimate -R202Capture  -R202Transfer -R202BRun -NoSaveConfig
+
+R219Play
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" /Game/Sphirus/Test/L_Sph_MoveTest?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.BP_GM_F219_Test_R219_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 40" -unattended -nosound -NoLiveCoding -log=R219Play.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph219Host/Plugins/SphLab219/SphLab219.uplugin -EnablePlugins=SphAnatomyML,SphLab219 -DisablePlugins=BpGeneratorUltimate -R202Capture -R205Post -NoSaveConfig
+
+R219House
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" /Game/GraceRanger/Maps/L_GR_SphirusHouse?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.BP_GM_F219_Test_R219_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 35" -unattended -nosound -NoLiveCoding -log=R219House.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph219Host/Plugins/SphLab219/SphLab219.uplugin -EnablePlugins=SphAnatomyML,SphLab219 -DisablePlugins=BpGeneratorUltimate -R202Capture -R202Native  -NewRoute215 -NoSaveConfig -NoLiveCoding
+
+R219Shade
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" /Game/GraceRanger/Maps/L_GR_SphirusHouse?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.BP_GM_F219_Test_R219_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 35" -unattended -nosound -NoLiveCoding -log=R219Shade.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph219Host/Plugins/SphLab219/SphLab219.uplugin -EnablePlugins=SphAnatomyML,SphLab219 -DisablePlugins=BpGeneratorUltimate -R202Capture -R202Native  -NewRoute215 -NoSaveConfig -NoLiveCoding -NoSaveConfig
+
+R219Normal
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" -game -unattended -NoSplash -nosound -nullrhi -NoSaveConfig -NoLiveCoding -log=R219Normal.log -ExecCmds="quit"

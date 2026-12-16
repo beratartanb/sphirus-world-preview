@@ -1,0 +1,3 @@
+Yerel komut şablonu. UE_5.9, sphirus_UE59 ve SphirusBuild köklerini kendi kurulumunuzdaki tam yollarla değiştirin.
+
+"UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe" "sphirus_UE59/sphirus.uproject" /Game/Sphirus/Test/L_Sph_MoveTest?game=/Game/Sphirus/Anatomy/AV12_A70/BP_GM_F219_Test_R219.BP_GM_F219_Test_R219_C -game -windowed -ResX=1152 -ResY=720 -ini:Engine:[/Script/PythonScriptPlugin.PythonScriptPluginSettings]:bRunPipInstallOnStartup=False -NoSplash -ExecCmds="t.MaxFPS 40" -NoLiveCoding -log=R219Manual.log -PLUGIN=SphirusBuild/ML160Host/Plugins/SphAnatomyML/SphAnatomyML.uplugin -PLUGIN=SphirusBuild/Sph219Host/Plugins/SphLab219/SphLab219.uplugin -EnablePlugins=SphAnatomyML,SphLab219 -DisablePlugins=BpGeneratorUltimate -NoSaveConfig
