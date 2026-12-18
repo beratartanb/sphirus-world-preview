@@ -1,0 +1,5120 @@
+{
+ "tags": [
+  "TrialA47",
+  "TrialArm47"
+ ],
+ "modes": [
+  0,
+  1
+ ],
+ "usable": [
+  73,
+  76
+ ],
+ "excluded": [
+  {
+   "no_confirmed_support": 10
+  },
+  {
+   "no_confirmed_support": 11
+  }
+ ],
+ "pairs": 68,
+ "units": "cm and cm/s, game seconds, phase in [0,1]",
+ "timing": "Matched sourceTime flag and arc=sense. Driver and visible are sampled in this evaluation. SourceTime references the prior sensor sample.",
+ "rule": "Ordered 1:1. Both locked + pad near floor (stride44), same loaded side(s), same dominant clip >=0.5, same CMC and crouch, |dSpeed|<=5, |dPhase|<=0.025 and |dClipTime|<=50ms. No wrap. Same sole subphase is indicated separately.",
+ "limits": "A matched pair is not an identical input pose. Transfer includes skeleton, rest and prior graph differences. transfer_dir uses matched segment lengths at the recipient shoulder. Bone positions cannot diagnose skin, cloth or isolated wrist rotation.",
+ "stage_keys": {
+  "transfer": "CharacterMesh0 to Manny post-process input, includes skeletal proportions",
+  "prePosture": "post-process input to Origin19, includes rest, gaze, clavicle and leg support",
+  "posture": "Origin19 to Posture19",
+  "toFlow0": "Posture19 to ArmCheck 0 incl. wall history / start trim",
+  "relax01": "ArmCheck 0 to 1, relaxation",
+  "swing12": "ArmCheck 1 to 2, Kimodo and swing",
+  "wrist23": "ArmCheck 2 to 3, wrist and fingers, positional effect only",
+  "clearance34": "ArmCheck 3 to 4, clearance and history, not a cloth-only measurement",
+  "palm45": "ArmCheck 4 to 5, palm and extra shorts clearance",
+  "line56": "ArmCheck 5 to 6, elbow line",
+  "range": "ArmCheck 6 to After221, includes final contact / ROM",
+  "visible": "After221 to visible component bones, not skin, hair or cloth vertices"
+ },
+ "by_state": {
+  "moving": {
+   "n": 68,
+   "clips": {
+    "M_Relaxed_Stand_Idle_Loop": 1,
+    "M_Neutral_Walk_Reface_Start_F_L_090": 67
+   },
+   "l": {
+    "transfer_elbow": {
+     "A": {
+      "median": 7.4754,
+      "max_abs": 9.9802
+     },
+     "B": {
+      "median": 7.4098,
+      "max_abs": 9.9354
+     },
+     "B_minus_A": {
+      "median": 0.0008,
+      "max_abs": 0.1961
+     }
+    },
+    "transfer_wrist": {
+     "A": {
+      "median": 5.5562,
+      "max_abs": 7.6786
+     },
+     "B": {
+      "median": 5.4717,
+      "max_abs": 7.6661
+     },
+     "B_minus_A": {
+      "median": 0.0002,
+      "max_abs": 0.2601
+     }
+    },
+    "transfer_elbow_out": {
+     "A": {
+      "median": -4.9131,
+      "max_abs": 6.3329
+     },
+     "B": {
+      "median": -4.9178,
+      "max_abs": 6.1895
+     },
+     "B_minus_A": {
+      "median": -0.0019,
+      "max_abs": 0.1435
+     }
+    },
+    "transfer_forearm_out": {
+     "A": {
+      "median": 0.2904,
+      "max_abs": 0.9827
+     },
+     "B": {
+      "median": 0.3019,
+      "max_abs": 0.9734
+     },
+     "B_minus_A": {
+      "median": -0.0034,
+      "max_abs": 0.0866
+     }
+    },
+    "transfer_wrist_forward": {
+     "A": {
+      "median": -1.0924,
+      "max_abs": 3.1671
+     },
+     "B": {
+      "median": -1.0656,
+      "max_abs": 3.1309
+     },
+     "B_minus_A": {
+      "median": 0.0076,
+      "max_abs": 0.4335
+     }
+    },
+    "prePosture_elbow": {
+     "A": {
+      "median": 1.8604,
+      "max_abs": 2.7433
+     },
+     "B": {
+      "median": 1.865,
+      "max_abs": 2.724
+     },
+     "B_minus_A": {
+      "median": -0.0001,
+      "max_abs": 0.1011
+     }
+    },
+    "prePosture_wrist": {
+     "A": {
+      "median": 2.063,
+      "max_abs": 2.9919
+     },
+     "B": {
+      "median": 2.0657,
+      "max_abs": 2.968
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0961
+     }
+    },
+    "prePosture_elbow_out": {
+     "A": {
+      "median": 0.9745,
+      "max_abs": 1.8499
+     },
+     "B": {
+      "median": 0.9623,
+      "max_abs": 1.8279
+     },
+     "B_minus_A": {
+      "median": -0.0004,
+      "max_abs": 0.1552
+     }
+    },
+    "prePosture_forearm_out": {
+     "A": {
+      "median": 0.0349,
+      "max_abs": 0.1328
+     },
+     "B": {
+      "median": 0.0341,
+      "max_abs": 0.1237
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.009
+     }
+    },
+    "prePosture_wrist_forward": {
+     "A": {
+      "median": 0.0459,
+      "max_abs": 0.4587
+     },
+     "B": {
+      "median": 0.0469,
+      "max_abs": 0.4551
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.0265
+     }
+    },
+    "posture_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0354
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0436
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0081
+     }
+    },
+    "posture_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0862
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1001
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0139
+     }
+    },
+    "posture_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0306
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0355
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0049
+     }
+    },
+    "posture_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0053
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.003
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0083
+     }
+    },
+    "posture_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0808
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0923
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0115
+     }
+    },
+    "toFlow0_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "relax01_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3454
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3454
+     }
+    },
+    "relax01_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.1294
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.1294
+     }
+    },
+    "relax01_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.332
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.332
+     }
+    },
+    "relax01_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.4886
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.4886
+     }
+    },
+    "relax01_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.686
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.686
+     }
+    },
+    "swing12_elbow": {
+     "A": {
+      "median": 5.0394,
+      "max_abs": 10.6152
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -5.0394,
+      "max_abs": 10.6152
+     }
+    },
+    "swing12_wrist": {
+     "A": {
+      "median": 10.5292,
+      "max_abs": 30.7969
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -10.5292,
+      "max_abs": 30.7969
+     }
+    },
+    "swing12_elbow_out": {
+     "A": {
+      "median": -2.4961,
+      "max_abs": 4.5806
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 2.4961,
+      "max_abs": 4.5806
+     }
+    },
+    "swing12_forearm_out": {
+     "A": {
+      "median": -0.0077,
+      "max_abs": 1.7828
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0077,
+      "max_abs": 1.7828
+     }
+    },
+    "swing12_wrist_forward": {
+     "A": {
+      "median": -10.1941,
+      "max_abs": 26.6263
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 10.1941,
+      "max_abs": 26.6263
+     }
+    },
+    "wrist23_elbow": {
+     "A": {
+      "median": 1.4365,
+      "max_abs": 2.6446
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.4365,
+      "max_abs": 2.6446
+     }
+    },
+    "wrist23_wrist": {
+     "A": {
+      "median": 2.7472,
+      "max_abs": 5.0468
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -2.7472,
+      "max_abs": 5.0468
+     }
+    },
+    "wrist23_elbow_out": {
+     "A": {
+      "median": 1.384,
+      "max_abs": 2.5134
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.384,
+      "max_abs": 2.5134
+     }
+    },
+    "wrist23_forearm_out": {
+     "A": {
+      "median": 1.2837,
+      "max_abs": 2.3825
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.2837,
+      "max_abs": 2.3825
+     }
+    },
+    "wrist23_wrist_forward": {
+     "A": {
+      "median": 0.0909,
+      "max_abs": 1.2092
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.0909,
+      "max_abs": 1.2092
+     }
+    },
+    "clearance34_elbow": {
+     "A": {
+      "median": 0.2532,
+      "max_abs": 1.3376
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2532,
+      "max_abs": 1.3376
+     }
+    },
+    "clearance34_wrist": {
+     "A": {
+      "median": 0.7244,
+      "max_abs": 3.8152
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.7244,
+      "max_abs": 3.8152
+     }
+    },
+    "clearance34_elbow_out": {
+     "A": {
+      "median": 0.2032,
+      "max_abs": 1.2387
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2032,
+      "max_abs": 1.2387
+     }
+    },
+    "clearance34_forearm_out": {
+     "A": {
+      "median": 0.4968,
+      "max_abs": 2.4448
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.4968,
+      "max_abs": 2.4448
+     }
+    },
+    "clearance34_wrist_forward": {
+     "A": {
+      "median": 0.0024,
+      "max_abs": 0.5303
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.0024,
+      "max_abs": 0.5303
+     }
+    },
+    "palm45_elbow": {
+     "A": {
+      "median": 0.7046,
+      "max_abs": 1.8013
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.7046,
+      "max_abs": 1.8013
+     }
+    },
+    "palm45_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 2.033
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 2.033
+     }
+    },
+    "palm45_elbow_out": {
+     "A": {
+      "median": -0.6656,
+      "max_abs": 1.6846
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.6656,
+      "max_abs": 1.6846
+     }
+    },
+    "palm45_forearm_out": {
+     "A": {
+      "median": 0.5338,
+      "max_abs": 1.7767
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5338,
+      "max_abs": 1.7767
+     }
+    },
+    "palm45_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3862
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3862
+     }
+    },
+    "line56_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_collar": {
+     "A": {
+      "median": 7.3161,
+      "max_abs": 9.9511
+     },
+     "B": {
+      "median": 7.3205,
+      "max_abs": 9.8562
+     },
+     "B_minus_A": {
+      "median": -0.0013,
+      "max_abs": 0.1379
+     }
+    },
+    "transfer_collar_up": {
+     "A": {
+      "median": 6.7889,
+      "max_abs": 8.3976
+     },
+     "B": {
+      "median": 6.8148,
+      "max_abs": 8.351
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.1379
+     }
+    },
+    "transfer_shoulder": {
+     "A": {
+      "median": 7.2392,
+      "max_abs": 10.234
+     },
+     "B": {
+      "median": 7.2616,
+      "max_abs": 10.1889
+     },
+     "B_minus_A": {
+      "median": -0.003,
+      "max_abs": 0.1573
+     }
+    },
+    "transfer_shoulder_up": {
+     "A": {
+      "median": 6.1448,
+      "max_abs": 7.83
+     },
+     "B": {
+      "median": 6.1573,
+      "max_abs": 7.8633
+     },
+     "B_minus_A": {
+      "median": -0.0004,
+      "max_abs": 0.1642
+     }
+    },
+    "prePosture_collar": {
+     "A": {
+      "median": 1.3,
+      "max_abs": 1.4108
+     },
+     "B": {
+      "median": 1.3,
+      "max_abs": 1.3494
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0728
+     }
+    },
+    "prePosture_collar_up": {
+     "A": {
+      "median": -1.296,
+      "max_abs": 1.4088
+     },
+     "B": {
+      "median": -1.2959,
+      "max_abs": 1.3459
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.0727
+     }
+    },
+    "prePosture_shoulder": {
+     "A": {
+      "median": 1.6408,
+      "max_abs": 2.5894
+     },
+     "B": {
+      "median": 1.6446,
+      "max_abs": 2.5696
+     },
+     "B_minus_A": {
+      "median": -0.0001,
+      "max_abs": 0.1015
+     }
+    },
+    "prePosture_shoulder_up": {
+     "A": {
+      "median": -1.3852,
+      "max_abs": 1.8299
+     },
+     "B": {
+      "median": -1.3849,
+      "max_abs": 1.8251
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0576
+     }
+    },
+    "posture_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1328
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1184
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0144
+     }
+    },
+    "posture_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0057
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0064
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0007
+     }
+    },
+    "posture_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1199
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1083
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0116
+     }
+    },
+    "posture_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0071
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0141
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0069
+     }
+    },
+    "postToAfter_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_shoulder": {
+     "A": {
+      "median": 0.5135,
+      "max_abs": 0.5195
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5135,
+      "max_abs": 0.5195
+     }
+    },
+    "postToAfter_shoulder_up": {
+     "A": {
+      "median": -0.5077,
+      "max_abs": 0.5177
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.5077,
+      "max_abs": 0.5177
+     }
+    },
+    "visible_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_chest_shoulder": {
+     "A": {
+      "median": 4.921,
+      "max_abs": 5.6001
+     },
+     "B": {
+      "median": 4.9176,
+      "max_abs": 5.6428
+     },
+     "B_minus_A": {
+      "median": -0.0005,
+      "max_abs": 0.0834
+     }
+    },
+    "transfer_chest_elbow": {
+     "A": {
+      "median": 5.4786,
+      "max_abs": 6.8512
+     },
+     "B": {
+      "median": 5.466,
+      "max_abs": 6.7579
+     },
+     "B_minus_A": {
+      "median": -0.0021,
+      "max_abs": 0.0938
+     }
+    },
+    "transfer_chest_wrist": {
+     "A": {
+      "median": 5.4703,
+      "max_abs": 7.897
+     },
+     "B": {
+      "median": 5.489,
+      "max_abs": 7.6399
+     },
+     "B_minus_A": {
+      "median": -0.0001,
+      "max_abs": 0.2571
+     }
+    },
+    "transfer_dir_elbow": {
+     "A": {
+      "median": 1.361,
+      "max_abs": 2.1007
+     },
+     "B": {
+      "median": 1.36,
+      "max_abs": 2.099
+     },
+     "B_minus_A": {
+      "median": -0.001,
+      "max_abs": 0.1714
+     }
+    },
+    "transfer_dir_wrist": {
+     "A": {
+      "median": 3.2677,
+      "max_abs": 5.8358
+     },
+     "B": {
+      "median": 3.2603,
+      "max_abs": 5.6937
+     },
+     "B_minus_A": {
+      "median": -0.0084,
+      "max_abs": 0.2384
+     }
+    },
+    "elbow_out": {
+     "A": {
+      "median": 5.1836,
+      "max_abs": 7.9924
+     },
+     "B": {
+      "median": 6.8299,
+      "max_abs": 10.9339
+     },
+     "B_minus_A": {
+      "median": 1.6521,
+      "max_abs": 4.2377
+     }
+    },
+    "forearm_out": {
+     "A": {
+      "median": 6.1713,
+      "max_abs": 9.4584
+     },
+     "B": {
+      "median": 3.6764,
+      "max_abs": 8.0214
+     },
+     "B_minus_A": {
+      "median": -2.5817,
+      "max_abs": 5.6705
+     }
+    },
+    "wrist_forward": {
+     "A": {
+      "median": -5.3274,
+      "max_abs": 16.1445
+     },
+     "B": {
+      "median": 4.5388,
+      "max_abs": 28.7931
+     },
+     "B_minus_A": {
+      "median": 10.6047,
+      "max_abs": 28.202
+     }
+    },
+    "armNet": {
+     "A": {
+      "median": 10.3351,
+      "max_abs": 30.9552
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -10.3351,
+      "max_abs": 30.9552
+     }
+    },
+    "styleNet": {
+     "A": {
+      "median": 10.3351,
+      "max_abs": 30.9553
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1001
+     },
+     "B_minus_A": {
+      "median": -10.3351,
+      "max_abs": 30.9553
+     }
+    }
+   },
+   "r": {
+    "transfer_elbow": {
+     "A": {
+      "median": 7.0106,
+      "max_abs": 8.804
+     },
+     "B": {
+      "median": 6.9982,
+      "max_abs": 8.6655
+     },
+     "B_minus_A": {
+      "median": 0.0005,
+      "max_abs": 0.1384
+     }
+    },
+    "transfer_wrist": {
+     "A": {
+      "median": 4.735,
+      "max_abs": 7.049
+     },
+     "B": {
+      "median": 4.7354,
+      "max_abs": 7.0862
+     },
+     "B_minus_A": {
+      "median": -0.0001,
+      "max_abs": 0.2606
+     }
+    },
+    "transfer_elbow_out": {
+     "A": {
+      "median": -4.3672,
+      "max_abs": 5.5291
+     },
+     "B": {
+      "median": -4.3675,
+      "max_abs": 5.5449
+     },
+     "B_minus_A": {
+      "median": -0.0033,
+      "max_abs": 0.1697
+     }
+    },
+    "transfer_forearm_out": {
+     "A": {
+      "median": 0.386,
+      "max_abs": 0.9574
+     },
+     "B": {
+      "median": 0.3768,
+      "max_abs": 0.9348
+     },
+     "B_minus_A": {
+      "median": -0.0005,
+      "max_abs": 0.1487
+     }
+    },
+    "transfer_wrist_forward": {
+     "A": {
+      "median": -0.9587,
+      "max_abs": 2.7181
+     },
+     "B": {
+      "median": -0.9509,
+      "max_abs": 2.724
+     },
+     "B_minus_A": {
+      "median": 0.014,
+      "max_abs": 0.2788
+     }
+    },
+    "prePosture_elbow": {
+     "A": {
+      "median": 1.8683,
+      "max_abs": 2.0145
+     },
+     "B": {
+      "median": 1.8719,
+      "max_abs": 2.0115
+     },
+     "B_minus_A": {
+      "median": 0.0005,
+      "max_abs": 0.0687
+     }
+    },
+    "prePosture_wrist": {
+     "A": {
+      "median": 2.0437,
+      "max_abs": 2.1583
+     },
+     "B": {
+      "median": 2.042,
+      "max_abs": 2.1536
+     },
+     "B_minus_A": {
+      "median": 0.0006,
+      "max_abs": 0.0642
+     }
+    },
+    "prePosture_elbow_out": {
+     "A": {
+      "median": 0.9142,
+      "max_abs": 1.29
+     },
+     "B": {
+      "median": 0.9128,
+      "max_abs": 1.2764
+     },
+     "B_minus_A": {
+      "median": 0.0011,
+      "max_abs": 0.1388
+     }
+    },
+    "prePosture_forearm_out": {
+     "A": {
+      "median": 0.0288,
+      "max_abs": 0.069
+     },
+     "B": {
+      "median": 0.0292,
+      "max_abs": 0.0681
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0056
+     }
+    },
+    "prePosture_wrist_forward": {
+     "A": {
+      "median": 0.1132,
+      "max_abs": 0.7618
+     },
+     "B": {
+      "median": 0.1128,
+      "max_abs": 0.7267
+     },
+     "B_minus_A": {
+      "median": 0.0002,
+      "max_abs": 0.0351
+     }
+    },
+    "posture_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0466
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0363
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0103
+     }
+    },
+    "posture_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0502
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0761
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0259
+     }
+    },
+    "posture_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0216
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0275
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0059
+     }
+    },
+    "posture_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0131
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.004
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0092
+     }
+    },
+    "posture_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.048
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0723
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0243
+     }
+    },
+    "toFlow0_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "relax01_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3245
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3245
+     }
+    },
+    "relax01_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.303
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.303
+     }
+    },
+    "relax01_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1869
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.1869
+     }
+    },
+    "relax01_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.6209
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.6209
+     }
+    },
+    "relax01_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.0221
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.0221
+     }
+    },
+    "swing12_elbow": {
+     "A": {
+      "median": 5.2281,
+      "max_abs": 9.3089
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -5.2281,
+      "max_abs": 9.3089
+     }
+    },
+    "swing12_wrist": {
+     "A": {
+      "median": 10.2146,
+      "max_abs": 25.0453
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -10.2146,
+      "max_abs": 25.0453
+     }
+    },
+    "swing12_elbow_out": {
+     "A": {
+      "median": -3.077,
+      "max_abs": 4.6121
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 3.077,
+      "max_abs": 4.6121
+     }
+    },
+    "swing12_forearm_out": {
+     "A": {
+      "median": 0.6457,
+      "max_abs": 1.9354
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.6457,
+      "max_abs": 1.9354
+     }
+    },
+    "swing12_wrist_forward": {
+     "A": {
+      "median": -8.4552,
+      "max_abs": 22.176
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 8.4552,
+      "max_abs": 22.176
+     }
+    },
+    "wrist23_elbow": {
+     "A": {
+      "median": 1.6106,
+      "max_abs": 3.6941
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.6106,
+      "max_abs": 3.6941
+     }
+    },
+    "wrist23_wrist": {
+     "A": {
+      "median": 3.0761,
+      "max_abs": 7.0477
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -3.0761,
+      "max_abs": 7.0477
+     }
+    },
+    "wrist23_elbow_out": {
+     "A": {
+      "median": 1.5611,
+      "max_abs": 3.4199
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.5611,
+      "max_abs": 3.4199
+     }
+    },
+    "wrist23_forearm_out": {
+     "A": {
+      "median": 1.4326,
+      "max_abs": 3.2173
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.4326,
+      "max_abs": 3.2173
+     }
+    },
+    "wrist23_wrist_forward": {
+     "A": {
+      "median": -0.1184,
+      "max_abs": 1.9721
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.1184,
+      "max_abs": 1.9721
+     }
+    },
+    "clearance34_elbow": {
+     "A": {
+      "median": 0.2271,
+      "max_abs": 2.7077
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2271,
+      "max_abs": 2.7077
+     }
+    },
+    "clearance34_wrist": {
+     "A": {
+      "median": 0.6883,
+      "max_abs": 8.0112
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.6883,
+      "max_abs": 8.0112
+     }
+    },
+    "clearance34_elbow_out": {
+     "A": {
+      "median": 0.2147,
+      "max_abs": 2.5372
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2147,
+      "max_abs": 2.5372
+     }
+    },
+    "clearance34_forearm_out": {
+     "A": {
+      "median": 0.4392,
+      "max_abs": 4.942
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.4392,
+      "max_abs": 4.942
+     }
+    },
+    "clearance34_wrist_forward": {
+     "A": {
+      "median": -0.0144,
+      "max_abs": 0.5474
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0144,
+      "max_abs": 0.5474
+     }
+    },
+    "palm45_elbow": {
+     "A": {
+      "median": 0.9549,
+      "max_abs": 1.7569
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.9549,
+      "max_abs": 1.7569
+     }
+    },
+    "palm45_wrist": {
+     "A": {
+      "median": 0.0067,
+      "max_abs": 1.9123
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.0067,
+      "max_abs": 1.9123
+     }
+    },
+    "palm45_elbow_out": {
+     "A": {
+      "median": -0.8644,
+      "max_abs": 1.6564
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.8644,
+      "max_abs": 1.6564
+     }
+    },
+    "palm45_forearm_out": {
+     "A": {
+      "median": 0.6666,
+      "max_abs": 1.6564
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.6666,
+      "max_abs": 1.6564
+     }
+    },
+    "palm45_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3002
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3002
+     }
+    },
+    "line56_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_collar": {
+     "A": {
+      "median": 7.1665,
+      "max_abs": 10.115
+     },
+     "B": {
+      "median": 7.1623,
+      "max_abs": 9.9859
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.1292
+     }
+    },
+    "transfer_collar_up": {
+     "A": {
+      "median": 6.7848,
+      "max_abs": 8.6997
+     },
+     "B": {
+      "median": 6.7891,
+      "max_abs": 8.6283
+     },
+     "B_minus_A": {
+      "median": 0.0007,
+      "max_abs": 0.0714
+     }
+    },
+    "transfer_shoulder": {
+     "A": {
+      "median": 7.0117,
+      "max_abs": 9.6261
+     },
+     "B": {
+      "median": 7.0206,
+      "max_abs": 9.4433
+     },
+     "B_minus_A": {
+      "median": -0.0016,
+      "max_abs": 0.1828
+     }
+    },
+    "transfer_shoulder_up": {
+     "A": {
+      "median": 6.2332,
+      "max_abs": 8.25
+     },
+     "B": {
+      "median": 6.2305,
+      "max_abs": 8.1196
+     },
+     "B_minus_A": {
+      "median": -0.0015,
+      "max_abs": 0.1304
+     }
+    },
+    "prePosture_collar": {
+     "A": {
+      "median": 1.3,
+      "max_abs": 1.4108
+     },
+     "B": {
+      "median": 1.3,
+      "max_abs": 1.3494
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0728
+     }
+    },
+    "prePosture_collar_up": {
+     "A": {
+      "median": -1.296,
+      "max_abs": 1.4088
+     },
+     "B": {
+      "median": -1.2959,
+      "max_abs": 1.3459
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.0727
+     }
+    },
+    "prePosture_shoulder": {
+     "A": {
+      "median": 1.6427,
+      "max_abs": 1.7952
+     },
+     "B": {
+      "median": 1.6461,
+      "max_abs": 1.7917
+     },
+     "B_minus_A": {
+      "median": 0.0006,
+      "max_abs": 0.0704
+     }
+    },
+    "prePosture_shoulder_up": {
+     "A": {
+      "median": -1.3677,
+      "max_abs": 1.4813
+     },
+     "B": {
+      "median": -1.3692,
+      "max_abs": 1.4812
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0711
+     }
+    },
+    "posture_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1328
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1183
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0145
+     }
+    },
+    "posture_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0061
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0066
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0005
+     }
+    },
+    "posture_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1222
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1047
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0175
+     }
+    },
+    "posture_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0183
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0129
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0054
+     }
+    },
+    "postToAfter_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_shoulder": {
+     "A": {
+      "median": 0.5133,
+      "max_abs": 0.5189
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5133,
+      "max_abs": 0.5189
+     }
+    },
+    "postToAfter_shoulder_up": {
+     "A": {
+      "median": -0.5079,
+      "max_abs": 0.5171
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.5079,
+      "max_abs": 0.5171
+     }
+    },
+    "visible_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_chest_shoulder": {
+     "A": {
+      "median": 4.8469,
+      "max_abs": 5.0456
+     },
+     "B": {
+      "median": 4.8458,
+      "max_abs": 5.0463
+     },
+     "B_minus_A": {
+      "median": 0.001,
+      "max_abs": 0.1051
+     }
+    },
+    "transfer_chest_elbow": {
+     "A": {
+      "median": 5.3029,
+      "max_abs": 6.1235
+     },
+     "B": {
+      "median": 5.3028,
+      "max_abs": 6.1322
+     },
+     "B_minus_A": {
+      "median": 0.0023,
+      "max_abs": 0.1194
+     }
+    },
+    "transfer_chest_wrist": {
+     "A": {
+      "median": 5.1342,
+      "max_abs": 7.3574
+     },
+     "B": {
+      "median": 5.1282,
+      "max_abs": 7.3571
+     },
+     "B_minus_A": {
+      "median": 0.0012,
+      "max_abs": 0.1661
+     }
+    },
+    "transfer_dir_elbow": {
+     "A": {
+      "median": 1.3252,
+      "max_abs": 2.3832
+     },
+     "B": {
+      "median": 1.3295,
+      "max_abs": 2.3892
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.0867
+     }
+    },
+    "transfer_dir_wrist": {
+     "A": {
+      "median": 3.0837,
+      "max_abs": 5.7523
+     },
+     "B": {
+      "median": 3.0916,
+      "max_abs": 5.823
+     },
+     "B_minus_A": {
+      "median": -0.0033,
+      "max_abs": 0.1468
+     }
+    },
+    "elbow_out": {
+     "A": {
+      "median": 5.2505,
+      "max_abs": 10.1488
+     },
+     "B": {
+      "median": 7.307,
+      "max_abs": 12.7647
+     },
+     "B_minus_A": {
+      "median": 1.8401,
+      "max_abs": 4.3805
+     }
+    },
+    "forearm_out": {
+     "A": {
+      "median": 5.8533,
+      "max_abs": 13.7349
+     },
+     "B": {
+      "median": 3.1639,
+      "max_abs": 8.3858
+     },
+     "B_minus_A": {
+      "median": -3.6294,
+      "max_abs": 6.6695
+     }
+    },
+    "wrist_forward": {
+     "A": {
+      "median": -1.6531,
+      "max_abs": 15.8942
+     },
+     "B": {
+      "median": 5.066,
+      "max_abs": 26.8697
+     },
+     "B_minus_A": {
+      "median": 8.6414,
+      "max_abs": 25.269
+     }
+    },
+    "armNet": {
+     "A": {
+      "median": 9.2507,
+      "max_abs": 26.3581
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -9.2507,
+      "max_abs": 26.3581
+     }
+    },
+    "styleNet": {
+     "A": {
+      "median": 9.2507,
+      "max_abs": 26.3581
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0761
+     },
+     "B_minus_A": {
+      "median": -9.2507,
+      "max_abs": 26.3581
+     }
+    }
+   }
+  },
+  "strict_moving": {
+   "n": 66,
+   "clips": {
+    "M_Relaxed_Stand_Idle_Loop": 1,
+    "M_Neutral_Walk_Reface_Start_F_L_090": 65
+   },
+   "l": {
+    "transfer_elbow": {
+     "A": {
+      "median": 7.4216,
+      "max_abs": 9.9802
+     },
+     "B": {
+      "median": 7.3662,
+      "max_abs": 9.9354
+     },
+     "B_minus_A": {
+      "median": 0.0008,
+      "max_abs": 0.1961
+     }
+    },
+    "transfer_wrist": {
+     "A": {
+      "median": 5.4453,
+      "max_abs": 7.6786
+     },
+     "B": {
+      "median": 5.4143,
+      "max_abs": 7.6661
+     },
+     "B_minus_A": {
+      "median": 0.004,
+      "max_abs": 0.2601
+     }
+    },
+    "transfer_elbow_out": {
+     "A": {
+      "median": -4.9019,
+      "max_abs": 6.3329
+     },
+     "B": {
+      "median": -4.8942,
+      "max_abs": 6.1895
+     },
+     "B_minus_A": {
+      "median": -0.0019,
+      "max_abs": 0.1435
+     }
+    },
+    "transfer_forearm_out": {
+     "A": {
+      "median": 0.3116,
+      "max_abs": 0.9827
+     },
+     "B": {
+      "median": 0.3201,
+      "max_abs": 0.9734
+     },
+     "B_minus_A": {
+      "median": -0.0045,
+      "max_abs": 0.0866
+     }
+    },
+    "transfer_wrist_forward": {
+     "A": {
+      "median": -1.0873,
+      "max_abs": 3.1671
+     },
+     "B": {
+      "median": -1.0603,
+      "max_abs": 3.1309
+     },
+     "B_minus_A": {
+      "median": 0.0062,
+      "max_abs": 0.4335
+     }
+    },
+    "prePosture_elbow": {
+     "A": {
+      "median": 1.8748,
+      "max_abs": 2.7433
+     },
+     "B": {
+      "median": 1.8779,
+      "max_abs": 2.724
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.1011
+     }
+    },
+    "prePosture_wrist": {
+     "A": {
+      "median": 2.0702,
+      "max_abs": 2.9919
+     },
+     "B": {
+      "median": 2.0719,
+      "max_abs": 2.968
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0961
+     }
+    },
+    "prePosture_elbow_out": {
+     "A": {
+      "median": 0.9851,
+      "max_abs": 1.8499
+     },
+     "B": {
+      "median": 0.9806,
+      "max_abs": 1.8279
+     },
+     "B_minus_A": {
+      "median": -0.0007,
+      "max_abs": 0.1552
+     }
+    },
+    "prePosture_forearm_out": {
+     "A": {
+      "median": 0.0344,
+      "max_abs": 0.1328
+     },
+     "B": {
+      "median": 0.0341,
+      "max_abs": 0.1237
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.009
+     }
+    },
+    "prePosture_wrist_forward": {
+     "A": {
+      "median": 0.0513,
+      "max_abs": 0.4587
+     },
+     "B": {
+      "median": 0.0519,
+      "max_abs": 0.4551
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.0265
+     }
+    },
+    "posture_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0354
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0436
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0081
+     }
+    },
+    "posture_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0862
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1001
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0139
+     }
+    },
+    "posture_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0306
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0355
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0049
+     }
+    },
+    "posture_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0053
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.003
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0083
+     }
+    },
+    "posture_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0808
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0923
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0115
+     }
+    },
+    "toFlow0_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "relax01_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3454
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3454
+     }
+    },
+    "relax01_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.1294
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.1294
+     }
+    },
+    "relax01_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.332
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.332
+     }
+    },
+    "relax01_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.4886
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.4886
+     }
+    },
+    "relax01_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.686
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.686
+     }
+    },
+    "swing12_elbow": {
+     "A": {
+      "median": 4.7986,
+      "max_abs": 10.6152
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -4.7986,
+      "max_abs": 10.6152
+     }
+    },
+    "swing12_wrist": {
+     "A": {
+      "median": 9.7692,
+      "max_abs": 30.7969
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -9.7692,
+      "max_abs": 30.7969
+     }
+    },
+    "swing12_elbow_out": {
+     "A": {
+      "median": -2.5294,
+      "max_abs": 4.5806
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 2.5294,
+      "max_abs": 4.5806
+     }
+    },
+    "swing12_forearm_out": {
+     "A": {
+      "median": 0.0641,
+      "max_abs": 1.7828
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.0641,
+      "max_abs": 1.7828
+     }
+    },
+    "swing12_wrist_forward": {
+     "A": {
+      "median": -9.3277,
+      "max_abs": 26.6263
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 9.3277,
+      "max_abs": 26.6263
+     }
+    },
+    "wrist23_elbow": {
+     "A": {
+      "median": 1.4641,
+      "max_abs": 2.6446
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.4641,
+      "max_abs": 2.6446
+     }
+    },
+    "wrist23_wrist": {
+     "A": {
+      "median": 2.7971,
+      "max_abs": 5.0468
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -2.7971,
+      "max_abs": 5.0468
+     }
+    },
+    "wrist23_elbow_out": {
+     "A": {
+      "median": 1.3909,
+      "max_abs": 2.5134
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.3909,
+      "max_abs": 2.5134
+     }
+    },
+    "wrist23_forearm_out": {
+     "A": {
+      "median": 1.3036,
+      "max_abs": 2.3825
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.3036,
+      "max_abs": 2.3825
+     }
+    },
+    "wrist23_wrist_forward": {
+     "A": {
+      "median": 0.0909,
+      "max_abs": 1.2092
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.0909,
+      "max_abs": 1.2092
+     }
+    },
+    "clearance34_elbow": {
+     "A": {
+      "median": 0.2768,
+      "max_abs": 1.3376
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2768,
+      "max_abs": 1.3376
+     }
+    },
+    "clearance34_wrist": {
+     "A": {
+      "median": 0.7912,
+      "max_abs": 3.8152
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.7912,
+      "max_abs": 3.8152
+     }
+    },
+    "clearance34_elbow_out": {
+     "A": {
+      "median": 0.2144,
+      "max_abs": 1.2387
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2144,
+      "max_abs": 1.2387
+     }
+    },
+    "clearance34_forearm_out": {
+     "A": {
+      "median": 0.5382,
+      "max_abs": 2.4448
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5382,
+      "max_abs": 2.4448
+     }
+    },
+    "clearance34_wrist_forward": {
+     "A": {
+      "median": 0.0016,
+      "max_abs": 0.5303
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.0016,
+      "max_abs": 0.5303
+     }
+    },
+    "palm45_elbow": {
+     "A": {
+      "median": 0.7115,
+      "max_abs": 1.8013
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.7115,
+      "max_abs": 1.8013
+     }
+    },
+    "palm45_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 2.033
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 2.033
+     }
+    },
+    "palm45_elbow_out": {
+     "A": {
+      "median": -0.6765,
+      "max_abs": 1.6846
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.6765,
+      "max_abs": 1.6846
+     }
+    },
+    "palm45_forearm_out": {
+     "A": {
+      "median": 0.5621,
+      "max_abs": 1.7767
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5621,
+      "max_abs": 1.7767
+     }
+    },
+    "palm45_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3862
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3862
+     }
+    },
+    "line56_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_collar": {
+     "A": {
+      "median": 7.3013,
+      "max_abs": 9.9511
+     },
+     "B": {
+      "median": 7.3132,
+      "max_abs": 9.8562
+     },
+     "B_minus_A": {
+      "median": -0.0013,
+      "max_abs": 0.1379
+     }
+    },
+    "transfer_collar_up": {
+     "A": {
+      "median": 6.7874,
+      "max_abs": 8.3976
+     },
+     "B": {
+      "median": 6.8006,
+      "max_abs": 8.351
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.1379
+     }
+    },
+    "transfer_shoulder": {
+     "A": {
+      "median": 7.2266,
+      "max_abs": 10.234
+     },
+     "B": {
+      "median": 7.2449,
+      "max_abs": 10.1889
+     },
+     "B_minus_A": {
+      "median": -0.0032,
+      "max_abs": 0.1573
+     }
+    },
+    "transfer_shoulder_up": {
+     "A": {
+      "median": 6.1441,
+      "max_abs": 7.83
+     },
+     "B": {
+      "median": 6.1507,
+      "max_abs": 7.8633
+     },
+     "B_minus_A": {
+      "median": -0.0004,
+      "max_abs": 0.1642
+     }
+    },
+    "prePosture_collar": {
+     "A": {
+      "median": 1.3,
+      "max_abs": 1.4108
+     },
+     "B": {
+      "median": 1.3,
+      "max_abs": 1.3494
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0728
+     }
+    },
+    "prePosture_collar_up": {
+     "A": {
+      "median": -1.2961,
+      "max_abs": 1.4088
+     },
+     "B": {
+      "median": -1.296,
+      "max_abs": 1.3459
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.0727
+     }
+    },
+    "prePosture_shoulder": {
+     "A": {
+      "median": 1.655,
+      "max_abs": 2.5894
+     },
+     "B": {
+      "median": 1.6582,
+      "max_abs": 2.5696
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.1015
+     }
+    },
+    "prePosture_shoulder_up": {
+     "A": {
+      "median": -1.3838,
+      "max_abs": 1.8299
+     },
+     "B": {
+      "median": -1.3809,
+      "max_abs": 1.8251
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0576
+     }
+    },
+    "posture_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1328
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1184
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0144
+     }
+    },
+    "posture_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0057
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0064
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0007
+     }
+    },
+    "posture_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1199
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1083
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0116
+     }
+    },
+    "posture_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0071
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0141
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0069
+     }
+    },
+    "postToAfter_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_shoulder": {
+     "A": {
+      "median": 0.5135,
+      "max_abs": 0.5195
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5135,
+      "max_abs": 0.5195
+     }
+    },
+    "postToAfter_shoulder_up": {
+     "A": {
+      "median": -0.5082,
+      "max_abs": 0.5177
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.5082,
+      "max_abs": 0.5177
+     }
+    },
+    "visible_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_chest_shoulder": {
+     "A": {
+      "median": 4.9218,
+      "max_abs": 5.6001
+     },
+     "B": {
+      "median": 4.9196,
+      "max_abs": 5.6428
+     },
+     "B_minus_A": {
+      "median": -0.0005,
+      "max_abs": 0.0834
+     }
+    },
+    "transfer_chest_elbow": {
+     "A": {
+      "median": 5.4658,
+      "max_abs": 6.8512
+     },
+     "B": {
+      "median": 5.4592,
+      "max_abs": 6.7579
+     },
+     "B_minus_A": {
+      "median": -0.0025,
+      "max_abs": 0.0938
+     }
+    },
+    "transfer_chest_wrist": {
+     "A": {
+      "median": 5.4557,
+      "max_abs": 7.897
+     },
+     "B": {
+      "median": 5.4507,
+      "max_abs": 7.6399
+     },
+     "B_minus_A": {
+      "median": 0.0002,
+      "max_abs": 0.2571
+     }
+    },
+    "transfer_dir_elbow": {
+     "A": {
+      "median": 1.3547,
+      "max_abs": 2.1007
+     },
+     "B": {
+      "median": 1.3506,
+      "max_abs": 2.099
+     },
+     "B_minus_A": {
+      "median": -0.0013,
+      "max_abs": 0.1714
+     }
+    },
+    "transfer_dir_wrist": {
+     "A": {
+      "median": 3.2638,
+      "max_abs": 5.8358
+     },
+     "B": {
+      "median": 3.242,
+      "max_abs": 5.6937
+     },
+     "B_minus_A": {
+      "median": -0.0088,
+      "max_abs": 0.2384
+     }
+    },
+    "elbow_out": {
+     "A": {
+      "median": 5.209,
+      "max_abs": 7.9924
+     },
+     "B": {
+      "median": 6.8644,
+      "max_abs": 10.9339
+     },
+     "B_minus_A": {
+      "median": 1.657,
+      "max_abs": 4.2377
+     }
+    },
+    "forearm_out": {
+     "A": {
+      "median": 6.2528,
+      "max_abs": 9.4584
+     },
+     "B": {
+      "median": 3.6764,
+      "max_abs": 8.0214
+     },
+     "B_minus_A": {
+      "median": -2.6716,
+      "max_abs": 5.6705
+     }
+    },
+    "wrist_forward": {
+     "A": {
+      "median": -4.7625,
+      "max_abs": 16.1445
+     },
+     "B": {
+      "median": 4.6308,
+      "max_abs": 28.7931
+     },
+     "B_minus_A": {
+      "median": 9.6779,
+      "max_abs": 28.202
+     }
+    },
+    "armNet": {
+     "A": {
+      "median": 9.5198,
+      "max_abs": 30.9552
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -9.5198,
+      "max_abs": 30.9552
+     }
+    },
+    "styleNet": {
+     "A": {
+      "median": 9.5187,
+      "max_abs": 30.9553
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1001
+     },
+     "B_minus_A": {
+      "median": -9.5164,
+      "max_abs": 30.9553
+     }
+    }
+   },
+   "r": {
+    "transfer_elbow": {
+     "A": {
+      "median": 7.0184,
+      "max_abs": 8.804
+     },
+     "B": {
+      "median": 7.0081,
+      "max_abs": 8.6655
+     },
+     "B_minus_A": {
+      "median": -0.0018,
+      "max_abs": 0.1384
+     }
+    },
+    "transfer_wrist": {
+     "A": {
+      "median": 4.8068,
+      "max_abs": 7.049
+     },
+     "B": {
+      "median": 4.814,
+      "max_abs": 7.0862
+     },
+     "B_minus_A": {
+      "median": -0.0019,
+      "max_abs": 0.2606
+     }
+    },
+    "transfer_elbow_out": {
+     "A": {
+      "median": -4.3822,
+      "max_abs": 5.5291
+     },
+     "B": {
+      "median": -4.3816,
+      "max_abs": 5.5449
+     },
+     "B_minus_A": {
+      "median": -0.0033,
+      "max_abs": 0.1697
+     }
+    },
+    "transfer_forearm_out": {
+     "A": {
+      "median": 0.3905,
+      "max_abs": 0.9574
+     },
+     "B": {
+      "median": 0.3956,
+      "max_abs": 0.9348
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.1487
+     }
+    },
+    "transfer_wrist_forward": {
+     "A": {
+      "median": -0.9587,
+      "max_abs": 2.7181
+     },
+     "B": {
+      "median": -0.9212,
+      "max_abs": 2.724
+     },
+     "B_minus_A": {
+      "median": 0.0159,
+      "max_abs": 0.2078
+     }
+    },
+    "prePosture_elbow": {
+     "A": {
+      "median": 1.856,
+      "max_abs": 2.0145
+     },
+     "B": {
+      "median": 1.8576,
+      "max_abs": 2.0115
+     },
+     "B_minus_A": {
+      "median": 0.0006,
+      "max_abs": 0.0687
+     }
+    },
+    "prePosture_wrist": {
+     "A": {
+      "median": 2.0415,
+      "max_abs": 2.156
+     },
+     "B": {
+      "median": 2.0394,
+      "max_abs": 2.1536
+     },
+     "B_minus_A": {
+      "median": 0.0007,
+      "max_abs": 0.0642
+     }
+    },
+    "prePosture_elbow_out": {
+     "A": {
+      "median": 0.8941,
+      "max_abs": 1.2656
+     },
+     "B": {
+      "median": 0.9041,
+      "max_abs": 1.2715
+     },
+     "B_minus_A": {
+      "median": 0.0023,
+      "max_abs": 0.1388
+     }
+    },
+    "prePosture_forearm_out": {
+     "A": {
+      "median": 0.0294,
+      "max_abs": 0.069
+     },
+     "B": {
+      "median": 0.0298,
+      "max_abs": 0.0681
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0056
+     }
+    },
+    "prePosture_wrist_forward": {
+     "A": {
+      "median": 0.1091,
+      "max_abs": 0.7618
+     },
+     "B": {
+      "median": 0.1094,
+      "max_abs": 0.7267
+     },
+     "B_minus_A": {
+      "median": 0.0003,
+      "max_abs": 0.0351
+     }
+    },
+    "posture_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0466
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0363
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0103
+     }
+    },
+    "posture_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0502
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0761
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0259
+     }
+    },
+    "posture_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0216
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0275
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0059
+     }
+    },
+    "posture_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0131
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.004
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0092
+     }
+    },
+    "posture_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.048
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0723
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0243
+     }
+    },
+    "toFlow0_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "toFlow0_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "relax01_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3245
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3245
+     }
+    },
+    "relax01_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.303
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.303
+     }
+    },
+    "relax01_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1869
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.1869
+     }
+    },
+    "relax01_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.6209
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.6209
+     }
+    },
+    "relax01_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.0221
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.0221
+     }
+    },
+    "swing12_elbow": {
+     "A": {
+      "median": 5.2534,
+      "max_abs": 9.3089
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -5.2534,
+      "max_abs": 9.3089
+     }
+    },
+    "swing12_wrist": {
+     "A": {
+      "median": 10.2146,
+      "max_abs": 25.0453
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -10.2146,
+      "max_abs": 25.0453
+     }
+    },
+    "swing12_elbow_out": {
+     "A": {
+      "median": -3.0489,
+      "max_abs": 4.6121
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 3.0489,
+      "max_abs": 4.6121
+     }
+    },
+    "swing12_forearm_out": {
+     "A": {
+      "median": 0.6101,
+      "max_abs": 1.9354
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.6101,
+      "max_abs": 1.9354
+     }
+    },
+    "swing12_wrist_forward": {
+     "A": {
+      "median": -8.4552,
+      "max_abs": 22.176
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 8.4552,
+      "max_abs": 22.176
+     }
+    },
+    "wrist23_elbow": {
+     "A": {
+      "median": 1.6593,
+      "max_abs": 3.6941
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.6593,
+      "max_abs": 3.6941
+     }
+    },
+    "wrist23_wrist": {
+     "A": {
+      "median": 3.1672,
+      "max_abs": 7.0477
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -3.1672,
+      "max_abs": 7.0477
+     }
+    },
+    "wrist23_elbow_out": {
+     "A": {
+      "median": 1.606,
+      "max_abs": 3.4199
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.606,
+      "max_abs": 3.4199
+     }
+    },
+    "wrist23_forearm_out": {
+     "A": {
+      "median": 1.4772,
+      "max_abs": 3.2173
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.4772,
+      "max_abs": 3.2173
+     }
+    },
+    "wrist23_wrist_forward": {
+     "A": {
+      "median": -0.0741,
+      "max_abs": 1.9721
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0741,
+      "max_abs": 1.9721
+     }
+    },
+    "clearance34_elbow": {
+     "A": {
+      "median": 0.2491,
+      "max_abs": 2.7077
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2491,
+      "max_abs": 2.7077
+     }
+    },
+    "clearance34_wrist": {
+     "A": {
+      "median": 0.7581,
+      "max_abs": 8.0112
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.7581,
+      "max_abs": 8.0112
+     }
+    },
+    "clearance34_elbow_out": {
+     "A": {
+      "median": 0.2375,
+      "max_abs": 2.5372
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.2375,
+      "max_abs": 2.5372
+     }
+    },
+    "clearance34_forearm_out": {
+     "A": {
+      "median": 0.4855,
+      "max_abs": 4.942
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.4855,
+      "max_abs": 4.942
+     }
+    },
+    "clearance34_wrist_forward": {
+     "A": {
+      "median": -0.0185,
+      "max_abs": 0.5474
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0185,
+      "max_abs": 0.5474
+     }
+    },
+    "palm45_elbow": {
+     "A": {
+      "median": 1.0116,
+      "max_abs": 1.7569
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -1.0116,
+      "max_abs": 1.7569
+     }
+    },
+    "palm45_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 1.9123
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 1.9123
+     }
+    },
+    "palm45_elbow_out": {
+     "A": {
+      "median": -0.9084,
+      "max_abs": 1.6564
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.9084,
+      "max_abs": 1.6564
+     }
+    },
+    "palm45_forearm_out": {
+     "A": {
+      "median": 0.6666,
+      "max_abs": 1.6564
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.6666,
+      "max_abs": 1.6564
+     }
+    },
+    "palm45_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.3002
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.3002
+     }
+    },
+    "line56_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "line56_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "range_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_elbow_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_forearm_out": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_wrist_forward": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_collar": {
+     "A": {
+      "median": 7.1757,
+      "max_abs": 10.115
+     },
+     "B": {
+      "median": 7.1767,
+      "max_abs": 9.9859
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.1292
+     }
+    },
+    "transfer_collar_up": {
+     "A": {
+      "median": 6.7907,
+      "max_abs": 8.6997
+     },
+     "B": {
+      "median": 6.7924,
+      "max_abs": 8.6283
+     },
+     "B_minus_A": {
+      "median": 0.0007,
+      "max_abs": 0.0714
+     }
+    },
+    "transfer_shoulder": {
+     "A": {
+      "median": 7.0265,
+      "max_abs": 9.6261
+     },
+     "B": {
+      "median": 7.0328,
+      "max_abs": 9.4433
+     },
+     "B_minus_A": {
+      "median": -0.0023,
+      "max_abs": 0.1828
+     }
+    },
+    "transfer_shoulder_up": {
+     "A": {
+      "median": 6.2411,
+      "max_abs": 8.25
+     },
+     "B": {
+      "median": 6.2373,
+      "max_abs": 8.1196
+     },
+     "B_minus_A": {
+      "median": -0.0016,
+      "max_abs": 0.1304
+     }
+    },
+    "prePosture_collar": {
+     "A": {
+      "median": 1.3,
+      "max_abs": 1.4108
+     },
+     "B": {
+      "median": 1.3,
+      "max_abs": 1.3494
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0728
+     }
+    },
+    "prePosture_collar_up": {
+     "A": {
+      "median": -1.2961,
+      "max_abs": 1.4088
+     },
+     "B": {
+      "median": -1.296,
+      "max_abs": 1.3459
+     },
+     "B_minus_A": {
+      "median": -0.0,
+      "max_abs": 0.0727
+     }
+    },
+    "prePosture_shoulder": {
+     "A": {
+      "median": 1.6289,
+      "max_abs": 1.7952
+     },
+     "B": {
+      "median": 1.6316,
+      "max_abs": 1.7917
+     },
+     "B_minus_A": {
+      "median": 0.0007,
+      "max_abs": 0.0704
+     }
+    },
+    "prePosture_shoulder_up": {
+     "A": {
+      "median": -1.3697,
+      "max_abs": 1.4813
+     },
+     "B": {
+      "median": -1.3708,
+      "max_abs": 1.4812
+     },
+     "B_minus_A": {
+      "median": -0.0003,
+      "max_abs": 0.0711
+     }
+    },
+    "posture_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1328
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1183
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0145
+     }
+    },
+    "posture_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0061
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0066
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0005
+     }
+    },
+    "posture_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.1222
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.1047
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0175
+     }
+    },
+    "posture_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0183
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0129
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0054
+     }
+    },
+    "postToAfter_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "postToAfter_shoulder": {
+     "A": {
+      "median": 0.5131,
+      "max_abs": 0.5189
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -0.5131,
+      "max_abs": 0.5189
+     }
+    },
+    "postToAfter_shoulder_up": {
+     "A": {
+      "median": -0.5076,
+      "max_abs": 0.5171
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.5076,
+      "max_abs": 0.5171
+     }
+    },
+    "visible_collar": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_collar_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "visible_shoulder_up": {
+     "A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": 0.0,
+      "max_abs": 0.0
+     }
+    },
+    "transfer_chest_shoulder": {
+     "A": {
+      "median": 4.849,
+      "max_abs": 5.0456
+     },
+     "B": {
+      "median": 4.8488,
+      "max_abs": 5.0463
+     },
+     "B_minus_A": {
+      "median": 0.0011,
+      "max_abs": 0.1051
+     }
+    },
+    "transfer_chest_elbow": {
+     "A": {
+      "median": 5.2806,
+      "max_abs": 6.1235
+     },
+     "B": {
+      "median": 5.2842,
+      "max_abs": 6.1322
+     },
+     "B_minus_A": {
+      "median": 0.0021,
+      "max_abs": 0.1194
+     }
+    },
+    "transfer_chest_wrist": {
+     "A": {
+      "median": 5.1193,
+      "max_abs": 7.3574
+     },
+     "B": {
+      "median": 5.1134,
+      "max_abs": 7.3571
+     },
+     "B_minus_A": {
+      "median": 0.0001,
+      "max_abs": 0.1661
+     }
+    },
+    "transfer_dir_elbow": {
+     "A": {
+      "median": 1.3145,
+      "max_abs": 2.3832
+     },
+     "B": {
+      "median": 1.3168,
+      "max_abs": 2.3892
+     },
+     "B_minus_A": {
+      "median": 0.0004,
+      "max_abs": 0.0867
+     }
+    },
+    "transfer_dir_wrist": {
+     "A": {
+      "median": 3.0735,
+      "max_abs": 5.7399
+     },
+     "B": {
+      "median": 3.0614,
+      "max_abs": 5.823
+     },
+     "B_minus_A": {
+      "median": -0.0033,
+      "max_abs": 0.1468
+     }
+    },
+    "elbow_out": {
+     "A": {
+      "median": 5.1991,
+      "max_abs": 10.1488
+     },
+     "B": {
+      "median": 7.2256,
+      "max_abs": 12.7647
+     },
+     "B_minus_A": {
+      "median": 1.8119,
+      "max_abs": 4.3805
+     }
+    },
+    "forearm_out": {
+     "A": {
+      "median": 5.9626,
+      "max_abs": 13.7349
+     },
+     "B": {
+      "median": 3.2473,
+      "max_abs": 8.3858
+     },
+     "B_minus_A": {
+      "median": -3.67,
+      "max_abs": 6.6695
+     }
+    },
+    "wrist_forward": {
+     "A": {
+      "median": -2.2849,
+      "max_abs": 15.8942
+     },
+     "B": {
+      "median": 4.956,
+      "max_abs": 26.8697
+     },
+     "B_minus_A": {
+      "median": 8.7161,
+      "max_abs": 25.269
+     }
+    },
+    "armNet": {
+     "A": {
+      "median": 9.2507,
+      "max_abs": 26.3581
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0
+     },
+     "B_minus_A": {
+      "median": -9.2507,
+      "max_abs": 26.3581
+     }
+    },
+    "styleNet": {
+     "A": {
+      "median": 9.2507,
+      "max_abs": 26.3581
+     },
+     "B": {
+      "median": 0.0,
+      "max_abs": 0.0761
+     },
+     "B_minus_A": {
+      "median": -9.2507,
+      "max_abs": 26.3581
+     }
+    }
+   }
+  }
+ },
+ "pair_quality": {
+  "speed_gap": {
+   "median": 0.0165,
+   "max_abs": 4.781
+  },
+  "phase_gap": {
+   "median": 0.0018,
+   "max_abs": 0.0071
+  },
+  "clip_gap_ms": {
+   "median": 9.085,
+   "max_abs": 35.39
+  }
+ },
+ "same_sole_phase_pairs": 66
+}

@@ -1,0 +1,331 @@
+{
+ "active": [
+  {
+   "tag": "BeamMix470",
+   "mode": [
+    "1",
+    "BP_F219_Test_R219_C_0",
+    "CharacterMovementComponent",
+    "BP_Sph_CameraManager_C_0"
+   ],
+   "pawn": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0",
+   "gameMode": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_GM_GR_GraceRanger_C_0",
+   "controller": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_PC_GR_GraceRanger_C_0",
+   "possessed": true,
+   "body": {
+    "mesh": "/Game/Sphirus/Anatomy/AV12_A70/SKM_A215_Body.SKM_A215_Body",
+    "scale": "<Struct 'Vector' (<address removed>) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": true,
+    "anim": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A51_Anatomy_C_0",
+    "pp": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A164_Anatomy_C_0",
+    "lead": "None",
+    "physics": "/Game/CRL/Anatomy/AV11d/PHYS_AV11d_Body.PHYS_AV11d_Body",
+    "override": "None",
+    "mats": [
+     "/Game/Sphirus/Anatomy/AV12_A70/MI_A202_Body.MI_A202_Body"
+    ]
+   },
+   "face": "/Game/Sphirus/Anatomy/AV12_A70/SKM_F219_Head.SKM_F219_Head",
+   "groom": {
+    "HairMain2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Main.GR_H215_Main",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main.GB_F219_R219_H215_Main",
+     "None"
+    ],
+    "HairLoose2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Loose.GR_H215_Loose",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose.GB_F219_R219_H215_Loose",
+     "None"
+    ]
+   },
+   "physics": {
+    "Wear48_A1_tee_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "Wear48_A2_shorts_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "MLDeformer": [
+     1.0,
+     null,
+     true
+    ]
+   },
+   "gates": {
+    "4": 128,
+    "0": 51
+   },
+   "turn": [
+    -90.0,
+    -5.413082055747509
+   ],
+   "frames": 178,
+   "fromXY": [
+    832.0,
+    -220.02
+   ],
+   "toXY": [
+    931.85,
+    -1261.7
+   ],
+   "travel": 1140.32,
+   "endVelocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vault": 32
+  },
+  {
+   "tag": "FreeMix470",
+   "mode": [
+    "1",
+    "BP_F219_Test_R219_C_0",
+    "CharacterMovementComponent",
+    "BP_Sph_CameraManager_C_0"
+   ],
+   "pawn": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0",
+   "gameMode": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_GM_GR_GraceRanger_C_0",
+   "controller": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_PC_GR_GraceRanger_C_0",
+   "possessed": true,
+   "body": {
+    "mesh": "/Game/Sphirus/Anatomy/AV12_A70/SKM_A215_Body.SKM_A215_Body",
+    "scale": "<Struct 'Vector' (<address removed>) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": true,
+    "anim": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A51_Anatomy_C_0",
+    "pp": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A164_Anatomy_C_0",
+    "lead": "None",
+    "physics": "/Game/CRL/Anatomy/AV11d/PHYS_AV11d_Body.PHYS_AV11d_Body",
+    "override": "None",
+    "mats": [
+     "/Game/Sphirus/Anatomy/AV12_A70/MI_A202_Body.MI_A202_Body"
+    ]
+   },
+   "face": "/Game/Sphirus/Anatomy/AV12_A70/SKM_F219_Head.SKM_F219_Head",
+   "groom": {
+    "HairMain2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Main.GR_H215_Main",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main.GB_F219_R219_H215_Main",
+     "None"
+    ],
+    "HairLoose2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Loose.GR_H215_Loose",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose.GB_F219_R219_H215_Loose",
+     "None"
+    ]
+   },
+   "physics": {
+    "Wear48_A1_tee_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "Wear48_A2_shorts_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "MLDeformer": [
+     1.0,
+     null,
+     true
+    ]
+   },
+   "gates": {
+    "4": 199
+   },
+   "turn": [
+    -111.94825459520021,
+    -90.0
+   ],
+   "frames": 198,
+   "fromXY": [
+    832.0,
+    -220.02
+   ],
+   "toXY": [
+    903.48,
+    -596.06
+   ],
+   "travel": 754.81,
+   "endVelocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vault": 0
+  },
+  {
+   "tag": "FreeB470",
+   "mode": [
+    "49152",
+    "BP_F219_Test_R219_C_0",
+    "CharacterMovementComponent",
+    "BP_Sph_CameraManager_C_0"
+   ],
+   "pawn": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0",
+   "gameMode": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_GM_GR_GraceRanger_C_0",
+   "controller": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_PC_GR_GraceRanger_C_0",
+   "possessed": true,
+   "body": {
+    "mesh": "/Game/Sphirus/Anatomy/AV12_A70/SKM_A215_Body.SKM_A215_Body",
+    "scale": "<Struct 'Vector' (<address removed>) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": true,
+    "anim": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A51_Anatomy_C_0",
+    "pp": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A164_Anatomy_C_0",
+    "lead": "None",
+    "physics": "/Game/CRL/Anatomy/AV11d/PHYS_AV11d_Body.PHYS_AV11d_Body",
+    "override": "None",
+    "mats": [
+     "/Game/Sphirus/Anatomy/AV12_A70/MI_A202_Body.MI_A202_Body"
+    ]
+   },
+   "face": "/Game/Sphirus/Anatomy/AV12_A70/SKM_F219_Head.SKM_F219_Head",
+   "groom": {
+    "HairMain2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Main.GR_H215_Main",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main.GB_F219_R219_H215_Main",
+     "None"
+    ],
+    "HairLoose2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Loose.GR_H215_Loose",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose.GB_F219_R219_H215_Loose",
+     "None"
+    ]
+   },
+   "physics": {
+    "Wear48_A1_tee_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "Wear48_A2_shorts_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "MLDeformer": [
+     1.0,
+     null,
+     true
+    ]
+   },
+   "gates": {
+    "3": 198
+   },
+   "turn": [
+    -111.94691408118781,
+    -90.0
+   ],
+   "frames": 197,
+   "fromXY": [
+    832.0,
+    -220.02
+   ],
+   "toXY": [
+    911.04,
+    -598.13
+   ],
+   "travel": 749.09,
+   "endVelocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vault": 0
+  },
+  {
+   "tag": "FreeA470",
+   "mode": [
+    "0",
+    "BP_F219_Test_R219_C_0",
+    "CharacterMovementComponent",
+    "BP_Sph_CameraManager_C_0"
+   ],
+   "pawn": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0",
+   "gameMode": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_GM_GR_GraceRanger_C_0",
+   "controller": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_PC_GR_GraceRanger_C_0",
+   "possessed": true,
+   "body": {
+    "mesh": "/Game/Sphirus/Anatomy/AV12_A70/SKM_A215_Body.SKM_A215_Body",
+    "scale": "<Struct 'Vector' (<address removed>) {x: 1.000000, y: 1.000000, z: 1.000000}>",
+    "visible": true,
+    "anim": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A51_Anatomy_C_0",
+    "pp": "/Game/GraceRanger/Maps/UEDPIE_0_L_GR_SphirusHouse.L_GR_SphirusHouse:PersistentLevel.BP_F219_Test_R219_C_0.Manny.ABP_A164_Anatomy_C_0",
+    "lead": "None",
+    "physics": "/Game/CRL/Anatomy/AV11d/PHYS_AV11d_Body.PHYS_AV11d_Body",
+    "override": "None",
+    "mats": [
+     "/Game/Sphirus/Anatomy/AV12_A70/MI_A202_Body.MI_A202_Body"
+    ]
+   },
+   "face": "/Game/Sphirus/Anatomy/AV12_A70/SKM_F219_Head.SKM_F219_Head",
+   "groom": {
+    "HairMain2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Main.GR_H215_Main",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Main.GB_F219_R219_H215_Main",
+     "None"
+    ],
+    "HairLoose2": [
+     "/Script/HairStrandsCore.GroomComponent",
+     "/Game/Sphirus/Anatomy/AV12_A70/GR_H215_Loose.GR_H215_Loose",
+     "/Game/Sphirus/Anatomy/AV12_A70/GB_F219_R219_H215_Loose.GB_F219_R219_H215_Loose",
+     "None"
+    ]
+   },
+   "physics": {
+    "Wear48_A1_tee_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "Wear48_A2_shorts_cotton": [
+     null,
+     1.0,
+     true
+    ],
+    "MLDeformer": [
+     1.0,
+     null,
+     true
+    ]
+   },
+   "gates": {
+    "0": 196
+   },
+   "turn": [
+    -111.72206003467241,
+    -90.0
+   ],
+   "frames": 195,
+   "fromXY": [
+    832.0,
+    -220.02
+   ],
+   "toXY": [
+    905.49,
+    -595.23
+   ],
+   "travel": 753.04,
+   "endVelocity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "vault": 0
+  }
+ ],
+ "labLoaded": false,
+ "cRefused": true
+}
