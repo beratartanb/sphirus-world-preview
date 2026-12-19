@@ -1,0 +1,24 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPHIRUS • Evde hareket ve kıyafet</title>
+<style>
+body{margin:auto;background:#101619;color:#edf1ea;font:16px/1.5 system-ui;max-width:1260px;padding:30px 4% 60px}h1{font:500 clamp(30px,4.3vw,59px) Georgia;letter-spacing:-1px;margin:8px 0}h2{font-weight:550;letter-spacing:-.03em;margin:30px 0 10px}p{color:#c3cbc9;max-width:86ch}section{display:grid;gap:14px;grid-template-columns:1fr 1fr}figure{margin:0}figcaption{padding:8px 0;color:#dfd3bf}video,img{display:block;width:100%;background:black;border-radius:6px}video{max-height:62vh}button,a{color:#ecd0a3}button{border:1px solid #5b5549;background:#1c2428;padding:8px 14px;cursor:pointer;margin-right:10px;border-radius:18px;margin-top:8px;font:inherit}button:hover{background:#293840}small{color:#e3bc85;letter-spacing:1px} @media(max-width:670px){section{grid-template-columns:auto}}
+</style><small>SPHIRUS　/　UE 5.9　/　19 ARALIK</small>
+<h1>Evde hareket ve kıyafet</h1><p>A215 · F219 · H215 · ML_R216. Gerçek zaman aralıkları korunmuş Unreal kayıtları. Dış kameranın pozlaması ve yönü oyuncu görünümünden farklı. Düşüş R ile başlatılıyor. Çömelmenin ortasında ML karşılaştırması için poz bilinçli olarak tutuldu.</p>
+<section>
+<figure><video id="view" controls muted playsinline preload="metadata" src="Home13/frames.mp4" poster="Home13/frames-0335.jpg"></video><figcaption>Oyuncu kamerası · 1024 × 620</figcaption></figure>
+<figure><video id="observer" controls muted playsinline preload="metadata" src="Home13/witness.mp4" poster="Home13/witness-0480.jpg"></video><figcaption>Dış kamera · 512 × 640</figcaption></figure>
+</section><div id="times"></div>
+<h2>Atletin kürek kemiğine oturuşu</h2><p>Benzer kalkış evresi. Fizik çözümü denemeler arasında küçük poz farkları üretiyor.</p>
+<section><figure><img src="Home11/frames-0329.jpg"><figcaption>İlk kalıp · sırtta taşma</figcaption></figure><figure><img src="Home12/frames-0306.jpg"><figcaption>A215 uyarlaması · 6,8 mm'ye kadar ilave pay</figcaption></figure></section>
+<h2>ML_R216 ve atlet</h2><p>Aynı kamera ve 342 aynı kemik dönüşümü. Renk ve ışıklandırma görüntüde küçük farklar gösterebilir. Alt grafik gerçek iskelet ve model ağırlıklarıyla hesaplanan cilt yüzeyini gösteriyor. Kumaşın davranışı ayrıca incelenmeli.</p>
+<section><figure><img src="Home13/witness-0084.jpg"><figcaption>Kapalı · kare 84</figcaption></figure><figure><img src="Home13/witness-0062.jpg"><figcaption>Açık · kare 62</figcaption></figure></section>
+<img src="mlstage/Home13/pair.png" alt="Bölgeye göre hesaplanan yüzey farkı">
+<script>
+const both=['view','observer'].map(id=>document.getElementById(id));for(const [s,t] of [[0,'Birlikte oynat'],[2.5,'Çömelme'],[6.5,'Adım'],[11.5,'Düşüş'],[14.2,'Kalkış'],[17.6,'Dönüş'],[22,'Kapı']]){let b=document.createElement('button');b.textContent=t;b.onclick=()=>both.forEach(v=>{v.currentTime=s;v.play()});document.querySelector('#times').append(b)}
+</script>
+
+<h2>Son normal Play · 1510 × 922</h2><p>Üç çeyrek ve yan görünüşte yük aktarımı ve zemin desteği. Son konumda ayaklar havada görünüyor. Bu duruş görsel kabul almadı.</p>
+<section><figure><img src="Final63860_534000000.png"><figcaption>53,4 sn · Çapraz</figcaption></figure><figure><img src="Final63860_558000000.png"><figcaption>55,8 sn · Yan</figcaption></figure></section>
+<section><figure><img src="Final63860_098500000.png"><figcaption>9,85 sn · İleri yürüyüş</figcaption></figure><figure><img src="Final63860_151000000.png"><figcaption>15,1 sn · Kontrollü düşüş</figcaption></figure></section>
+<!--approach--><h2>250 cm · Reach6 · 331. kare</h2><p>Geçici engel ve gerçek karakter. Yanal fark -0,10 cm. El yüzeyinin hesaplanan en derin girişi solda 12,71 cm, sağda 13,59 cm.</p><section><figure><video controls playsinline muted preload="metadata" poster="mlstage/Reach4/Reach6/frames_331.jpg" src="Reach6/frames.mp4"></video><figcaption>Oyuncu kamerası · normal hız</figcaption></figure><figure><video controls playsinline muted preload="metadata" poster="mlstage/Reach4/Reach6/witness_331.jpg" src="Reach6/witness.mp4"></video><figcaption>Yan kamera · normal hız</figcaption></figure></section><h2>100 cm · Reach7 · 45. kare</h2><p>Geçici engel ve gerçek karakter. Yanal fark -0,01 cm. El yüzeyinin hesaplanan en derin girişi solda 6,31 cm, sağda 6,13 cm.</p><section><figure><video controls playsinline muted preload="metadata" poster="mlstage/Reach4/Reach7/frames_45.jpg" src="Reach7/frames.mp4"></video><figcaption>Oyuncu kamerası · normal hız</figcaption></figure><figure><video controls playsinline muted preload="metadata" poster="mlstage/Reach4/Reach7/witness_45.jpg" src="Reach7/witness.mp4"></video><figcaption>Yan kamera · normal hız</figcaption></figure></section>
+</html>

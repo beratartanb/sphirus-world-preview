@@ -1,0 +1,284 @@
+{
+  "t": 60.42350289225578,
+  "modes": {
+    "Walking": 1413,
+    "Ragdoll": 54,
+    "Falling": 34,
+    "Sliding": 37
+  },
+  "end_mode": "Walking",
+  "sync_samples": 385,
+  "distinct_frames": 381,
+  "tank_curves": {
+    "AV12_U4_Clav": {
+      "abs_src": 0.0,
+      "abs_dst": 0.0,
+      "max_error": 0.0,
+      "active": 0
+    },
+    "Breath_Chest": {
+      "abs_src": 0.102218,
+      "abs_dst": 0.102218,
+      "max_error": 0.0,
+      "active": 377
+    },
+    "Breath_Belly": {
+      "abs_src": 0.445763,
+      "abs_dst": 0.445763,
+      "max_error": 0.0,
+      "active": 381
+    },
+    "Breath_Back": {
+      "abs_src": 0.227637,
+      "abs_dst": 0.227637,
+      "max_error": 0.0,
+      "active": 378
+    },
+    "Breath_Clavicle": {
+      "abs_src": 0.0,
+      "abs_dst": 0.0,
+      "max_error": 0.0,
+      "active": 0
+    },
+    "A51_High_L": {
+      "abs_src": 0.014474,
+      "abs_dst": 0.014474,
+      "max_error": 0.0,
+      "active": 3
+    },
+    "A51_High_R": {
+      "abs_src": 0.185088,
+      "abs_dst": 0.185088,
+      "max_error": 0.0,
+      "active": 2
+    },
+    "A50_Form": {
+      "abs_src": 1.0,
+      "abs_dst": 1.0,
+      "max_error": 0.0,
+      "active": 385
+    },
+    "Act_Deltoid_L": {
+      "abs_src": 0.0,
+      "abs_dst": 0.0,
+      "max_error": 0.0,
+      "active": 0
+    },
+    "Act_Deltoid_R": {
+      "abs_src": 0.0,
+      "abs_dst": 0.0,
+      "max_error": 0.0,
+      "active": 0
+    },
+    "NeckFix_C": {
+      "abs_src": 0.0,
+      "abs_dst": 0.0,
+      "max_error": 0.0,
+      "active": 0
+    },
+    "NeckFix_T": {
+      "abs_src": 1.0,
+      "abs_dst": 1.0,
+      "max_error": 0.0,
+      "active": 385
+    },
+    "NeckFix_S": {
+      "abs_src": 0.0,
+      "abs_dst": 0.0,
+      "max_error": 0.0,
+      "active": 0
+    }
+  },
+  "head_joint_ground_cm": {
+    "Manny": {
+      "min": [
+        15.759885270148516,
+        [
+          5.62,
+          "Landscape_0"
+        ]
+      ],
+      "steady": 8.634,
+      "n": 10
+    },
+    "SkeletalMesh": {
+      "min": [
+        15.933280870318413,
+        [
+          8.415,
+          "Landscape_0"
+        ]
+      ],
+      "steady": 9.288,
+      "n": 10
+    }
+  },
+  "labels_requested_input": {
+    "slow": {
+      "count": 94,
+      "modes": {
+        "Walking": 94
+      },
+      "speed": 164.98919803977904,
+      "displacement": 638.3858321248523
+    },
+    "normal": {
+      "count": 17,
+      "modes": {
+        "Walking": 17
+      },
+      "speed": 164.9368333620824,
+      "displacement": 112.98792361933552
+    },
+    "fall": {
+      "count": 54,
+      "modes": {
+        "Walking": 3,
+        "Ragdoll": 51
+      },
+      "speed": 137.31968157701417,
+      "displacement": 50.19499628335299
+    },
+    "rise": {
+      "count": 77,
+      "modes": {
+        "Ragdoll": 3,
+        "Walking": 74
+      },
+      "speed": 30.36494686522119,
+      "displacement": 36.279265728213936
+    },
+    "sprint": {
+      "count": 50,
+      "modes": {
+        "Walking": 50
+      },
+      "speed": 584.9551239171183,
+      "displacement": 579.6538771978526
+    },
+    "turn": {
+      "count": 66,
+      "modes": {
+        "Walking": 66
+      },
+      "speed": 372.5747190996725,
+      "displacement": 190.11164054212853
+    },
+    "jump": {
+      "count": 94,
+      "modes": {
+        "Walking": 60,
+        "Falling": 34
+      },
+      "speed": 192.585693,
+      "displacement": 247.12899187221547
+    },
+    "slide": {
+      "count": 114,
+      "modes": {
+        "Walking": 77,
+        "Sliding": 37
+      },
+      "speed": 800.0,
+      "displacement": 1197.6476534257613
+    },
+    "stop": {
+      "count": 150,
+      "modes": {
+        "Walking": 150
+      },
+      "speed": 2.8906690171738787,
+      "displacement": 0.12501280211227433
+    }
+  },
+  "verified_rig": "reuse",
+  "warnings": "Socket distances, not mesh penetration. Movement windows are input requests. Tick count is not GPU FPS.",
+  "world": "L_GR_SphirusHouse",
+  "possessed_player": {
+    "pc": "BP_PC_GR_GraceRanger_C_0",
+    "gm": "BP_GM_GR_GraceRanger_C_0",
+    "pawn": "SandboxCharacter_Mover_Ragdoll_C_0",
+    "control": "SandboxCharacter_Mover_Ragdoll_C_0",
+    "camera": "BP_Sph_CameraManager_C_0"
+  },
+  "meshes": {
+    "SkeletalMesh": "SKM_UEFN_Mannequin",
+    "Manny": "SKM_A215_Body",
+    "Face": "SKM_F219_Head",
+    "W70_TankSkin": "SKM_Mover59_D1"
+  },
+  "driver": "RTG_Mover59_A215",
+  "components": {
+    "MLDeformer": [
+      1.0,
+      null,
+      true
+    ],
+    "W70_Shorts": [
+      null,
+      1.0,
+      true
+    ]
+  },
+  "observed_ground": {
+    "start": 49.25,
+    "socket_to_trace_only": {
+      "foot_l": {
+        "n": 71,
+        "actors": {
+          "BP_GR_DayStation_C_12": 71
+        },
+        "median_cm": 12.145
+      },
+      "foot_r": {
+        "n": 71,
+        "actors": {
+          "BP_GR_DayStation_C_12": 71
+        },
+        "median_cm": 9.201
+      },
+      "ball_l": {
+        "n": 71,
+        "actors": {
+          "BP_GR_DayStation_C_12": 71
+        },
+        "median_cm": 8.598
+      },
+      "ball_r": {
+        "n": 71,
+        "actors": {
+          "BP_GR_DayStation_C_12": 71
+        },
+        "median_cm": 6.157
+      }
+    }
+  },
+  "clock": {
+    "start_wall": 23.5831963000237,
+    "end_wall": 85.02549560001353,
+    "units": "milliseconds, application callbacks, excludes startup, not GPU time",
+    "wall": {
+      "median": 32.00109995668754,
+      "p95": 51.44110001856461,
+      "max": [
+        748.0953999911435,
+        6,
+        0.24186909943819046,
+        "Walking"
+      ],
+      "over100": 35
+    },
+    "t": {
+      "median": 31.275302171707153,
+      "p95": 48.26889932155609,
+      "max": [
+        400.0000059604645,
+        41,
+        3.0860280357301235,
+        "Walking"
+      ],
+      "over100": 35
+    }
+  },
+  "screenshots_recorded": 27
+}

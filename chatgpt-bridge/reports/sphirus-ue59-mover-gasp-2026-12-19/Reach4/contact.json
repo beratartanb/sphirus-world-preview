@@ -1,0 +1,266 @@
+{
+  "contacts": [
+    {
+      "hit": {
+        "t": "9.7765",
+        "actor": "SandboxCharacter_Mover_Ragdoll_C_0",
+        "comp": "Capsule",
+        "bone": "None",
+        "own": "None",
+        "cm": "V",
+        "X": "832.57",
+        "Z": "227.14",
+        "impulse": "618.23"
+      },
+      "near": [
+        "[SphContact] t=9.7765 source=SphContactProbe_0 arm=upperarm_l sim=1 distance=10.77 incoming=618.23 applied=191.65"
+      ],
+      "seq": 39,
+      "deltas": {
+        "left_Manny": {
+          "before": 7.28,
+          "peak_inward_cm": 0.4,
+          "after_cm": 0.14,
+          "peak_seq": 45
+        },
+        "left_SkeletalMesh": {
+          "before": 5.86,
+          "peak_inward_cm": 0.5,
+          "after_cm": 0.23,
+          "peak_seq": 45
+        },
+        "right_Manny": {
+          "before": 5.94,
+          "peak_inward_cm": -0.06,
+          "after_cm": -0.08,
+          "peak_seq": 39
+        },
+        "right_SkeletalMesh": {
+          "before": 5.78,
+          "peak_inward_cm": -0.05,
+          "after_cm": -0.01,
+          "peak_seq": 39
+        }
+      },
+      "mode": [
+        "mode=Walking"
+      ]
+    },
+    {
+      "hit": {
+        "t": "12.3131",
+        "actor": "SandboxCharacter_Mover_Ragdoll_C_0",
+        "comp": "Capsule",
+        "bone": "None",
+        "own": "None",
+        "cm": "V",
+        "X": "815.79",
+        "Z": "239.55",
+        "impulse": "609.06"
+      },
+      "near": [],
+      "seq": 96,
+      "deltas": {
+        "left_Manny": {
+          "before": 5.5,
+          "peak_inward_cm": -0.72,
+          "after_cm": -6.72,
+          "peak_seq": 97
+        },
+        "left_SkeletalMesh": {
+          "before": 5.34,
+          "peak_inward_cm": -0.77,
+          "after_cm": -5.98,
+          "peak_seq": 97
+        },
+        "right_Manny": {
+          "before": 4.25,
+          "peak_inward_cm": 4.04,
+          "after_cm": -0.53,
+          "peak_seq": 101
+        },
+        "right_SkeletalMesh": {
+          "before": 3.98,
+          "peak_inward_cm": 4.05,
+          "after_cm": -0.95,
+          "peak_seq": 101
+        }
+      },
+      "mode": [
+        "mode=Walking"
+      ]
+    },
+    {
+      "hit": {
+        "t": "14.7900",
+        "actor": "SandboxCharacter_Mover_Ragdoll_C_0",
+        "comp": "Capsule",
+        "bone": "None",
+        "own": "None",
+        "cm": "V",
+        "X": "835.50",
+        "Z": "225.94",
+        "impulse": "2180.92"
+      },
+      "near": [
+        "[SphContact] t=14.7900 source=SphContactProbe_2 arm=upperarm_l sim=1 distance=13.62 incoming=2180.92 applied=322.08"
+      ],
+      "seq": 151,
+      "deltas": {
+        "left_Manny": {
+          "before": 7.86,
+          "peak_inward_cm": -0.28,
+          "after_cm": -0.39,
+          "peak_seq": 153
+        },
+        "left_SkeletalMesh": {
+          "before": 6.38,
+          "peak_inward_cm": -0.24,
+          "after_cm": -0.53,
+          "peak_seq": 153
+        },
+        "right_Manny": {
+          "before": 6.39,
+          "peak_inward_cm": 0.38,
+          "after_cm": 0.68,
+          "peak_seq": 157
+        },
+        "right_SkeletalMesh": {
+          "before": 6.1,
+          "peak_inward_cm": 0.35,
+          "after_cm": 0.55,
+          "peak_seq": 157
+        }
+      },
+      "mode": [
+        "mode=Walking"
+      ]
+    },
+    {
+      "hit": {
+        "t": "17.3473",
+        "actor": "SandboxCharacter_Mover_Ragdoll_C_0",
+        "comp": "Capsule",
+        "bone": "None",
+        "own": "None",
+        "cm": "V",
+        "X": "828.69",
+        "Z": "225.40",
+        "impulse": "2178.99"
+      },
+      "near": [
+        "[SphContact] t=17.3473 source=SphContactProbe_3 arm=upperarm_r sim=1 distance=11.76 incoming=2178.99 applied=454.76"
+      ],
+      "seq": 209,
+      "deltas": {
+        "left_Manny": {
+          "before": 7.17,
+          "peak_inward_cm": 0.25,
+          "after_cm": 0.55,
+          "peak_seq": 215
+        },
+        "left_SkeletalMesh": {
+          "before": 6.46,
+          "peak_inward_cm": 0.35,
+          "after_cm": 0.9,
+          "peak_seq": 215
+        },
+        "right_Manny": {
+          "before": 5.71,
+          "peak_inward_cm": 0.13,
+          "after_cm": -0.18,
+          "peak_seq": 212
+        },
+        "right_SkeletalMesh": {
+          "before": 5.99,
+          "peak_inward_cm": 0.16,
+          "after_cm": -0.01,
+          "peak_seq": 215
+        }
+      },
+      "mode": [
+        "mode=Walking"
+      ]
+    }
+  ],
+  "step_events": [
+    "[Step59] class=/Game/Levels/LevelPrototyping/LevelBlock_Traversable.LevelBlock_Traversable_C pass=0 actualCenter=V(X=1229.50, Y=-170.46, Z=276.36) size=V(X=100.00, Y=100.00, Z=100.00) ground=101.36",
+    "[Step59] class=/Game/Levels/LevelPrototyping/LevelBlock_Traversable.LevelBlock_Traversable_C pass=1 actualCenter=V(X=1179.50, Y=-220.46, Z=226.36) size=V(X=235.00, Y=220.00, Z=250.00) ground=101.36",
+    "[Step59] edge=Ledge_1 cm=100.00 midpoint=V(X=1179.50, Y=-330.46, Z=351.36)",
+    "[Step59] edge=Ledge_2 cm=100.00 midpoint=V(X=1179.50, Y=-110.46, Z=351.36)",
+    "[Step59] edge=Ledge_3 cm=100.00 midpoint=V(X=1062.00, Y=-220.46, Z=351.36)",
+    "[Step59] edge=Ledge_4 cm=100.00 midpoint=V(X=1297.00, Y=-220.46, Z=351.36)",
+    "[Step59] ledges=4 front=1 back=1 collision=1 x=1062.0 top=351.4 depth=235.0 trigger=107.0",
+    "[Step59] customTrace=1 visibility=1 profile=Custom",
+    "[Step59] t=0.036 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.174 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.311 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.445 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.592 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.724 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.860 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=0.992 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=1.126 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=1.261 mode=Walking montage=None base=None approach=230.00 rise=7.56 side=0.0",
+    "[Step59] t=1.411 mode=Walking montage=None base=None approach=224.24 rise=3.02 side=0.0",
+    "[Step59] t=1.552 mode=Walking montage=None base=None approach=205.06 rise=3.02 side=0.0",
+    "[Step59] t=1.691 mode=Walking montage=None base=None approach=171.15 rise=3.02 side=0.0",
+    "[Step59] t=1.832 mode=Walking montage=None base=None approach=122.72 rise=6.87 side=0.0",
+    "[Step59] t=1.920 mode=Walking montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=90.20 rise=3.39 side=-0.0",
+    "[Step59] t=2.040 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=64.37 rise=7.50 side=-2.3",
+    "[Step59] t=2.169 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=50.66 rise=43.90 side=17.0",
+    "[Step59] t=2.301 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=47.53 rise=87.66 side=35.9",
+    "[Step59] t=2.433 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=42.54 rise=119.58 side=41.0",
+    "[Step59] t=2.567 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=39.73 rise=136.42 side=41.0",
+    "[Step59] t=2.696 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=38.88 rise=173.69 side=41.0",
+    "[Step59] t=2.834 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=38.72 rise=213.82 side=41.0",
+    "[Step59] t=2.964 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=38.53 rise=238.68 side=41.0",
+    "[Step59] t=3.097 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=37.18 rise=251.40 side=41.0",
+    "[Step59] t=3.227 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=27.14 rise=252.82 side=41.0",
+    "[Step59] t=3.395 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=1.95 rise=252.82 side=41.0",
+    "[Step59] t=3.518 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=-15.13 rise=252.82 side=41.0",
+    "[Step59] t=3.655 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=-28.14 rise=252.82 side=41.0",
+    "[Step59] t=3.791 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=-38.84 rise=252.82 side=41.0",
+    "[Step59] t=3.931 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=-49.26 rise=252.82 side=41.0",
+    "[Step59] t=4.069 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=-58.81 rise=252.82 side=41.0",
+    "[Step59] t=4.209 mode=Traversing montage=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot base=None approach=-64.01 rise=252.82 side=41.0",
+    "[Step59] t=4.253 mode=Traversing montage=None base=None approach=-64.53 rise=252.82 side=41.0",
+    "[Step59] t=4.299 mode=Walking montage=None base=StaticMesh approach=-65.09 rise=252.46 side=41.0",
+    "[Step59] t=4.432 mode=Walking montage=None base=StaticMesh approach=-66.28 rise=252.46 side=41.0",
+    "[Step59] t=4.565 mode=Walking montage=None base=StaticMesh approach=-66.52 rise=252.46 side=41.0",
+    "[Step59] t=4.697 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=4.830 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=4.973 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.106 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.235 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.369 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.500 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.630 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.762 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=5.893 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.024 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.184 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.319 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.447 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.577 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.708 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.838 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=6.965 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.097 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.226 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.356 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.489 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.618 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.747 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=7.879 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=8.011 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=8.144 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=8.303 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] t=8.432 mode=Walking montage=None base=StaticMesh approach=-66.55 rise=252.46 side=41.0",
+    "[Step59] END high=1 jumpTime=1.88 montageEvidence=1 peak=252.82 endRise=252.46 endForward=296.55 mode=Walking"
+  ],
+  "montages": [
+    "mont=AM_M_Relaxed_Traversal_Climb_Start_2_5_run_F_Rfoot"
+  ],
+  "limits": "Arm joint Y change over first 270ms, relative to shoulder in this route with forward axis +X. Active animation also contributes. Physical impulse from the contact log only."
+}
