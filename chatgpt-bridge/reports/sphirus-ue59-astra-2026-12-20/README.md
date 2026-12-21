@@ -1,8 +1,78 @@
 # SPHIRUS · Astra · Evde hareket ve kamera
 
-UE 5.9.0 CL 61469031 · L_GR_SphirusHouse · 20 Aralık 2026
+UE 5.9.0 CL 61469031 · L_GR_SphirusHouse · 21 Aralık 2026
 
-**Ara kayıt.** Bu sayfa A51–A60 arasındaki deneyleri gösteriyor. Birleşik sürümün tekrarları, performans ölçümleri ve temiz açılışlar sürüyor. Sonuç tablosu bu kontrollerden sonra eklenecek.
+**Ara kayıt, A51–A65.** [A65 ile ev turu](video/EvTuru65.mp4) · [Pencereden bahçeye](video/Pencere65.mp4) · [Zorlanarak tırmanış](video/Yuk65.mp4) · [Envanterden oyuna dönüş](video/EnvanterCift65.mp4)
+
+![A65, normal evde başlangıç ve omuz kamerası](gorsel/ev65.jpg)
+
+Evde **W A S D** ile yürü, **Q** ile omzu değiştir, **H** ile kamera hareketini azalt. **G** envanteri açar. Maskeyi **E** ile inceleyip fareyle çevirebilir, **F** ile bırakabilirsin. Pencere ve çatı merdiveninde **E** ile etkileşime gir. Kayıtlarda komutlar betikle oyuncu denetleyicisine verildi.
+
+A65’te maske ipucu, son basamakta uyluk ve şort, geri koşu freni, dar dönüşte kamera ve ekran belleği için açık bulgular var. Sonraki sürümün Play tekrarları ve performans karşılaştırması bekleniyor.
+
+## Pencere, tırmanış ve bel
+
+| A65 görüntüsü | Oyuncunun yaptığı | Kontrolde görülen |
+|---|---|---|
+| [Pencereden geçiş](video/Pencere65.mp4) · [İki yön](gorsel/pencere65.jpg) | Perdeyi açtı, kanadı kaldırdı, bahçeye çıkıp odaya döndü. | Evin gerçek penceresi. Kanat açılıyor, cam kırılmıyor. Girişte silüet kararıyor ve bilek sert dönüyor. |
+| [Yük altındaki çıkış](video/Yuk65.mp4) · [Yan görünüş](gorsel/tekEl65.jpg) · [Karşı tarafa yüklenme](gorsel/donusYuk65.jpg) | Bir elini bırakıp yeniden kavradı ve yukarı çıktı. | Ev haritasındaki 250 cm deneme bloğunda iki ayrı yön. Tek el evresi 0,47 ve 0,86 saniye. |
+| [Vazgeçme](video/Vazgec65.mp4) · [Bırakma ve iniş](gorsel/vazgec65.jpg) | Asılıyken bıraktı, yere indi, yeni komutla yürüdü. | Ayrı denemede 310 cm yüksekliği erişilmez buldu ve yere döndü. |
+| [Çatı merdiveninin son basamağı](gorsel/sonBasamak65.jpg) | Merdivenden çıkıp üst kata adım attı. | Basamaklarda gövde yaklaşık 12° eğildi. Tepe adımında kaynakta 56,3°, görünen bedende 47,4°. |
+
+Belin aynı kesiti iki çıkış ve inişte 24,26–24,87 cm genişlikte kaldı. Bu ölçüm gövdenin enini veriyor. A65’te en kapalı pozda üst uyluk ile alt karın yüzeyi yerel olarak 4,31 mm kesişti. Oyuncu kamerasında burayı şort ve bacak örtüyor.
+
+## Evdeki işlerin sırası
+
+Yeni kayıtla ilk gün ayrı Play oturumları halinde denendi. Uyanışın ardından dolap, oda kapısı, maske, şerit, askı, veranda, bitki, odun, ateş ve çay geldi. A61’de 312 komut işlendi. Ev kayıtları revizyon 22’ye kadar ilerledi. [Şömineyi yakma](video/Ates61.mp4) · [Ateşin değiştiği kareler](gorsel/ates61.jpg) · [Çay](video/Cay61.mp4)
+
+| Deneme | Oynanışta görülen sonuç |
+|---|---|
+| [Mutfak](gorsel/ev61.jpg) ve [ev turu](gorsel/odalar61.jpg) | A61’de oyuna devam edilirken aynı karakter maske ve kapıdan geçip üst kattaki gardıroba döndü. |
+| [A61 uyanış](gorsel/sabah61.jpg) ve [A62 uyanış](gorsel/sabah62.jpg) | Aynı atlet ilk kayıtta kalkarken renk değiştirdi. A62’de kayıt başlamadan gece rengi doğru seçildi. |
+| [Açık gardırop](video/Dolap62.mp4) ve [dönüş](gorsel/panel62.jpg) | Yakın omuz korunarak açık kapağa daha erken yaklaşma. A61c → A62 dönüşte en büyük kamera adımı 64,13 → 23,65 cm, aynı bakış yönüne en yakın örnekte 64,13 → 7,86 cm. |
+| [Odunluk](video/Odunluk61.mp4) · [önce](gorsel/once61.jpg) ve [sonra](gorsel/sonra61.jpg) | Alçak engelden hemen sonra sağa çıkışta kamera direğe yakın. Bu koşuda engel test için eklendi. |
+| [İniş](gorsel/inis61.jpg) | A61’in aynı sıçramasına yandan bakış. |
+| [Merdiven](gorsel/basamak62.jpg) ve [yataktaki ilk deneme](gorsel/yatak62.jpg) | A62’de yan basamakta bir karede 57,54 cm kamera hareketi görüldü. Yatakta etkileşim algılandı ancak karakter hedefe ulaşamadı. |
+
+
+## A63 ile evde iki gün
+
+[Kesintisiz ev turu, 2 dk 35 sn](video/EvTuru63.mp4) · [Dokuz an](gorsel/tur63.jpg) · [Bahçe kütüğü](gorsel/kutuk63.jpg)
+
+Yakın omuzdan mutfak, maske, kapı, veranda, bahçedeki hız ve yön değişiklikleri, kütükten iniş ve gardıroba dönüş. 167 komut ve yedi işlem. Kayıtta 72,47. saniyede yaklaşık 0,77 saniyelik takılma var. Zamanını ve 3.266 kareyi koruyarak dosyayı web için küçülttük. [Merdivendeki ayrı geçişte](gorsel/basamak63.jpg) en büyük kamera adımı 57,54 cm'den 20,58 cm'ye düştü. İki denemede izlenen çizgi birkaç santimetre farklı.
+
+[Yatak karşılaştırması](video/Yatak63.mp4) · [A63 yatak](gorsel/yatak63.jpg) · [Çaydan sonra üst kata dönüş](gorsel/devam63.jpg)
+
+A62'de yatağa yaklaşma yarıda kaldı. A63'te karakter yatağa ulaştı, gün bir kez ilerledi, hareket ve bakış geri geldi. Yatışa geçiş sert. Gecelik rengi ayağa kalkınca geliyor.
+
+İki günlük sınamada kayıt işlemleri arasında ayrı Play oturumları kullanıldı. İlk gün 312 komutla [maske asıldı](gorsel/aski63.jpg), önce bitki ve sonra odun alındı. Yeni günde [dolaba iki hızlı E](gorsel/cift63.jpg) tek açma üretti. Bu kez önce [şömine](gorsel/ocak63.jpg), sonra [başka bir bitki](gorsel/bitki63.jpg) ve [çay](gorsel/bardak63.jpg) geldi. İkinci gün 212 komutla 12 işlem tamamlandı. A63'te ilk günün tamamlanmış görevleri yeniden etkinleşmedi. Bu durumu kayıt yüklemeden önce de gördük.
+
+
+## A64 ile yeni güne geçiş ve merdiven
+
+[Evde başlangıç](gorsel/ev64.jpg) · [Sabah](gorsel/sabah64.jpg) · [Maskeyi asma](gorsel/maske64.jpg) · [Yatış ve yeni gün](gorsel/yeni64.jpg) · [Görev takibi videosu](video/Takip64.mp4)
+
+Çaydan sonra yatınca günlük işler yenilendi. Tamamlanan maske işi geri gelmedi. [Kaydı açınca](gorsel/yukle64.jpg) ilk görevin bilgisi korunuyor, ekrandaki başlığı ancak [giyindikten sonra](gorsel/hazir64.jpg) görünüyor. Yatış ve giysi geçişi hâlâ sert.
+
+[Kesintisiz ev turu, 2 dk 31 sn](video/EvTuru64.mp4) · [Turdan kareler](gorsel/tur64.jpg) · [Basamak karşılaştırması](video/Basamak64.mp4) · [Yakın geçiş](gorsel/kol64.jpg)
+
+Turda 3.381 kare kaydedildi. Önceki uzun takılma aynı bölgede tekrarlanmadı. Bu kez en büyük kare aralığı yaklaşık 218 ms. Ayrı merdiven denemesinde eski çizgiye 2,2 cm kadar yaklaşıldı. O bölgede kameranın tek karedeki en büyük adımı 57,54 cm'den 17,13 cm'ye indi. Işın izleme belleği uyarısı sürüyor.
+
+## A65 ile envanter kapanınca yürüyüşe dönüş
+
+[Önce, A64](video/Envanter64.mp4) · [Sonra, A65](video/Envanter65.mp4) · [Yürüyüş kareleri](gorsel/donus65.jpg) · [İki açılış ve omuz değişimi](video/EnvanterCift65.mp4) · [İki döngüden kareler](gorsel/cift65.jpg)
+
+A64’te **G** ile envanteri kapatınca denetleyici **W** ve **S** tuşlarını görse de hareket eylemi üretmiyordu. Aynı beklemeli rotada A65’te dört komutun dördü karakteri yürüttü. Onarım, oyun kontrolü geri geldiğinde eksik iki girdi eşlemesini önceki öncelikleriyle kuruyor.
+
+İkinci sınamada envanter iki kez açıldı. Açıkken hareket 0/4, kapalıyken 4/4. İki kapanıştan sonra da yatay bakış girdisi yönü 3,5° değiştirdi. **Q** ile omuz önce sola, ardından sağa geçti. Denemede boş envanter kullanıldı. Tuşlar ve fare ekseni betikten gönderildi.
+
+## A65 ile aynı ev turu
+
+[2 dk 34 sn kesintisiz Play](video/EvTuru65.mp4) · [Dokuz an](gorsel/tur65.jpg) · [Yatak](gorsel/gece65.jpg) · [Yeniden yükleme](gorsel/sabah65.jpg)
+
+A65’te 167 komut, 7 işlem ve 0 iptal. Oyun mutfakta başladı. Maskeyi alıp geri koyduktan sonra verandaya geçtik. Bahçede depar, dönüş, çömelme ve kütükten atlayışı üst kata dönüş ve iki giysi seçimi izledi. Ardından ayrı iki Play oturumunda yatışı ve kaydı yeniden açmayı sınadık. Kayıt 26’dan 27’ye geçti. Maske görevi bitmediği için izlenen görev olarak kaldı.
+
+3.369 kare, kaynaktan web kopyasına geçerken zaman damgası kayması 0 ms. İlk adım öncesinde 501 ms, kütükten indikten sonra 335 ms ve üst değiştirirken 320 ms’ye varan aralıklar var. Kütük sonrasındaki takılma A64’te kaybolmuştu, A65’te geri geldi. Aynı turda 15 ekran belleği uyarısı okundu. Bu uyarılar tek başına nedenini göstermiyor.
 
 ![A60 mutfakta başlangıç, oyuncu kamerası](gorsel/acilis60.jpg)
 
