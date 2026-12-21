@@ -2,13 +2,25 @@
 
 UE 5.9.0 CL 61469031 · L_GR_SphirusHouse · 21 Aralık 2026
 
-**Ara kayıt, A51–A65.** [A65 ile ev turu](video/EvTuru65.mp4) · [Pencereden bahçeye](video/Pencere65.mp4) · [Zorlanarak tırmanış](video/Yuk65.mp4) · [Envanterden oyuna dönüş](video/EnvanterCift65.mp4)
+**Ara kayıt, A51–A66.** [A66 ile kesintisiz ev turu](video/EvTuru66.mp4) · [A65 ile ev turu](video/EvTuru65.mp4) · [Pencereden bahçeye](video/Pencere65.mp4) · [Zorlanarak tırmanış](video/Yuk65.mp4) · [Envanterden oyuna dönüş](video/EnvanterCift65.mp4)
 
 ![A65, normal evde başlangıç ve omuz kamerası](gorsel/ev65.jpg)
 
 Evde **W A S D** ile yürü, **Q** ile omzu değiştir, **H** ile kamera hareketini azalt. **G** envanteri açar. Maskeyi **E** ile inceleyip fareyle çevirebilir, **F** ile bırakabilirsin. Pencere ve çatı merdiveninde **E** ile etkileşime gir. Kayıtlarda komutlar betikle oyuncu denetleyicisine verildi.
 
-A65’te maske ipucu, son basamakta uyluk ve şort, geri koşu freni, dar dönüşte kamera ve ekran belleği için açık bulgular var. Sonraki sürümün Play tekrarları ve performans karşılaştırması bekleniyor.
+## A66’da ev ve kontrol
+
+![Mutfaktan ormana, ormandan dolaba](gorsel/tur66.jpg)
+
+Aynı başlangıçtan 167 komutla yedi işlem tamamlandı. Kayıt 20’den 26’ya ulaştı. Oyuncu iki kez giyindi ve ilk giysisine döndü. Yatış ve yükleme ayrı iki oturumda denendi. Ertesi gün 27. kayıt açıldı.
+
+| Deneme | Sonuç |
+|---|---|
+| [Yeniden doğuş](video/Donus66.mp4) · [Üç görünüş](gorsel/donus66.jpg) | Üç sayımda da tek karakter. İleri, geri, omuz ve düşük kamera hareketi tekrar çalıştı. |
+| [G ile iki kez açıp kapatma](video/Envanter66.mp4) · [İlk hareket](gorsel/cift66.jpg) | Envanter açıkken yürüyüş durdu, kapanınca hareket ve yön girişi geri geldi. |
+| [Maskeyi inceleme ve bırakma](video/Birak66.mp4) · [E](gorsel/maske66.jpg) · [F](gorsel/birakF66.jpg) | Fare ve kontrolcü ipucu değişti. A65’teki 71 arayüz hatası iki kısa denemede ve uzun turda tekrarlanmadı. |
+
+Ev turunun web kopyasında 3.335 kare ve zamanları korundu. 70,40 saniyede iki kare arasında 591,7 ms var. Aynı anda video belleği bütçesi 745,8 MB aşıldı. Engel geçişiyle düşüş arasında üç örnekte zemin kütük, hareket durumu yürüyüş olarak kaydedildi. Geri koşu freni, dar dönüş, son basamak ve performansın toplu denetimi sürüyor.
 
 ## Pencere, tırmanış ve bel
 
