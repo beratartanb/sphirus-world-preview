@@ -14,6 +14,12 @@ Bu rapor, 13 Aralık tarihli ana görevden bu yana Claude tarafında yapılan i�
 
 **Durum sözcükleri:** PASS, oyun içi kayıtta görüldü veya ölçüldü. PARTIAL, çalışıyor ama kusuru var. NOT_TESTED, denenmedi. PASS kullanıcı onayı anlamına gelmez.
 
+![N14 genel denemesi: takımlar, hareket, çömelme, tırmanma klibi, darbeler ve kapı. Kargo bu sürümde henüz botsuzdu.](son-genel-deneme.jpg)
+
+*N14 genel denemesi: takımlar, hareket, çömelme, tırmanma klibi, darbeler ve kapı. Kargo bu sürümde henüz botsuzdu.*
+
+Bazı karelerde saç ve arka plan inceleme ışığı yüzünden aşırı parlak. Oyundaki gerçek görünüm "game" etiketli karelerde.
+
 ## Görev paylaşımı
 
 Beden anatomisi, baş, saç ve temel oyuncu sistemi Codex'in işi. Kıyafet, darbe tepkisi, duruş canlılığı ve bunların entegrasyonu Claude'un işi. Bugünkü oyuncu Codex'in kurduğu Mover ve GASP Motion Matching karakteri. Temel çarpma, nefes ve yorgunluk sistemleri de onda hazırdı; burada bunlar ölçüldü ve eksikleri düzeltildi. Bedende görülen kusurlar değiştirilmedi, Codex'e yazıldı.
@@ -47,6 +53,10 @@ Beden anatomisi, baş, saç ve temel oyuncu sistemi Codex'in işi. Kıyafet, dar
 | 3 ev B | Atlet a215r5 | Shorts4 | yok |
 | 4 yol B | Uzun kollu r28 | Jeans12t, bota sokulu | Bot r2, kemer r6g |
 
+![Kargo takımına bot eklenmesi (N17): önce, sonra ve hareket hâlinde.](kargo-bot.jpg)
+
+*Kargo takımına bot eklenmesi (N17): önce, sonra ve hareket hâlinde.*
+
 ### Nasıl ilerledi
 
 1. **13 Aralık, p47 bedeni.** A kıyafeti sıfırdan kuruldu. Yürüyüşte önden görünen deri, kıyafet alanının %1,29'undan %0,013'üne indi (3. ve 8. sürüm).
@@ -78,6 +88,14 @@ Bu tablo r18, r12 ve a215r5 sürümlerine aittir. Sonraki sürümler oyun içi k
 | Kot ve bottan deri çıkması | Kıyafet altındaki deri gizlenmiyordu | Takıma göre beden maskesi |
 | Şort belinin tenden ayrık durması | Kumaş çarpışma kalınlığı, 0,9–1,2 cm | Çalışma anında oturtma, yaklaşık 0,4 cm |
 | Kargo paçasından bot kayışı ve üst bandının çıkması | Kayış paçadan geniş | Yalnız kargoda gizlendi (N16, N17) |
+
+![Önce ve sonra: uzun kollu, atlet, şort ve sağdan darbe. Darbe karelerindeki 109 ve 81 cm yalnız gösterilen karenin ölçüsüdür; kaydın en geniş değerleri 111 ve 87 cm.](once-sonra.jpg)
+
+*Önce ve sonra: uzun kollu, atlet, şort ve sağdan darbe. Darbe karelerindeki 109 ve 81 cm yalnız gösterilen karenin ölçüsüdür; kaydın en geniş değerleri 111 ve 87 cm.*
+
+![Kargo dokusunun düzeltilmesi (ara sürüm). Uyluk arkasındaki kabartı sonraki kalıpta giderildi.](kargo-doku.jpg)
+
+*Kargo dokusunun düzeltilmesi (ara sürüm). Uyluk arkasındaki kabartı sonraki kalıpta giderildi.*
 
 ## Hareket klipleri (Kimodo)
 
@@ -119,12 +137,20 @@ Bu tablo r18, r12 ve a215r5 sürümlerine aittir. Sonraki sürümler oyun içi k
 
 **Kalan:** sağdan darbeden toparlanırken sol ayak birkaç santimetre kayıyor (son ölçümlerde 6–8 cm).
 
+![Sağdan 30 kg / 6 m/s darbe, yakalama adımından önce ve sonra (ara sürüm). Adım genişliği daha sonra azaltıldı.](sagdan-darbe.jpg)
+
+*Sağdan 30 kg / 6 m/s darbe, yakalama adımından önce ve sonra (ara sürüm). Adım genişliği daha sonra azaltıldı.*
+
 ## Canlılık
 
 - Altı sakin duruş molası dakikada yaklaşık dört kez oynuyor. Ayaklar en çok 0,2 cm oynuyor. Moladan yürüyüşe geçişte ek gecikme yok.
 - Omuz hareketi sakinken 0,84 cm, 12 saniyelik sprintten sonra 2,15 cm.
 - Mola sırasında E ile etkileşim ve darbe alma PASS.
 - Bekleme kol açıklığı için yapılan son değişiklik ölçülebilir fark yaratmadı. Uzun beklemede ortalama açı 10–13°.
+
+![Oyuncu kamerasından 56 saniyelik duruş: çevreye bakış ve ağırlık değiştirme. Kareler aydınlatıldı.](durus-canlilik.jpg)
+
+*Oyuncu kamerasından 56 saniyelik duruş: çevreye bakış ve ağırlık değiştirme. Kareler aydınlatıldı.*
 
 ## LOD ve performans
 
@@ -150,6 +176,10 @@ Bu tablo r18, r12 ve a215r5 sürümlerine aittir. Sonraki sürümler oyun içi k
 Ev haritasında tırmanma bloğu yok. Kullanıcı eklenmemesine karar verdi.
 
 **Bağımsız inceleme:** kod bilgisi verilmeyen bir incelemeci iki ara sürüme baktı ve ikisine de "hazır değil" dedi. Bulgularının çoğu ardından düzeltildi. Son sürüm (N17) bağımsız incelemeden geçmedi.
+
+![2 m bloğa tırmanma, oyuncu kamerasından: takım 4, 2 ve 0. Blok yalnız test için eklendi.](duvar-tirmanma.jpg)
+
+*2 m bloğa tırmanma, oyuncu kamerasından: takım 4, 2 ve 0. Blok yalnız test için eklendi.*
 
 ## Bilinen kusurlar
 
@@ -193,4 +223,4 @@ Atlet r15, uzun kollu r22, r26 ve r27, Shorts3, önceki kot ve kargo sürümleri
 
 ## Bu yayının kapsamı
 
-Depo herkese açık olduğu için yalnız metin yayımlandı. Karakter görselleri, oyun varlıkları, satın alınmış içerik, model ağırlıkları ve kaynak kod yerel projede kaldı.
+Metin ve seçilmiş oyun içi görseller yayımlandı. Oyun varlıkları, satın alınmış içerik, model ağırlıkları ve kaynak kod yerel projede kaldı.
