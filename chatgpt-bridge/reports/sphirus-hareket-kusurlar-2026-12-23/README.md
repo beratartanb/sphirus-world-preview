@@ -53,6 +53,8 @@ Sabit kare adımı ve grafik geçici çözümü olmadan yeniden açıldı, ev ha
 
 - Geri koşu freninde çökme 14 cm, doğrulma 52 cm/sn. Sprint duruşunda 22 cm ve 49 cm/sn (bu ölçüm önceki sürümde aynı koşulda 28 cm'ydi).
 - Sprintte en geniş el açıklığı bu denemede 41,5 cm çıktı. Sabit adımdaki 38 cm'lik kazanç gerçek kare hızında doğrulanmadı.
+- Koşarken 90° dönüşte kazanç görülmedi: önceki sürümde 11 cm, şimdi 12 cm. Bu kare hızında çökme zaten küçüktü.
+- Sprint kollarının aynı koşuldaki önceki ölçümü 39 cm'ydi.
 - Omuz değiştirme, envanter, çömelme ve pencereden gidip gelme betiği tamamlandı. Çökme olmadı, ev kayıtları değişmedi.
 
 ## Geri dönüş
